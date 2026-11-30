@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from odds_data import normalize_team_name
+from odds_data import local_today, normalize_team_name, same_team
 from prediction_data import (
     data_as_of,
     filter_predictions,
@@ -37,6 +37,13 @@ def probability_color(value: object) -> str:
         return "positive" if float(value) >= 50 else "negative"
     except (TypeError, ValueError):
         return "neutral"
+
+
+def team_initials(team: str) -> str:
+    words = [word for word in str(team).replace(".", "").split() if word]
+    if not words:
+        return "—"
+    return "".join(word[0] for word in words[:3]).upper()
 
 
 def render_delta(
@@ -99,6 +106,91 @@ st.markdown(
             padding-top: 2rem;
             padding-bottom: 3rem;
         }
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-card-marker
+        ) {
+            background: #101318;
+            border-color: #303640 !important;
+            border-radius: 14px;
+            box-shadow: 0 14px 36px rgba(2, 6, 23, 0.18);
+            color: #f8fafc;
+            padding: 1rem !important;
+        }
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-card-marker
+        ) [data-testid="stMarkdownContainer"],
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-card-marker
+        ) [data-testid="stCaptionContainer"] {
+            color: #cbd5e1;
+        }
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-card-marker
+        ) h3,
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-card-marker
+        ) strong {
+            color: #f8fafc;
+        }
+        .betting-card-marker {
+            height: 0;
+            overflow: hidden;
+        }
+        .card-event-line {
+            align-items: center;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+        .card-event-time {
+            color: #94a3b8;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .card-venue {
+            color: #64748b;
+            font-size: 0.72rem;
+            margin-bottom: 0.7rem;
+        }
+        .team-line {
+            align-items: center;
+            border-top: 1px solid #242a31;
+            display: grid;
+            gap: 0.65rem;
+            grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+            min-height: 3.1rem;
+            padding: 0.45rem 0;
+        }
+        .team-logo {
+            align-items: center;
+            background: linear-gradient(145deg, #26303a, #171c22);
+            border: 1px solid #3b4652;
+            border-radius: 9px;
+            color: #e2e8f0;
+            display: flex;
+            font-size: 0.67rem;
+            font-weight: 850;
+            height: 2rem;
+            justify-content: center;
+            width: 2rem;
+        }
+        .team-name {
+            color: #f8fafc;
+            font-size: 0.98rem;
+            font-weight: 800;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .team-role {
+            color: #8cf58f;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
         [data-testid="stVerticalBlockBorderWrapper"] h3 {
             font-size: 1.05rem;
             line-height: 1.2;
@@ -120,16 +212,16 @@ st.markdown(
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .card-state-underdog
         ) {
-            background: linear-gradient(145deg, #ecfdf5 0%, #f0fdf4 100%);
-            border: 1px solid #16a34a !important;
-            border-radius: 10px;
+            background: linear-gradient(145deg, #101a16 0%, #101318 55%);
+            border: 1px solid #258b3d !important;
+            border-radius: 14px;
         }
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .card-state-fade
         ) {
-            background: linear-gradient(145deg, #fff7f7 0%, #fef2f2 100%);
-            border: 1px solid #dc2626 !important;
-            border-radius: 10px;
+            background: linear-gradient(145deg, #201416 0%, #101318 55%);
+            border: 1px solid #a73542 !important;
+            border-radius: 14px;
         }
         .card-state {
             border-radius: 999px;
@@ -148,10 +240,14 @@ st.markdown(
             color: #991b1b;
         }
         .compact-metric {
+            background: #1d2229;
+            border: 1px solid #2d3540;
+            border-radius: 9px;
             min-width: 0;
+            padding: 0.62rem 0.72rem;
         }
         .metric-tip {
-            color: #64748b;
+            color: #94a3b8;
             font-size: 0.68rem;
             line-height: 1.15;
             min-height: 2rem;
@@ -165,13 +261,13 @@ st.markdown(
             overflow-wrap: anywhere;
         }
         .positive {
-            color: #15803d !important;
+            color: #62e36f !important;
         }
         .negative {
-            color: #b91c1c !important;
+            color: #fb7185 !important;
         }
         .neutral {
-            color: #0f172a !important;
+            color: #f8fafc !important;
         }
         .compact-delta {
             min-height: 1.2rem;
@@ -366,6 +462,203 @@ st.markdown(
             font-weight: 700;
             padding: 0.2rem 0.55rem;
         }
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-board
+        ) {
+            background: #ffffff;
+            border: 1px solid #dbe3ec !important;
+            border-radius: 3px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+            color: #0b1f35;
+            padding: 0 !important;
+        }
+        [data-testid="stVerticalBlock"]:has(
+            > [data-testid="stElementContainer"] .betting-board
+        ) [data-testid="stMarkdownContainer"] {
+            color: #0b1f35;
+        }
+        .board-scroll {
+            overflow-x: auto;
+            width: 100%;
+        }
+        .betting-board {
+            color: #0b1f35;
+            font-family: Arial, Helvetica, sans-serif;
+            min-width: 720px;
+            width: 100%;
+        }
+        .board-header,
+        .board-team-row {
+            display: grid;
+            grid-template-columns: minmax(230px, 2.25fr) repeat(
+                3,
+                minmax(135px, 1fr)
+            );
+        }
+        .board-header {
+            align-items: center;
+            background: #f6f8fb;
+            border-bottom: 2px solid #cbd7e5;
+            min-height: 3rem;
+        }
+        .board-title,
+        .board-market-title {
+            color: #607991;
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 0 0.8rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .board-title {
+            align-items: center;
+            color: #0b1f35;
+            display: flex;
+            justify-content: space-between;
+            letter-spacing: 0.04em;
+            text-align: left;
+        }
+        .board-title small {
+            color: #718296;
+            font-size: 0.54rem;
+            letter-spacing: 0;
+            margin-left: 0.6rem;
+        }
+        .board-team-row {
+            align-items: center;
+            background: #ffffff;
+            border-bottom: 1px solid #dce4ed;
+            gap: 0.55rem;
+            min-height: 5.1rem;
+            padding: 0.4rem 0.8rem;
+        }
+        .board-team {
+            align-items: center;
+            display: grid;
+            gap: 0.7rem;
+            grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+            min-width: 0;
+        }
+        .board-team-badge {
+            align-items: center;
+            background: #edf2f7;
+            border: 1px solid #d3dce6;
+            border-radius: 50%;
+            color: #132b45;
+            display: flex;
+            font-size: 0.58rem;
+            font-weight: 850;
+            height: 2.25rem;
+            justify-content: center;
+            width: 2.25rem;
+        }
+        .board-team-name {
+            color: #005a9c;
+            font-size: 0.84rem;
+            font-weight: 500;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .board-team-role {
+            color: #718296;
+            font-size: 0.58rem;
+            font-weight: 700;
+        }
+        .board-wager {
+            background: #ffffff;
+            border: 1px solid #005a9c;
+            border-radius: 6px;
+            min-height: 3.7rem;
+            overflow: hidden;
+            position: relative;
+        }
+        .board-wager:hover {
+            border-color: #005a9c;
+            box-shadow: 0 0 0 1px #005a9c;
+        }
+        .board-wager::before {
+            background: #005a9c;
+            bottom: 0;
+            content: "";
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 50%;
+        }
+        .board-wager-value {
+            align-items: center;
+            display: flex;
+            font-size: 0.8rem;
+            font-weight: 750;
+            justify-content: center;
+            line-height: 1.1;
+            position: absolute;
+            text-align: center;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            z-index: 1;
+        }
+        .board-wager-value.model {
+            color: #ffffff;
+            left: 0;
+        }
+        .board-wager-value.market {
+            color: #005a9c;
+            left: 50%;
+        }
+        .board-footer {
+            align-items: center;
+            background: #f3f6fa;
+            display: flex;
+            gap: 0.55rem;
+            justify-content: space-between;
+            min-height: 2.9rem;
+            padding: 0.55rem 0.9rem;
+        }
+        .board-footer-left {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            min-width: 0;
+        }
+        .board-sport-badge {
+            background: #102a43;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.38rem;
+        }
+        .board-pick,
+        .board-time,
+        .board-status {
+            color: #485f76;
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+        .board-status.positive {
+            color: #08783e !important;
+        }
+        .board-status.negative {
+            color: #b4233a !important;
+        }
+
+        @media (max-width: 900px) {
+            .board-scroll::after {
+                color: #64748b;
+                content: "Scroll horizontally for all markets";
+                display: block;
+                font-size: 0.65rem;
+                padding: 0.35rem 0.8rem;
+                text-align: right;
+            }
+        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -410,6 +703,9 @@ if yesterday.empty:
 
 minimum_date = predictions["game_date"].min()
 maximum_date = predictions["game_date"].max()
+default_start_date = max(minimum_date, local_today())
+if default_start_date > maximum_date:
+    default_start_date = maximum_date
 
 with st.sidebar:
     st.header("Explore projections")
@@ -426,7 +722,7 @@ with st.sidebar:
     st.divider()
     selected_dates = st.date_input(
         "Date range",
-        value=(minimum_date, maximum_date),
+        value=(default_start_date, maximum_date),
         min_value=minimum_date,
         max_value=maximum_date,
     )
@@ -451,7 +747,11 @@ with st.sidebar:
     benchmark_only = st.checkbox(
         "DraftKings benchmark available",
         value=True,
-        help="Keep enabled to show only games with current DraftKings markets.",
+        help=(
+            "Keep enabled to show only games with current DraftKings markets. "
+            "Team and location searches include all matching games so a team is "
+            "not hidden while its market is incomplete."
+        ),
     )
     sort_by = st.selectbox(
         "Sort results by",
@@ -485,15 +785,25 @@ st.page_link(
     icon="🔎",
 )
 
+search_query = st.text_input(
+    "Find a team",
+    placeholder="Search by team, mascot, or school location/venue",
+    help=(
+        "Partial, case-insensitive matches search both teams, sportsbook display "
+        "names, and the venue or school location shown in the schedule."
+    ),
+)
+
 filtered = filter_predictions(
     predictions,
+    search_query=search_query,
     start_date=start_date,
     end_date=end_date,
     min_confidence=float(min_confidence),
     neutral_filter=neutral_filter,
 )
-if benchmark_only:
-    filtered = filtered[
+if benchmark_only and not search_query.strip():
+    complete_market = (
         filtered[
             [
                 "market_favorite",
@@ -503,7 +813,14 @@ if benchmark_only:
         ]
         .notna()
         .all(axis=1)
-    ]
+    )
+    if complete_market.any():
+        filtered = filtered[complete_market]
+    else:
+        st.warning(
+            "No current DraftKings markets are available for these dates. "
+            "Showing model-only projections until the odds refresh completes."
+        )
 
 if sort_by == "Highest win probability":
     filtered = filtered.sort_values("win_pct", ascending=False)
@@ -518,9 +835,13 @@ elif sort_by == "Team name":
 else:
     filtered = filtered.sort_values("tipoff_datetime")
 
-st.subheader(
-    f"Yesterday's scorecard · {yesterday['game_date'].iloc[0]:%b %d, %Y}"
-)
+scorecard_date = yesterday["game_date"].iloc[0]
+st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
+if scorecard_date < local_today() - timedelta(days=1):
+    st.warning(
+        "The scorecard is waiting for the next successful data refresh. "
+        "It is showing the latest completed data available."
+    )
 benchmarked_yesterday = yesterday[
     yesterday["market_favorite"].notna()
 ] if "market_favorite" in yesterday else yesterday.iloc[0:0]
@@ -581,133 +902,155 @@ st.caption(
     f"Upcoming benchmarks refreshed {data_as_of(PREDICTIONS_PATH):%B %d, %Y} at "
     f"{data_as_of(PREDICTIONS_PATH):%I:%M %p}. "
     f"{len(filtered):,} games match the current filters. "
-    "The scorecard compares completed games from the previous day."
+    "The scorecard compares the latest completed game data available."
 )
 
 if filtered.empty:
-    st.info("No games match these filters. Try lowering the confidence or widening the date range.")
+    st.info(
+        "No games match these filters. Try a different team or school location, "
+        "lowering the confidence, or widening the date range."
+    )
     st.stop()
 
 st.subheader("Featured matchups")
 st.caption(
-    "H2H shows the predicted winner. Spreads are shown for each favorite, "
-    "and totals are the projected combined score."
+    "Each market is split vertically: the blue half shows our model and the "
+    "white half shows DraftKings."
 )
 if "matchup_card_limit" not in st.session_state:
     st.session_state.matchup_card_limit = 6
 card_rows = filtered.head(st.session_state.matchup_card_limit).to_dict("records")
-for row_start in range(0, len(card_rows), 2):
-    for column, game in zip(st.columns(2), card_rows[row_start : row_start + 2]):
-        with column:
-            game_date = (
-                game["game_date"].strftime("%a, %b %d")
-                if isinstance(game["game_date"], date)
-                else str(game["game_date"])
+for game in card_rows:
+    game_date = (
+        game["game_date"].strftime("%a, %b %d")
+        if isinstance(game["game_date"], date)
+        else str(game["game_date"])
+    )
+    has_benchmark = bool(
+        pd.notna(game.get("market_favorite"))
+        and pd.notna(game.get("market_spread_for_prediction"))
+        and pd.notna(game.get("market_total"))
+    )
+    model_is_underdog = has_benchmark and (
+        normalize_team_name(game["predicted_team"])
+        != normalize_team_name(game["market_favorite"])
+    )
+    model_edge = float(game.get("model_win_probability_edge") or 0)
+    status = (
+        "Model-only · market pending"
+        if not has_benchmark
+        else (
+            f"Model underdog · {model_edge:+.1f} pts"
+            if model_is_underdog
+            else (
+                f"Below market · {model_edge:+.1f} pts"
+                if model_edge < 0
+                else "Market aligned"
             )
-            neutral_badge = (
-                "Neutral site" if game["neutral_site"] else ""
+        )
+    )
+    status_class = (
+        "positive"
+        if model_edge > 0
+        else "negative" if model_edge < 0 and has_benchmark else ""
+    )
+    teams = (str(game["team_1"]), str(game["team_2"]))
+    team_rows: list[str] = []
+    for index, team in enumerate(teams):
+        if same_team(team, game.get("market_home")):
+            market_spread = game.get("home_spread")
+        elif same_team(team, game.get("market_away")):
+            market_spread = game.get("away_spread")
+        else:
+            market_spread = None
+
+        if has_benchmark and pd.notna(market_spread):
+            spread_main = format_number(market_spread, signed=True)
+        else:
+            spread_main = "—"
+
+        is_model_pick = same_team(team, game["predicted_team"])
+        model_margin = (
+            -float(game["point_spread"])
+            if is_model_pick
+            else float(game["point_spread"])
+        )
+        model_probability = (
+            float(game["win_pct"])
+            if is_model_pick
+            else 100 - float(game["win_pct"])
+        )
+        if has_benchmark:
+            market_probability = (
+                float(game["market_win_pct"])
+                if same_team(team, game.get("market_favorite"))
+                else 100 - float(game["market_win_pct"])
             )
-            has_benchmark = bool(pd.notna(game.get("market_favorite")))
-            with st.container(border=True):
-                st.caption(f"{game_date} · {game['game_time']}")
-                st.markdown(f"### {game['matchup']}")
-                st.caption(
-                    f"{game['venue']}"
-                    + (f" · {neutral_badge}" if neutral_badge else "")
-                )
-                if not has_benchmark:
-                    st.info("No complete DraftKings H2H, spread, and total market found.")
-                    continue
+            money_main = f"{market_probability:.1f}%"
+        else:
+            money_main = "—"
 
-                model_is_underdog = (
-                    normalize_team_name(game["predicted_team"])
-                    != normalize_team_name(game["market_favorite"])
-                )
-                model_edge = float(game.get("model_win_probability_edge") or 0)
-                if model_is_underdog:
-                    st.markdown(
-                        '<span class="card-state card-state-underdog" '
-                        'title="The model projects a different winner than DraftKings, making the model pick the market underdog.">'
-                        "Model underdog opportunity</span>",
-                        unsafe_allow_html=True,
-                    )
-                elif model_edge < 0:
-                    st.markdown(
-                        '<span class="card-state card-state-fade" '
-                        'title="The model and DraftKings agree on the winner, but the model gives that winner a lower chance than the market implies.">'
-                        "Model below market confidence</span>",
-                        unsafe_allow_html=True,
-                    )
+        total_prefix = "O" if index == 0 else "U"
+        total_main = (
+            f"{total_prefix} {format_number(game['market_total'])}"
+            if has_benchmark
+            else "—"
+        )
+        role = (
+            ""
+            if game["neutral_site"]
+            else ("AT" if index == 0 else "HOME")
+        )
+        team_rows.append(
+            '<div class="board-team-row">'
+            '<div class="board-team">'
+            f'<span class="board-team-badge">{escape(team_initials(team))}</span>'
+            f'<span class="board-team-name">{escape(team)}</span>'
+            f'<span class="board-team-role">{escape(role)}</span>'
+            "</div>"
+            '<div class="board-wager">'
+            f'<span class="board-wager-value model" title="Model spread">{model_margin:+.1f}</span>'
+            f'<span class="board-wager-value market" title="DraftKings spread">{escape(spread_main)}</span>'
+            "</div>"
+            '<div class="board-wager">'
+            f'<span class="board-wager-value model" title="Model win probability">{model_probability:.1f}%</span>'
+            f'<span class="board-wager-value market" title="DraftKings win probability">{escape(money_main)}</span>'
+            "</div>"
+            '<div class="board-wager">'
+            f'<span class="board-wager-value model" title="Model total">{format_number(game["projected_total"])}</span>'
+            f'<span class="board-wager-value market" title="DraftKings total">'
+            f'{escape(total_main)}'
+            + "</span>"
+            "</div>"
+            "</div>"
+        )
 
-                label, model_column, market_column = st.columns([0.9, 2.1, 2.1])
-                label.markdown("**Market**")
-                model_column.markdown("**Our model**")
-                market_column.markdown("**DraftKings**")
-
-                label, model_column, market_column = st.columns([0.9, 2.1, 2.1])
-                label.markdown("**H2H**")
-                render_card_metric(
-                    model_column,
-                    game["predicted_team"],
-                    f"{format_number(game['win_pct'])}%",
-                    "H2H is head-to-head. The model estimates this team's probability of winning. Values at or above 50% are green; below 50% are red.",
-                    value_color=probability_color(game["win_pct"]),
-                )
-                render_card_metric(
-                    market_column,
-                    game["market_favorite"],
-                    f"{format_number(game['market_win_pct'])}%",
-                    "DraftKings' no-vig moneyline probability for its favorite. Values at or above 50% are green; below 50% are red.",
-                    value_color=probability_color(game["market_win_pct"]),
-                    delta_html=render_delta(
-                        model_edge,
-                        "Model probability minus DraftKings' implied probability for the model's selected team. Positive means the model sees more value; negative means less.",
-                    ),
-                )
-
-                label, model_column, market_column = st.columns([0.9, 2.1, 2.1])
-                label.markdown("**Spread**")
-                render_card_metric(
-                    model_column,
-                    game["predicted_team"],
-                    f"−{format_number(game['point_spread'])}",
-                    "The model's expected winning margin for its projected winner. A minus sign denotes the favorite.",
-                    value_color="neutral",
-                )
-                render_card_metric(
-                    market_column,
-                    game["predicted_team"],
-                    f"{float(game['market_spread_for_prediction']):+.1f}",
-                    "DraftKings' spread for the same team selected by the model. A negative number means favorite; a positive number means underdog.",
-                    value_color="neutral",
-                    delta_html=render_delta(
-                        game["model_spread_edge"],
-                        "Model expected margin minus DraftKings' expected margin for the same team. Positive favors the model's projection; negative favors DraftKings.",
-                    ),
-                )
-
-                label, model_column, market_column = st.columns([0.9, 2.1, 2.1])
-                label.markdown("**Total**")
-                total_edge = float(game["market_total"]) - float(game["projected_total"])
-                render_card_metric(
-                    model_column,
-                    "Combined score",
-                    f"{format_number(game['projected_total'])}",
-                    "The model's estimate of both teams' combined final score.",
-                    value_color="neutral",
-                )
-                render_card_metric(
-                    market_column,
-                    "Combined score",
-                    f"{format_number(game['market_total'])}",
-                    "DraftKings' over/under line. The delta is directional only and remains black because a higher total is not inherently better.",
-                    value_color="neutral",
-                    delta_html=render_delta(
-                        total_edge,
-                        "DraftKings total minus the model total. Positive means the market total is higher; negative means it is lower. This comparison is informational, not a green/red value signal.",
-                        neutral=True,
-                    ),
-                )
+    venue_detail = str(game["venue"])
+    if game["neutral_site"]:
+        venue_detail += " · Neutral site"
+    board_html = (
+        '<div class="board-scroll"><div class="betting-board">'
+        '<div class="board-header">'
+        '<div class="board-title">NCAAB'
+        f"<small>{escape(game_date)} · {escape(str(game['game_time']))}</small>"
+        "</div>"
+        '<div class="board-market-title">Spread</div>'
+        '<div class="board-market-title">Money</div>'
+        '<div class="board-market-title">Total</div>'
+        "</div>"
+        + "".join(team_rows)
+        + '<div class="board-footer">'
+        '<div class="board-footer-left">'
+        '<span class="board-sport-badge">MODEL</span>'
+        f'<span class="board-pick">Pick: {escape(str(game["predicted_team"]))}'
+        f' · {float(game["win_pct"]):.1f}%</span>'
+        f'<span class="board-status {status_class}">{escape(status)}</span>'
+        f'<span class="board-time">| {escape(venue_detail)}</span>'
+        "</div>"
+        "</div></div></div>"
+    )
+    with st.container(border=True):
+        st.markdown(board_html, unsafe_allow_html=True)
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state.matchup_card_limit
