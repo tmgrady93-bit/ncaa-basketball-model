@@ -46,6 +46,18 @@ def test_filter_predictions_matches_either_team_and_canonical_prediction(
     assert len(filter_predictions(predictions, selected_teams=["GAMMA"])) == 1
 
 
+def test_filter_predictions_searches_team_sportsbook_name_and_venue() -> None:
+    predictions = sample_predictions()
+    predictions["market_home"] = ["Beta Bears", "Delta Devils"]
+    predictions["market_away"] = ["Alpha Aces", "Gamma Gators"]
+    predictions["venue"] = ["Alpha Center", "Gamma Arena"]
+
+    assert len(filter_predictions(predictions, search_query="alpha aces")) == 1
+    assert len(filter_predictions(predictions, search_query="delta dev")) == 1
+    assert len(filter_predictions(predictions, search_query="gamma arena")) == 1
+    assert filter_predictions(predictions, search_query="missing").empty
+
+
 def test_filter_predictions_combines_confidence_date_and_venue() -> None:
     predictions = sample_predictions()
 

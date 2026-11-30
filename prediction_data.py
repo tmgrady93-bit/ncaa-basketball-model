@@ -163,6 +163,7 @@ def available_teams(predictions: pd.DataFrame) -> list[str]:
 def filter_predictions(
     predictions: pd.DataFrame,
     selected_teams: Iterable[str] = (),
+    search_query: str = "",
     start_date: date | None = None,
     end_date: date | None = None,
     min_confidence: float = 50.0,
@@ -176,6 +177,26 @@ def filter_predictions(
         team_2_matches = filtered["team_2"].str.casefold().isin(teams)
         predicted_matches = filtered["predicted_team"].str.casefold().isin(teams)
         filtered = filtered[team_1_matches | team_2_matches | predicted_matches]
+
+    query = str(search_query).strip().casefold()
+    if query:
+        searchable_columns = [
+            column
+            for column in (
+                "team_1",
+                "team_2",
+                "predicted_team",
+                "matchup",
+                "matchup_display",
+                "market_home",
+                "market_away",
+                "venue",
+            )
+            if column in filtered
+        ]
+        searchable_text = filtered[searchable_columns].fillna("").astype(str)
+        searchable_text = searchable_text.agg(" ".join, axis=1).str.casefold()
+        filtered = filtered[searchable_text.str.contains(query, regex=False)]
 
     if start_date:
         filtered = filtered[filtered["game_date"] >= start_date]
