@@ -842,23 +842,33 @@ if scorecard_date < local_today() - timedelta(days=1):
         "The scorecard is waiting for the next successful data refresh. "
         "It is showing the latest completed data available."
     )
-benchmarked_yesterday = yesterday[
+h2h_games = yesterday[
+    yesterday["market_win_pct"].notna()
+].copy()
+spread_games = yesterday[
     yesterday["market_favorite"].notna()
-] if "market_favorite" in yesterday else yesterday.iloc[0:0]
-benchmark_games = len(benchmarked_yesterday)
-spread_games = benchmarked_yesterday[
-    benchmarked_yesterday["market_spread"].notna()
+    & yesterday["market_spread"].notna()
+].copy()
+total_games = yesterday[
+    yesterday["market_total"].notna()
+].copy()
+spread_games = spread_games[
+    spread_games["model_spread_correct"].notna()
+    | spread_games["market_spread_correct"].notna()
+    | spread_games["spread_tie"].notna()
 ]
-total_games = benchmarked_yesterday[
-    benchmarked_yesterday["market_total"].notna()
+total_games = total_games[
+    total_games["model_total_correct"].notna()
+    | total_games["market_total_correct"].notna()
+    | total_games["total_tie"].notna()
 ]
 
 summary_markets = [
     (
         "H2H",
-        int(benchmarked_yesterday["model_correct"].fillna(False).sum()),
-        int(benchmarked_yesterday["market_correct"].fillna(False).sum()),
-        benchmark_games,
+        int(h2h_games["model_correct"].fillna(False).sum()),
+        int(h2h_games["market_correct"].fillna(False).sum()),
+        len(h2h_games),
         "Correct game-winner picks.",
     ),
     (

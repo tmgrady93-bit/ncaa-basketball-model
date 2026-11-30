@@ -6,6 +6,7 @@ from odds_data import (
     format_snapshot_timestamp,
     local_today,
     match_predictions_to_odds,
+    score_model_history,
     score_yesterday,
     summarize_odds_snapshot,
     same_team,
@@ -91,6 +92,22 @@ def test_summarize_odds_snapshot_builds_game_benchmark() -> None:
     assert summary.loc[0, "market_spread"] == 4.5
     assert summary.loc[0, "market_total"] == 145.5
     assert summary.loc[0, "market_win_pct"] > 60
+
+
+def test_summarize_odds_snapshot_keeps_spread_without_moneyline() -> None:
+    payload = sample_payload()
+    payload["data"][0]["bookmakers"][0]["markets"] = [
+        market
+        for market in payload["data"][0]["bookmakers"][0]["markets"]
+        if market["key"] != "h2h"
+    ]
+
+    summary = summarize_odds_snapshot(payload)
+
+    assert summary.loc[0, "market_favorite"] == "Beta Wildcats"
+    assert pd.isna(summary.loc[0, "market_win_pct"])
+    assert summary.loc[0, "market_spread"] == 4.5
+    assert summary.loc[0, "market_total"] == 145.5
 
 
 def test_match_predictions_uses_eastern_game_date() -> None:
@@ -245,3 +262,53 @@ def test_score_model_history_matches_abbreviated_mascot_names() -> None:
     assert scorecard.loc[0, "market_spread_error"] == 1.0
     assert scorecard.loc[0, "market_total_error"] == 3.0
     assert scorecard.loc[0, "model_total_correct"]
+
+
+def test_score_model_history_matches_late_game_on_following_utc_date() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": ["2026-11-28"],
+            "matchup": ["Loyola Marymount @ UC San Diego"],
+            "team_1": ["Loyola Marymount"],
+            "team_2": ["UC San Diego"],
+            "predicted_team": ["UC San Diego"],
+            "win_pct": [53.2],
+            "point_spread": [1.3],
+            "projected_total": [151.5],
+        }
+    )
+    odds = pd.DataFrame(
+        {
+            "commence_time": ["2026-11-29T04:00:00Z"],
+            "home": ["UC San Diego Tritons"],
+            "away": ["Loyola Marymount Lions"],
+            "market_favorite": ["UC San Diego Tritons"],
+            "market_win_pct": [54.0],
+            "market_spread": [1.5],
+            "home_spread": [-1.5],
+            "away_spread": [1.5],
+            "market_total": [149.5],
+            "event_id": ["late-game"],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "commence_time": pd.to_datetime(
+                ["2026-11-29T04:00:00Z"], utc=True
+            ),
+            "home": ["UC San Diego Tritons"],
+            "away": ["Loyola Marymount Lions"],
+            "home_score": [78],
+            "away_score": [70],
+        }
+    )
+
+    scorecard = score_model_history(
+        predictions,
+        odds,
+        scores,
+        score_date=date(2026, 11, 28),
+    )
+
+    assert len(scorecard) == 1
+    assert scorecard.loc[0, "actual_winner"] == "UC San Diego Tritons"

@@ -251,7 +251,15 @@ def summarize_odds_snapshot(payload: dict[str, Any] | list[dict[str, Any]]) -> p
                 )
                 market_win_probability = max(home_probability, away_probability) * 100
             else:
-                market_favorite = None
+                home_point = home_spread.get("point")
+                away_point = away_spread.get("point")
+                market_favorite = (
+                    game["home_team"]
+                    if home_point is not None and float(home_point) < 0
+                    else game["away_team"]
+                    if away_point is not None and float(away_point) < 0
+                    else None
+                )
                 market_win_probability = None
 
             favorite_spread = (
@@ -427,10 +435,15 @@ def match_predictions_to_odds(
         )
 
     benchmark_available = set(benchmark.index)
+    benchmark_dates = pd.to_datetime(benchmark["game_date"])
     matches: list[int | None] = []
     for _, prediction in model.iterrows():
         candidates = benchmark[
-            benchmark["game_date"].eq(prediction["game_date"])
+            (
+                benchmark_dates - pd.Timestamp(prediction["game_date"])
+            )
+            .abs()
+            .le(timedelta(days=1))
             & benchmark.index.to_series().isin(benchmark_available)
         ]
         best_index: int | None = None
@@ -603,14 +616,24 @@ def score_model_history(
         .dt.date
     )
     completed_scores = completed_scores[
-        completed_scores["game_date"].eq(score_date)
+        (
+            pd.to_datetime(completed_scores["game_date"])
+            - pd.Timestamp(score_date)
+        )
+        .abs()
+        .le(timedelta(days=1))
     ].copy()
 
     available_scores = set(completed_scores.index)
     matched_scores: list[dict[str, Any]] = []
     for _, prediction in scored.iterrows():
+        score_dates = pd.to_datetime(completed_scores["game_date"])
         candidates = completed_scores[
-            completed_scores["game_date"].eq(prediction["game_date"])
+            (
+                score_dates - pd.Timestamp(prediction["game_date"])
+            )
+            .abs()
+            .le(timedelta(days=1))
             & completed_scores.index.to_series().isin(available_scores)
         ]
         best_index = None
