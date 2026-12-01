@@ -401,12 +401,6 @@ st.markdown(
             margin-bottom: 0.65rem;
             padding-bottom: 0.08rem;
         }
-        .hero-copy {
-            color: #1B2022;
-            font-size: 0.95rem;
-            max-width: 720px;
-            margin-bottom: 0.8rem;
-        }
         .scorecard-grid {
             display: grid;
             gap: 0.75rem;
@@ -783,17 +777,6 @@ if default_start_date > maximum_date:
 
 with st.sidebar:
     st.header("Explore projections")
-    st.page_link(
-        "pages/How_It_Works.py",
-        label="How the model works",
-        icon="📘",
-    )
-    st.page_link(
-        "pages/Full_Details.py",
-        label="Full calculation details",
-        icon="🔎",
-    )
-    st.divider()
     selected_dates = st.date_input(
         "Date range",
         value=(default_start_date, maximum_date),
@@ -806,18 +789,6 @@ with st.sidebar:
         start_date = minimum_date
         end_date = maximum_date
 
-    min_confidence = st.slider(
-        "Minimum predicted win probability",
-        min_value=50,
-        max_value=95,
-        value=50,
-        step=1,
-        format="%d%%",
-    )
-    neutral_filter = st.radio(
-        "Venue type",
-        options=["All games", "Neutral-site only", "Non-neutral only"],
-    )
     benchmark_only = st.checkbox(
         "DraftKings benchmark available",
         value=True,
@@ -827,8 +798,25 @@ with st.sidebar:
             "not hidden while its market is incomplete."
         ),
     )
+st.markdown('<div class="eyebrow">2026–27 season</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="hero-title">Grady\'s projections</div>',
+    unsafe_allow_html=True,
+)
+
+search_column, sort_column = st.columns([3, 1])
+with search_column:
+    search_query = st.text_input(
+        "Find a team",
+        placeholder="Search by team, mascot, or school location/venue",
+        help=(
+            "Partial, case-insensitive matches search both teams, sportsbook "
+            "display names, and the venue or school location shown in the schedule."
+        ),
+    )
+with sort_column:
     sort_by = st.selectbox(
-        "Sort results by",
+        "Sort results",
         options=[
             "Tip-off time",
             "Highest win probability",
@@ -838,43 +826,11 @@ with st.sidebar:
         ],
     )
 
-st.markdown('<div class="eyebrow">2026–27 season</div>', unsafe_allow_html=True)
-st.markdown(
-    '<div class="hero-title">Grady\'s projections</div>',
-    unsafe_allow_html=True,
-)
-st.markdown(
-    '<div class="hero-copy">Narrow the schedule and explore '
-    "the model's projections, with DraftKings as the side-by-side benchmark.</div>",
-    unsafe_allow_html=True,
-)
-st.page_link(
-    "pages/How_It_Works.py",
-    label="New here? Read how the model works",
-    icon="📘",
-)
-st.page_link(
-    "pages/Full_Details.py",
-    label="Audit the full calculations",
-    icon="🔎",
-)
-
-search_query = st.text_input(
-    "Find a team",
-    placeholder="Search by team, mascot, or school location/venue",
-    help=(
-        "Partial, case-insensitive matches search both teams, sportsbook display "
-        "names, and the venue or school location shown in the schedule."
-    ),
-)
-
 filtered = filter_predictions(
     predictions,
     search_query=search_query,
     start_date=start_date,
     end_date=end_date,
-    min_confidence=float(min_confidence),
-    neutral_filter=neutral_filter,
 )
 if benchmark_only and not search_query.strip():
     complete_market = (
@@ -1003,7 +959,7 @@ st.caption(
 if filtered.empty:
     st.info(
         "No games match these filters. Try a different team or school location, "
-        "lowering the confidence, or widening the date range."
+        "or widening the date range."
     )
     st.stop()
 
