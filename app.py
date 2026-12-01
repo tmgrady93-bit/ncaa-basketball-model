@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from odds_data import local_today, normalize_team_name, same_team
+from odds_data import local_today, same_team
 from prediction_data import (
     data_as_of,
     filter_predictions,
@@ -540,18 +540,18 @@ st.markdown(
             box-shadow: 0 3px 10px #C13B331F;
             color: #1B2022;
             font-family: Arial, Helvetica, sans-serif;
-            min-width: 620px;
+            min-width: 500px;
             overflow: hidden;
             position: relative;
             width: 100%;
         }
         .board-schedule {
             border-right: 1px solid #C13B3333;
-            bottom: 2rem;
+            bottom: 0;
             left: 0;
             position: absolute;
             top: 0;
-            width: 5.25rem;
+            width: 4.25rem;
         }
         .board-date,
         .board-tipoff {
@@ -577,11 +577,11 @@ st.markdown(
         .board-header,
         .board-team-row {
             display: grid;
-            grid-template-columns: minmax(190px, 1.9fr) repeat(
+            grid-template-columns: minmax(145px, 1.5fr) repeat(
                 3,
-                minmax(135px, 1fr)
+                minmax(82px, 1fr)
             );
-            margin-left: 5.25rem;
+            margin-left: 4.25rem;
         }
         .board-header {
             align-items: center;
@@ -595,7 +595,7 @@ st.markdown(
             font-size: 0.64rem;
             font-weight: 700;
             letter-spacing: 0.1em;
-            padding: 0 0.8rem;
+            padding: 0 0.4rem;
             text-align: center;
             text-transform: uppercase;
         }
@@ -619,7 +619,7 @@ st.markdown(
             border-bottom: 1px solid #C13B3333;
             gap: 0.45rem;
             min-height: 3.65rem;
-            padding: 0.22rem 0.65rem;
+            padding: 0.22rem 0.4rem;
         }
         .board-team {
             align-items: center;
@@ -685,58 +685,56 @@ st.markdown(
             color: #C13B33;
             left: 50%;
         }
-        .board-footer {
-            align-items: center;
-            background: #FFFFFF;
-            display: flex;
-            gap: 0.4rem;
-            justify-content: space-between;
-            min-height: 2rem;
-            margin-left: 5.25rem;
-            padding: 0.3rem 0.65rem;
-        }
-        .board-footer-left {
-            align-items: center;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            min-width: 0;
-        }
-        .board-sport-badge {
-            background: #1B2022;
-            border-radius: 4px;
-            color: #FFFFFF;
-            font-size: 0.6rem;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            padding: 0.25rem 0.38rem;
-        }
-        .board-pick,
-        .board-time,
-        .board-status {
-            color: #1B2022;
-            font-size: 0.56rem;
-            font-weight: 600;
-        }
-        .board-status.positive {
-            color: #C13B33 !important;
-        }
-        .board-status.negative {
-            color: #1B2022 !important;
-        }
-
         @media (max-width: 900px) {
             .block-container,
             [data-testid="stMainBlockContainer"] {
                 max-width: 100%;
             }
             .board-scroll::after {
-                color: #1B2022;
-                content: "Scroll horizontally for all markets";
-                display: block;
-                font-size: 0.65rem;
-                padding: 0.35rem 0.8rem;
-                text-align: right;
+                content: none;
+            }
+        }
+        @media (max-width: 600px) {
+            .betting-board {
+                min-width: 0;
+            }
+            .board-schedule {
+                width: 3.75rem;
+            }
+            .board-header,
+            .board-team-row {
+                grid-template-columns: minmax(92px, 1.35fr) repeat(
+                    3,
+                    minmax(54px, 1fr)
+                );
+                margin-left: 3.75rem;
+            }
+            .board-team-row {
+                gap: 0.2rem;
+                padding: 0.18rem 0.25rem;
+            }
+            .board-title,
+            .board-market-title {
+                font-size: 0.54rem;
+                padding: 0 0.2rem;
+            }
+            .board-team-name {
+                font-size: 0.64rem;
+            }
+            .board-team-role {
+                display: none;
+            }
+            .board-wager {
+                min-height: 2.35rem;
+            }
+            .board-wager-value {
+                font-size: 0.58rem;
+            }
+            .board-date {
+                font-size: 0.48rem;
+            }
+            .board-tipoff {
+                font-size: 0.58rem;
             }
         }
     </style>
@@ -994,29 +992,6 @@ for game in card_rows:
         and pd.notna(game.get("market_spread_for_prediction"))
         and pd.notna(game.get("market_total"))
     )
-    model_is_underdog = has_benchmark and (
-        normalize_team_name(game["predicted_team"])
-        != normalize_team_name(game["market_favorite"])
-    )
-    model_edge = float(game.get("model_win_probability_edge") or 0)
-    status = (
-        "Model-only · market pending"
-        if not has_benchmark
-        else (
-            f"Model underdog · {model_edge:+.1f} pts"
-            if model_is_underdog
-            else (
-                f"Below market · {model_edge:+.1f} pts"
-                if model_edge < 0
-                else "Market aligned"
-            )
-        )
-    )
-    status_class = (
-        "positive"
-        if model_edge > 0
-        else "negative" if model_edge < 0 and has_benchmark else ""
-    )
     teams = (str(game["team_1"]), str(game["team_2"]))
     team_rows: list[str] = []
     for index, team in enumerate(teams):
@@ -1087,9 +1062,6 @@ for game in card_rows:
             "</div>"
         )
 
-    venue_detail = str(game["venue"])
-    if game["neutral_site"]:
-        venue_detail += " · Neutral site"
     board_html = (
         '<div class="board-scroll"><div class="betting-board">'
         '<div class="board-schedule">'
@@ -1103,15 +1075,7 @@ for game in card_rows:
         '<div class="board-market-title">Total</div>'
         "</div>"
         + "".join(team_rows)
-        + '<div class="board-footer">'
-        '<div class="board-footer-left">'
-        '<span class="board-sport-badge">MODEL</span>'
-        f'<span class="board-pick">Pick: {escape(str(game["predicted_team"]))}'
-        f' · {float(game["win_pct"]):.1f}%</span>'
-        f'<span class="board-status {status_class}">{escape(status)}</span>'
-        f'<span class="board-time">| {escape(venue_detail)}</span>'
-        "</div>"
-        "</div></div></div>"
+        + "</div></div>"
     )
     st.markdown(board_html, unsafe_allow_html=True)
 
