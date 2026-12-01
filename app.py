@@ -103,17 +103,24 @@ st.markdown(
     """
     <style>
         .block-container {
+            max-width: 1120px;
             padding-top: 2rem;
-            padding-bottom: 3rem;
+            padding-bottom: 1.5rem;
+        }
+        [data-testid="stMainBlockContainer"] {
+            max-width: 1120px;
+        }
+        [data-testid="stMain"] [data-testid="stVerticalBlock"] {
+            gap: 0.6rem;
         }
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .betting-card-marker
         ) {
-            background: #101318;
-            border-color: #303640 !important;
+            background: #1B2022;
+            border-color: #4467A2 !important;
             border-radius: 14px;
-            box-shadow: 0 14px 36px rgba(2, 6, 23, 0.18);
-            color: #f8fafc;
+            box-shadow: 0 14px 36px #1B2022;
+            color: #FFFFFF;
             padding: 1rem !important;
         }
         [data-testid="stVerticalBlock"]:has(
@@ -122,7 +129,7 @@ st.markdown(
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .betting-card-marker
         ) [data-testid="stCaptionContainer"] {
-            color: #cbd5e1;
+            color: #FFFFFF;
         }
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .betting-card-marker
@@ -130,7 +137,7 @@ st.markdown(
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .betting-card-marker
         ) strong {
-            color: #f8fafc;
+            color: #FFFFFF;
         }
         .betting-card-marker {
             height: 0;
@@ -144,20 +151,20 @@ st.markdown(
             margin-bottom: 0.8rem;
         }
         .card-event-time {
-            color: #94a3b8;
+            color: #FFFFFF;
             font-size: 0.76rem;
             font-weight: 700;
             letter-spacing: 0.03em;
             text-transform: uppercase;
         }
         .card-venue {
-            color: #64748b;
+            color: #FFFFFF;
             font-size: 0.72rem;
             margin-bottom: 0.7rem;
         }
         .team-line {
             align-items: center;
-            border-top: 1px solid #242a31;
+            border-top: 1px solid #4467A2;
             display: grid;
             gap: 0.65rem;
             grid-template-columns: 2.25rem minmax(0, 1fr) auto;
@@ -166,10 +173,10 @@ st.markdown(
         }
         .team-logo {
             align-items: center;
-            background: linear-gradient(145deg, #26303a, #171c22);
-            border: 1px solid #3b4652;
+            background: #4467A2;
+            border: 1px solid #FFFFFF;
             border-radius: 9px;
-            color: #e2e8f0;
+            color: #FFFFFF;
             display: flex;
             font-size: 0.67rem;
             font-weight: 850;
@@ -178,14 +185,14 @@ st.markdown(
             width: 2rem;
         }
         .team-name {
-            color: #f8fafc;
+            color: #FFFFFF;
             font-size: 0.98rem;
             font-weight: 800;
             min-width: 0;
             overflow-wrap: anywhere;
         }
         .team-role {
-            color: #8cf58f;
+            color: #FFFFFF;
             font-size: 0.65rem;
             font-weight: 800;
             letter-spacing: 0.06em;
@@ -212,15 +219,15 @@ st.markdown(
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .card-state-underdog
         ) {
-            background: linear-gradient(145deg, #101a16 0%, #101318 55%);
-            border: 1px solid #258b3d !important;
+            background: #1B2022;
+            border: 1px solid #4467A2 !important;
             border-radius: 14px;
         }
         [data-testid="stVerticalBlock"]:has(
             > [data-testid="stElementContainer"] .card-state-fade
         ) {
-            background: linear-gradient(145deg, #201416 0%, #101318 55%);
-            border: 1px solid #a73542 !important;
+            background: #1B2022;
+            border: 1px solid #FFFFFF !important;
             border-radius: 14px;
         }
         .card-state {
@@ -232,22 +239,22 @@ st.markdown(
             padding: 0.25rem 0.55rem;
         }
         .card-state-underdog {
-            background: #dcfce7;
-            color: #166534;
+            background: #4467A2;
+            color: #FFFFFF;
         }
         .card-state-fade {
-            background: #fee2e2;
-            color: #991b1b;
+            background: #FFFFFF;
+            color: #1B2022;
         }
         .compact-metric {
-            background: #1d2229;
-            border: 1px solid #2d3540;
+            background: #1B2022;
+            border: 1px solid #4467A2;
             border-radius: 9px;
             min-width: 0;
             padding: 0.62rem 0.72rem;
         }
         .metric-tip {
-            color: #94a3b8;
+            color: #FFFFFF;
             font-size: 0.68rem;
             line-height: 1.15;
             min-height: 2rem;
@@ -261,13 +268,13 @@ st.markdown(
             overflow-wrap: anywhere;
         }
         .positive {
-            color: #62e36f !important;
+            color: #4467A2 !important;
         }
         .negative {
-            color: #fb7185 !important;
+            color: #FFFFFF !important;
         }
         .neutral {
-            color: #f8fafc !important;
+            color: #FFFFFF !important;
         }
         .compact-delta {
             min-height: 1.2rem;
@@ -280,10 +287,10 @@ st.markdown(
             position: relative;
         }
         .metric-tip::after, .delta-tooltip::after {
-            background: #0f172a;
+            background: #1B2022;
             border-radius: 8px;
             bottom: calc(100% + 0.4rem);
-            color: #fff;
+            color: #FFFFFF;
             content: attr(data-tooltip);
             font-size: 0.72rem;
             font-weight: 500;
@@ -380,35 +387,106 @@ st.markdown(
             }
         }
         .eyebrow {
-            color: #d97706;
+            color: #4467A2;
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
         .hero-title {
-            font-size: clamp(2rem, 5vw, 4.25rem);
+            font-size: clamp(1.9rem, 4vw, 3.25rem);
             font-weight: 800;
             letter-spacing: -0.05em;
-            line-height: 1.02;
-            margin-bottom: 0.5rem;
+            line-height: 1.15;
+            margin-bottom: 0.65rem;
+            padding-bottom: 0.08rem;
         }
         .hero-copy {
-            color: #64748b;
-            font-size: 1.05rem;
+            color: #1B2022;
+            font-size: 0.95rem;
             max-width: 720px;
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .scorecard-grid {
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 0.35rem 0 0.85rem;
+        }
+        .scorecard-card {
+            background: #FFFFFF;
+            border: 1px solid #4467A233;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px #4467A214;
+            overflow: hidden;
+        }
+        .scorecard-card-title {
+            align-items: center;
+            background: #1B2022;
+            color: #FFFFFF;
+            display: flex;
+            font-size: 0.72rem;
+            font-weight: 800;
+            justify-content: space-between;
+            letter-spacing: 0.08em;
+            padding: 0.45rem 0.7rem;
+            text-transform: uppercase;
+        }
+        .scorecard-card-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .scorecard-stat {
+            padding: 0.65rem 0.7rem 0.72rem;
+        }
+        .scorecard-stat + .scorecard-stat {
+            border-left: 1px solid #4467A233;
+        }
+        .scorecard-stat-label {
+            color: #1B2022;
+            font-size: 0.62rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+            opacity: 0.72;
+        }
+        .scorecard-stat-value {
+            color: #1B2022;
+            font-size: 1.45rem;
+            font-weight: 750;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+        .scorecard-stat.model .scorecard-stat-value {
+            color: #4467A2;
+        }
+        @media (max-width: 900px) {
+            .scorecard-grid {
+                gap: 0.5rem;
+            }
+            .scorecard-card-title {
+                font-size: 0.65rem;
+                padding: 0.4rem 0.55rem;
+            }
+            .scorecard-stat {
+                padding: 0.55rem;
+            }
+            .scorecard-stat-label {
+                font-size: 0.56rem;
+            }
+            .scorecard-stat-value {
+                font-size: 1.18rem;
+            }
         }
         .matchup-card {
-            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #e2e8f0;
+            background: #FFFFFF;
+            border: 1px solid #4467A2;
             border-radius: 18px;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+            box-shadow: 0 8px 24px #4467A2;
             padding: 1.1rem 1.15rem;
             min-height: 330px;
         }
         .matchup-card-date {
-            color: #64748b;
+            color: #1B2022;
             font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -419,12 +497,12 @@ st.markdown(
             margin: 0.4rem 0 0.65rem;
         }
         .winner {
-            color: #0f766e;
+            color: #4467A2;
             font-size: 1.45rem;
             font-weight: 800;
         }
         .comparison {
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #4467A2;
             margin-top: 0.95rem;
             padding-top: 0.8rem;
         }
@@ -436,55 +514,47 @@ st.markdown(
             margin-top: 0.42rem;
         }
         .comparison-label {
-            color: #64748b;
+            color: #1B2022;
             font-size: 0.7rem;
             font-weight: 800;
             letter-spacing: 0.06em;
             text-transform: uppercase;
         }
         .comparison-cell {
-            background: #f8fafc;
+            background: #FFFFFF;
             border-radius: 10px;
-            color: #0f172a;
+            color: #1B2022;
             font-size: 0.82rem;
             padding: 0.58rem;
         }
         .card-detail {
-            color: #475569;
+            color: #1B2022;
             font-size: 0.88rem;
         }
         .neutral-badge {
-            background: #fff7ed;
+            background: #4467A2;
             border-radius: 999px;
-            color: #c2410c;
+            color: #FFFFFF;
             display: inline-block;
             font-size: 0.72rem;
             font-weight: 700;
             padding: 0.2rem 0.55rem;
         }
-        [data-testid="stVerticalBlock"]:has(
-            > [data-testid="stElementContainer"] .betting-board
-        ) {
-            background: #ffffff;
-            border: 1px solid #dbe3ec !important;
-            border-radius: 3px;
-            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
-            color: #0b1f35;
-            padding: 0 !important;
-        }
-        [data-testid="stVerticalBlock"]:has(
-            > [data-testid="stElementContainer"] .betting-board
-        ) [data-testid="stMarkdownContainer"] {
-            color: #0b1f35;
-        }
         .board-scroll {
+            margin-bottom: 1.15rem;
             overflow-x: auto;
+            padding-bottom: 0.1rem;
             width: 100%;
         }
         .betting-board {
-            color: #0b1f35;
+            background: #FFFFFF;
+            border: 1px solid #4467A266;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #4467A21F;
+            color: #1B2022;
             font-family: Arial, Helvetica, sans-serif;
-            min-width: 720px;
+            min-width: 620px;
+            overflow: hidden;
             width: 100%;
         }
         .board-header,
@@ -497,13 +567,13 @@ st.markdown(
         }
         .board-header {
             align-items: center;
-            background: #f6f8fb;
-            border-bottom: 2px solid #cbd7e5;
-            min-height: 3rem;
+            background: #FFFFFF;
+            border-bottom: 1px solid #4467A266;
+            min-height: 2.15rem;
         }
         .board-title,
         .board-market-title {
-            color: #607991;
+            color: #1B2022;
             font-size: 0.64rem;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -513,49 +583,49 @@ st.markdown(
         }
         .board-title {
             align-items: center;
-            color: #0b1f35;
+            color: #1B2022;
             display: flex;
             justify-content: space-between;
             letter-spacing: 0.04em;
             text-align: left;
         }
         .board-title small {
-            color: #718296;
+            color: #1B2022;
             font-size: 0.54rem;
             letter-spacing: 0;
             margin-left: 0.6rem;
         }
         .board-team-row {
             align-items: center;
-            background: #ffffff;
-            border-bottom: 1px solid #dce4ed;
-            gap: 0.55rem;
-            min-height: 5.1rem;
-            padding: 0.4rem 0.8rem;
+            background: #FFFFFF;
+            border-bottom: 1px solid #4467A233;
+            gap: 0.45rem;
+            min-height: 3.65rem;
+            padding: 0.22rem 0.65rem;
         }
         .board-team {
             align-items: center;
             display: grid;
-            gap: 0.7rem;
-            grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+            gap: 0.5rem;
+            grid-template-columns: 2rem minmax(0, 1fr) auto;
             min-width: 0;
         }
         .board-team-badge {
             align-items: center;
-            background: #edf2f7;
-            border: 1px solid #d3dce6;
+            background: #4467A2;
+            border: 1px solid #4467A2;
             border-radius: 50%;
-            color: #132b45;
+            color: #FFFFFF;
             display: flex;
-            font-size: 0.58rem;
+            font-size: 0.52rem;
             font-weight: 850;
-            height: 2.25rem;
+            height: 1.8rem;
             justify-content: center;
-            width: 2.25rem;
+            width: 1.8rem;
         }
         .board-team-name {
-            color: #005a9c;
-            font-size: 0.84rem;
+            color: #4467A2;
+            font-size: 0.76rem;
             font-weight: 500;
             min-width: 0;
             overflow: hidden;
@@ -563,24 +633,24 @@ st.markdown(
             white-space: nowrap;
         }
         .board-team-role {
-            color: #718296;
+            color: #1B2022;
             font-size: 0.58rem;
             font-weight: 700;
         }
         .board-wager {
-            background: #ffffff;
-            border: 1px solid #005a9c;
+            background: #FFFFFF;
+            border: 1px solid #4467A2;
             border-radius: 6px;
-            min-height: 3.7rem;
+            min-height: 2.65rem;
             overflow: hidden;
             position: relative;
         }
         .board-wager:hover {
-            border-color: #005a9c;
-            box-shadow: 0 0 0 1px #005a9c;
+            border-color: #4467A2;
+            box-shadow: 0 0 0 1px #4467A2;
         }
         .board-wager::before {
-            background: #005a9c;
+            background: #4467A2;
             bottom: 0;
             content: "";
             left: 0;
@@ -591,7 +661,7 @@ st.markdown(
         .board-wager-value {
             align-items: center;
             display: flex;
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             font-weight: 750;
             justify-content: center;
             line-height: 1.1;
@@ -603,21 +673,21 @@ st.markdown(
             z-index: 1;
         }
         .board-wager-value.model {
-            color: #ffffff;
+            color: #FFFFFF;
             left: 0;
         }
         .board-wager-value.market {
-            color: #005a9c;
+            color: #4467A2;
             left: 50%;
         }
         .board-footer {
             align-items: center;
-            background: #f3f6fa;
+            background: #FFFFFF;
             display: flex;
-            gap: 0.55rem;
+            gap: 0.4rem;
             justify-content: space-between;
-            min-height: 2.9rem;
-            padding: 0.55rem 0.9rem;
+            min-height: 2rem;
+            padding: 0.3rem 0.65rem;
         }
         .board-footer-left {
             align-items: center;
@@ -627,9 +697,9 @@ st.markdown(
             min-width: 0;
         }
         .board-sport-badge {
-            background: #102a43;
+            background: #1B2022;
             border-radius: 4px;
-            color: #ffffff;
+            color: #FFFFFF;
             font-size: 0.6rem;
             font-weight: 800;
             letter-spacing: 0.05em;
@@ -638,20 +708,24 @@ st.markdown(
         .board-pick,
         .board-time,
         .board-status {
-            color: #485f76;
-            font-size: 0.6rem;
+            color: #1B2022;
+            font-size: 0.56rem;
             font-weight: 600;
         }
         .board-status.positive {
-            color: #08783e !important;
+            color: #4467A2 !important;
         }
         .board-status.negative {
-            color: #b4233a !important;
+            color: #1B2022 !important;
         }
 
         @media (max-width: 900px) {
+            .block-container,
+            [data-testid="stMainBlockContainer"] {
+                max-width: 100%;
+            }
             .board-scroll::after {
-                color: #64748b;
+                color: #1B2022;
                 content: "Scroll horizontally for all markets";
                 display: block;
                 font-size: 0.65rem;
@@ -887,26 +961,37 @@ summary_markets = [
     ),
 ]
 
-for column, (
+scorecard_cards: list[str] = []
+for (
     market,
     model_successes,
     market_successes,
     market_games,
     tooltip,
-) in zip(st.columns(3), summary_markets):
-    with column:
-        st.markdown(f"### {market}")
-        model_side, market_side = st.columns(2)
-        model_side.metric(
-            "Model",
-            f"{model_successes}/{market_games}",
-            help=tooltip,
-        )
-        market_side.metric(
-            "DraftKings",
-            f"{market_successes}/{market_games}",
-            help=tooltip,
-        )
+) in summary_markets:
+    scorecard_cards.append(
+        '<div class="scorecard-card" title="'
+        + escape(tooltip, quote=True)
+        + '">'
+        '<div class="scorecard-card-title">'
+        f'<span>{escape(market)}</span><span aria-hidden="true">ⓘ</span>'
+        "</div>"
+        '<div class="scorecard-card-values">'
+        '<div class="scorecard-stat model">'
+        '<div class="scorecard-stat-label">Model</div>'
+        f'<div class="scorecard-stat-value">{model_successes}/{market_games}</div>'
+        "</div>"
+        '<div class="scorecard-stat">'
+        '<div class="scorecard-stat-label">DraftKings</div>'
+        f'<div class="scorecard-stat-value">{market_successes}/{market_games}</div>'
+        "</div>"
+        "</div>"
+        "</div>"
+    )
+st.markdown(
+    '<div class="scorecard-grid">' + "".join(scorecard_cards) + "</div>",
+    unsafe_allow_html=True,
+)
 
 st.caption(
     f"Upcoming benchmarks refreshed {data_as_of(PREDICTIONS_PATH):%B %d, %Y} at "
@@ -928,7 +1013,7 @@ st.caption(
     "white half shows DraftKings."
 )
 if "matchup_card_limit" not in st.session_state:
-    st.session_state.matchup_card_limit = 6
+    st.session_state.matchup_card_limit = 4
 card_rows = filtered.head(st.session_state.matchup_card_limit).to_dict("records")
 for game in card_rows:
     game_date = (
@@ -1059,24 +1144,29 @@ for game in card_rows:
         "</div>"
         "</div></div></div>"
     )
-    with st.container(border=True):
-        st.markdown(board_html, unsafe_allow_html=True)
+    st.markdown(board_html, unsafe_allow_html=True)
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state.matchup_card_limit
 )
+load_column, count_column = st.columns([1, 3])
 if remaining_matchups:
-    load_column, count_column = st.columns([1, 2])
     if load_column.button(
-        f"Load {min(6, remaining_matchups)} more matchups",
+        f"Load {min(4, remaining_matchups)} more",
         use_container_width=True,
         type="primary",
     ):
-        st.session_state.matchup_card_limit += 6
+        st.session_state.matchup_card_limit += 4
         st.rerun()
-    count_column.caption(
-        f"Showing {len(card_rows):,} of {len(filtered):,} matching games."
+else:
+    load_column.button(
+        "All matchups loaded",
+        disabled=True,
+        use_container_width=True,
     )
+count_column.caption(
+    f"Showing {len(card_rows):,} of {len(filtered):,} matching games."
+)
 
 st.caption(
     "Model outputs are estimates for exploration, not guarantees or betting advice. "

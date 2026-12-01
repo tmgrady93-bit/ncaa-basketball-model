@@ -13,7 +13,7 @@ st.set_page_config(
 )
 
 st.markdown(
-    '<div style="color:#d97706;font-size:0.78rem;font-weight:700;'
+    '<div style="color:#4467A2;font-size:0.78rem;font-weight:700;'
     'letter-spacing:0.12em;text-transform:uppercase;">MODEL GUIDE</div>',
     unsafe_allow_html=True,
 )
