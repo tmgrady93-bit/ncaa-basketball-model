@@ -312,3 +312,55 @@ def test_score_model_history_matches_late_game_on_following_utc_date() -> None:
 
     assert len(scorecard) == 1
     assert scorecard.loc[0, "actual_winner"] == "UC San Diego Tritons"
+
+
+def test_score_model_history_only_scores_requested_date() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": ["2026-11-28", "2026-11-29"],
+            "matchup": ["Alpha @ Beta", "Gamma @ Delta"],
+            "team_1": ["Alpha", "Gamma"],
+            "team_2": ["Beta", "Delta"],
+            "predicted_team": ["Beta", "Delta"],
+            "win_pct": [60.0, 70.0],
+            "point_spread": [3.0, 5.0],
+            "projected_total": [145.0, 150.0],
+        }
+    )
+    odds = pd.DataFrame(
+        {
+            "commence_time": [
+                "2026-11-28T23:00:00Z",
+                "2026-11-29T23:00:00Z",
+            ],
+            "home": ["Beta", "Delta"],
+            "away": ["Alpha", "Gamma"],
+            "market_favorite": ["Beta", "Delta"],
+            "market_win_pct": [65.0, 75.0],
+            "market_spread": [4.0, 6.0],
+            "market_total": [148.0, 152.0],
+            "event_id": ["alpha-beta", "gamma-delta"],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "commence_time": pd.to_datetime(
+                ["2026-11-28T23:00:00Z", "2026-11-29T23:00:00Z"],
+                utc=True,
+            ),
+            "home": ["Beta", "Delta"],
+            "away": ["Alpha", "Gamma"],
+            "home_score": [75, 80],
+            "away_score": [70, 72],
+        }
+    )
+
+    scorecard = score_model_history(
+        predictions,
+        odds,
+        scores,
+        score_date=date(2026, 11, 29),
+    )
+
+    assert scorecard["game_date"].tolist() == [date(2026, 11, 29)]
+    assert scorecard["matchup"].tolist() == ["Gamma @ Delta"]

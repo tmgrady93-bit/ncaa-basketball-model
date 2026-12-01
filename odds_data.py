@@ -609,6 +609,7 @@ def score_model_history(
 ) -> pd.DataFrame:
     scored = match_predictions_to_odds(model_predictions, odds)
     scored["game_date"] = pd.to_datetime(scored["game_date"]).dt.date
+    scored = scored[scored["game_date"].eq(score_date)].copy()
     completed_scores = scores.copy()
     completed_scores["game_date"] = (
         completed_scores["commence_time"]
@@ -744,6 +745,9 @@ def refresh_current_benchmarks(
     live_payload = fetch_odds_snapshot(api_key)
     live_odds = summarize_odds_snapshot(live_payload)
     matched_upcoming = match_predictions_to_odds(upcoming_predictions, live_odds)
+    matched_upcoming["benchmark_refreshed_at"] = datetime.now(
+        timezone.utc
+    ).isoformat(timespec="seconds")
 
     output_dir.mkdir(parents=True, exist_ok=True)
     live_odds.to_csv(output_dir / "draftkings_ncaab_odds.csv", index=False)

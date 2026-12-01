@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from typing import Iterable
 
 import pandas as pd
+
+
+CENTRAL_TIMEZONE = ZoneInfo("America/Chicago")
 
 REQUIRED_COLUMNS = {
     "game_date",
@@ -144,6 +148,20 @@ def load_predictions(path: Path, schedule_path: Path | None = None) -> pd.DataFr
     ):
         if column in predictions:
             predictions[column] = pd.to_numeric(predictions[column], errors="coerce")
+    if "benchmark_refreshed_at" in predictions:
+        refreshed_at = pd.to_datetime(
+            predictions["benchmark_refreshed_at"], utc=True, errors="coerce"
+        )
+        latest_refresh = refreshed_at.max()
+        if pd.notna(latest_refresh):
+            local_refresh = latest_refresh.tz_convert(
+                CENTRAL_TIMEZONE
+            ).tz_localize(None)
+            elapsed_today = (
+                predictions["game_date"].eq(local_refresh.date())
+                & predictions["tipoff_datetime"].lt(local_refresh)
+            )
+            predictions = predictions[~elapsed_today]
     return predictions.sort_values(
         ["tipoff_datetime", "matchup"], na_position="last"
     ).reset_index(drop=True)

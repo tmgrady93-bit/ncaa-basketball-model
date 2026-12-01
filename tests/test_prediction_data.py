@@ -122,6 +122,48 @@ def test_load_predictions_uses_canonical_schedule_names(tmp_path) -> None:
     assert predictions.loc[0, "projected_total"] == 148.5
 
 
+def test_load_predictions_hides_only_elapsed_games_on_refresh_date(
+    tmp_path,
+) -> None:
+    prediction_file = tmp_path / "predictions.csv"
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-23", "2026-11-23", "2026-11-24"],
+            "game_time": ["6:00 PM", "9:00 PM", "6:00 PM"],
+            "matchup": ["Alpha @ Beta", "Gamma @ Delta", "Epsilon @ Zeta"],
+            "venue": ["Arena", "Arena", "Arena"],
+            "neutral_site": [False, False, False],
+            "predicted_team": ["Beta", "Delta", "Zeta"],
+            "win_pct": [60.0, 65.0, 70.0],
+            "point_spread": [2.5, 3.5, 4.5],
+            "projected_total": [148.5, 151.0, 153.0],
+            "benchmark_refreshed_at": [
+                "2026-11-24T02:00:00+00:00",
+                "2026-11-24T02:00:00+00:00",
+                "2026-11-24T02:00:00+00:00",
+            ],
+        }
+    ).to_csv(prediction_file, index=False)
+    schedule_file = tmp_path / "schedule.csv"
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-23", "2026-11-23", "2026-11-24"],
+            "game_time": ["6:00 PM", "9:00 PM", "6:00 PM"],
+            "matchup": ["Alpha @ Beta", "Gamma @ Delta", "Epsilon @ Zeta"],
+            "venue": ["Arena", "Arena", "Arena"],
+            "team_1": ["Alpha", "Gamma", "Epsilon"],
+            "team_2": ["Beta", "Delta", "Zeta"],
+        }
+    ).to_csv(schedule_file, index=False)
+
+    predictions = load_predictions(prediction_file, schedule_file)
+
+    assert predictions["matchup"].tolist() == [
+        "Gamma @ Delta",
+        "Epsilon @ Zeta",
+    ]
+
+
 def test_load_yesterday_scorecard_parses_results(tmp_path) -> None:
     scorecard_file = tmp_path / "scorecard.csv"
     pd.DataFrame(
