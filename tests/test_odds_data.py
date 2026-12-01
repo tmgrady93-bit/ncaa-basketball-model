@@ -264,6 +264,52 @@ def test_score_model_history_matches_abbreviated_mascot_names() -> None:
     assert scorecard.loc[0, "model_total_correct"]
 
 
+def test_score_model_history_uses_team_side_for_abbreviated_pick() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": ["2026-11-23"],
+            "matchup": ["Morehead St @ E Tennessee St"],
+            "team_1": ["Morehead St"],
+            "team_2": ["E Tennessee St"],
+            "predicted_team": ["ETSU"],
+            "win_pct": [80.0],
+            "point_spread": [12.0],
+            "projected_total": [148.0],
+        }
+    )
+    odds = pd.DataFrame(
+        {
+            "commence_time": ["2026-11-23T22:00:00Z"],
+            "home": ["East Tennessee St Buccaneers"],
+            "away": ["Morehead St Eagles"],
+            "market_favorite": ["East Tennessee St Buccaneers"],
+            "market_win_pct": [75.0],
+            "market_spread": [13.0],
+            "market_total": [146.0],
+            "event_id": ["etsu-morehead"],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "commence_time": pd.to_datetime(
+                ["2026-11-23T22:00:00Z"], utc=True
+            ),
+            "home": ["East Tennessee St Buccaneers"],
+            "away": ["Morehead St Eagles"],
+            "home_score": [81],
+            "away_score": [77],
+        }
+    )
+
+    scorecard = score_model_history(
+        predictions, odds, scores, score_date=date(2026, 11, 23)
+    )
+
+    assert scorecard.loc[0, "model_correct"]
+    assert scorecard.loc[0, "model_spread_correct"]
+    assert not scorecard.loc[0, "market_spread_correct"]
+
+
 def test_score_model_history_matches_late_game_on_following_utc_date() -> None:
     predictions = pd.DataFrame(
         {

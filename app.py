@@ -695,6 +695,16 @@ st.markdown(
             }
         }
         @media (max-width: 600px) {
+            [data-testid="stSegmentedControl"] [role="radiogroup"] {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+            }
+            [data-testid="stSegmentedControl"] [role="radio"] {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
             .betting-board {
                 min-width: 0;
             }
@@ -814,7 +824,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-search_column, sort_column = st.columns([3, 1])
+search_column, sort_column = st.columns([2.5, 1.5])
 with search_column:
     search_query = st.text_input(
         "Find a team",
@@ -829,11 +839,23 @@ with sort_column:
         "Sort results",
         options=[
             "Tip-off time",
-            "Highest win probability",
-            "Largest projected spread",
-            "Largest model edge",
-            "Team name",
+            "Model edge",
+            "Benchmark edge",
+            "Home team name",
         ],
+        help=(
+            "Tip-off time sorts by scheduled start. Model edge sorts by the "
+            "model's win-probability difference from DraftKings. Benchmark edge "
+            "sorts the inverse, highlighting where DraftKings is more confident. "
+            "Home team name uses the canonical scheduled home team. Choose "
+            "Ascending or Descending to reverse the selected order."
+        ),
+    )
+    sort_direction = st.segmented_control(
+        "Sort direction",
+        options=["Ascending", "Descending"],
+        default="Ascending",
+        label_visibility="collapsed",
     )
 
 filtered = filter_predictions(
@@ -862,18 +884,29 @@ if benchmark_only and not search_query.strip():
             "Showing model-only projections until the odds refresh completes."
         )
 
-if sort_by == "Highest win probability":
-    filtered = filtered.sort_values("win_pct", ascending=False)
-elif sort_by == "Largest projected spread":
-    filtered = filtered.sort_values("point_spread", ascending=False)
-elif sort_by == "Largest model edge":
+ascending = sort_direction == "Ascending"
+if sort_by == "Model edge":
     filtered = filtered.sort_values(
-        "model_win_probability_edge", ascending=False, na_position="last"
+        "model_win_probability_edge", ascending=ascending, na_position="last"
     )
-elif sort_by == "Team name":
-    filtered = filtered.sort_values(["team_1", "team_2"])
+elif sort_by == "Benchmark edge":
+    filtered = filtered.assign(
+        benchmark_win_probability_edge=-filtered[
+            "model_win_probability_edge"
+        ]
+    ).sort_values(
+        "benchmark_win_probability_edge",
+        ascending=ascending,
+        na_position="last",
+    )
+elif sort_by == "Home team name":
+    filtered = filtered.sort_values(
+        "home_team", ascending=ascending, na_position="last"
+    )
 else:
-    filtered = filtered.sort_values("tipoff_datetime")
+    filtered = filtered.sort_values(
+        "tipoff_datetime", ascending=ascending, na_position="last"
+    )
 
 scorecard_date = yesterday["game_date"].iloc[0]
 st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
@@ -1007,7 +1040,12 @@ for game in card_rows:
         else:
             spread_main = "—"
 
-        is_model_pick = same_team(team, game["predicted_team"])
+        predicted_team_index = game.get("predicted_team_index")
+        is_model_pick = (
+            index + 1 == int(predicted_team_index)
+            if pd.notna(predicted_team_index)
+            else same_team(team, game["predicted_team"])
+        )
         model_margin = (
             -float(game["point_spread"])
             if is_model_pick

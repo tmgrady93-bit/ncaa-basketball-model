@@ -49,7 +49,8 @@ jobs:
           python scripts/refresh_model_data.py \
             --data-root data/mbb \
             --schedule data/schedule_2027_upcoming.csv \
-            --output data/2027_upcoming_predictions.csv
+            --output data/2027_upcoming_predictions.csv \
+            --yesterday-output data/yesterday_model_predictions.csv
 
       - name: Refresh DraftKings comparisons
         if: steps.schedule.outputs.run == 'true'

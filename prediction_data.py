@@ -78,6 +78,8 @@ def load_predictions(path: Path, schedule_path: Path | None = None) -> pd.DataFr
             "venue",
             "team_1",
             "team_2",
+            "away",
+            "home",
         }
         missing_schedule_columns = schedule_columns.difference(schedule.columns)
         if missing_schedule_columns:
@@ -102,8 +104,36 @@ def load_predictions(path: Path, schedule_path: Path | None = None) -> pd.DataFr
             )
         predictions["team_1"] = predictions["team_1_canonical"]
         predictions["team_2"] = predictions["team_2_canonical"]
+        predictions["home_team"] = predictions["home"]
+        predicted_team_source = (
+            predictions["model_predicted_team"]
+            if "model_predicted_team" in predictions
+            else predictions["predicted_team"]
+        )
+        predicted_team_1 = predicted_team_source.eq(predictions["away"]) | (
+            predicted_team_source.eq(predictions["team_1"])
+        )
+        predicted_team_2 = predicted_team_source.eq(predictions["home"]) | (
+            predicted_team_source.eq(predictions["team_2"])
+        )
+        ambiguous_predictions = predicted_team_1.eq(predicted_team_2)
+        if ambiguous_predictions.any():
+            raise ValueError(
+                f"{int(ambiguous_predictions.sum())} prediction rows could not be "
+                "assigned to exactly one scheduled team."
+            )
+        predictions["predicted_team_index"] = predicted_team_2.astype(int) + 1
+        predictions["predicted_team"] = predictions["team_1"].where(
+            predicted_team_1, predictions["team_2"]
+        )
         predictions = predictions.drop(
-            columns=["_merge", "team_1_canonical", "team_2_canonical"]
+            columns=[
+                "_merge",
+                "team_1_canonical",
+                "team_2_canonical",
+                "away",
+                "home",
+            ]
         )
     for display_column, target_column in (
         ("matchup_display", "matchup"),

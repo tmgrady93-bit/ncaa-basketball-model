@@ -3,7 +3,9 @@ from __future__ import annotations
 import argparse
 import shutil
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -25,6 +27,7 @@ TOTAL_FEATURES = [
     "home_prior_d_pts",
     "away_prior_d_pts",
 ]
+CENTRAL_TIMEZONE = ZoneInfo("America/Chicago")
 
 
 def download_training_data(data_root: Path) -> None:
@@ -341,10 +344,15 @@ def build_upcoming_predictions(
     margins = np.where(
         neutral, margin_without_intercept, margin_home_predictions
     )
-    schedule["predicted_team"] = np.where(
+    schedule["predicted_team_index"] = np.where(
         probabilities >= 0.5,
-        np.where(neutral, schedule["team_1"], schedule["home"]),
-        np.where(neutral, schedule["team_2"], schedule["away"]),
+        np.where(neutral, 1, 2),
+        np.where(neutral, 2, 1),
+    )
+    schedule["predicted_team"] = np.where(
+        schedule["predicted_team_index"].eq(1),
+        schedule["team_1"],
+        schedule["team_2"],
     )
     schedule["win_pct"] = (
         100 * np.maximum(probabilities, 1 - probabilities)
@@ -384,11 +392,31 @@ def build_upcoming_predictions(
             "venue",
             "neutral_site",
             "predicted_team",
+            "predicted_team_index",
             "win_pct",
             "point_spread",
             "projected_total",
         ]
     ].sort_values(["game_date", "game_time"], na_position="last")
+
+
+def snapshot_yesterday_predictions(
+    existing_predictions_path: Path,
+    snapshot_path: Path | None,
+    as_of: date,
+) -> bool:
+    if snapshot_path is None or not existing_predictions_path.is_file():
+        return False
+
+    existing = pd.read_csv(existing_predictions_path)
+    game_dates = pd.to_datetime(existing["game_date"], errors="raise").dt.date
+    snapshot = existing[game_dates.eq(as_of - timedelta(days=1))].copy()
+    if snapshot.empty:
+        return False
+
+    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+    snapshot.to_csv(snapshot_path, index=False)
+    return True
 
 
 def main() -> None:
@@ -399,9 +427,24 @@ def main() -> None:
     parser.add_argument("--schedule", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
+        "--yesterday-output",
+        type=Path,
+        help="Snapshot yesterday's pregame projections before replacing output.",
+    )
+    parser.add_argument(
         "--skip-download", action="store_true", help="Use existing parquet files."
     )
     args = parser.parse_args()
+
+    local_today = pd.Timestamp.now(CENTRAL_TIMEZONE).date()
+    snapshotted = snapshot_yesterday_predictions(
+        args.output, args.yesterday_output, local_today
+    )
+    if args.yesterday_output and not snapshotted and args.yesterday_output.is_file():
+        print(
+            "No pregame rows were available to snapshot; keeping the previous "
+            "yesterday predictions."
+        )
 
     if not args.skip_download:
         download_training_data(args.data_root)
@@ -417,6 +460,11 @@ def main() -> None:
         f"Generated {len(predictions):,} projections from "
         f"{len(games):,} completed games."
     )
+    if snapshotted:
+        print(
+            f"Snapshotted pregame projections for "
+            f"{local_today - timedelta(days=1)}."
+        )
 
 
 if __name__ == "__main__":

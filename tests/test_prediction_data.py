@@ -10,6 +10,7 @@ from prediction_data import (
     load_yesterday_scorecard,
     split_matchup,
 )
+from scripts.refresh_model_data import snapshot_yesterday_predictions
 
 
 def sample_predictions() -> pd.DataFrame:
@@ -112,6 +113,8 @@ def test_load_predictions_uses_canonical_schedule_names(tmp_path) -> None:
             "venue": ["Arena"],
             "team_1": ["Eastern Wash."],
             "team_2": ["UNLV"],
+            "away": ["E Washington"],
+            "home": ["UNLV"],
         }
     ).to_csv(schedule_file, index=False)
 
@@ -119,6 +122,7 @@ def test_load_predictions_uses_canonical_schedule_names(tmp_path) -> None:
 
     assert predictions.loc[0, "team_1"] == "Eastern Wash."
     assert predictions.loc[0, "team_2"] == "UNLV"
+    assert predictions.loc[0, "predicted_team_index"] == 2
     assert predictions.loc[0, "projected_total"] == 148.5
 
 
@@ -153,6 +157,8 @@ def test_load_predictions_hides_only_elapsed_games_on_refresh_date(
             "venue": ["Arena", "Arena", "Arena"],
             "team_1": ["Alpha", "Gamma", "Epsilon"],
             "team_2": ["Beta", "Delta", "Zeta"],
+            "away": ["Alpha", "Gamma", "Epsilon"],
+            "home": ["Beta", "Delta", "Zeta"],
         }
     ).to_csv(schedule_file, index=False)
 
@@ -190,3 +196,19 @@ def test_load_yesterday_scorecard_parses_results(tmp_path) -> None:
 
     assert scorecard.loc[0, "model_correct"]
     assert not scorecard.loc[0, "market_correct"]
+
+
+def test_snapshot_yesterday_predictions_preserves_pregame_rows(tmp_path) -> None:
+    predictions_file = tmp_path / "upcoming.csv"
+    snapshot_file = tmp_path / "yesterday.csv"
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-29", "2026-11-30"],
+            "matchup": ["Alpha @ Beta", "Gamma @ Delta"],
+        }
+    ).to_csv(predictions_file, index=False)
+
+    assert snapshot_yesterday_predictions(
+        predictions_file, snapshot_file, date(2026, 11, 30)
+    )
+    assert pd.read_csv(snapshot_file)["matchup"].tolist() == ["Alpha @ Beta"]

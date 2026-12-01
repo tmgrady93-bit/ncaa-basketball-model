@@ -396,6 +396,18 @@ def _team_similarity(first: Any, second: Any) -> float:
     return SequenceMatcher(None, first_normalized, second_normalized).ratio()
 
 
+def _best_team_index(
+    reference: Any, team_1: Any, team_2: Any
+) -> int | None:
+    similarities = (
+        _team_similarity(reference, team_1),
+        _team_similarity(reference, team_2),
+    )
+    if max(similarities) <= 0:
+        return None
+    return 1 if similarities[0] >= similarities[1] else 2
+
+
 def same_team(first: Any, second: Any, threshold: float = 0.8) -> bool:
     return _team_similarity(first, second) >= threshold
 
@@ -654,10 +666,29 @@ def score_model_history(
                 best_index = score_index
         if best_index is None:
             matched_scores.append(
-                {"home_score": None, "away_score": None, "actual_winner": None}
+                {
+                    "home_score": None,
+                    "away_score": None,
+                    "actual_winner": None,
+                    "actual_team_index": None,
+                }
             )
             continue
         result = completed_scores.loc[best_index]
+        direct = (
+            _team_similarity(prediction["team_1"], result["away"])
+            + _team_similarity(prediction["team_2"], result["home"])
+        ) / 2
+        reversed_score = (
+            _team_similarity(prediction["team_1"], result["home"])
+            + _team_similarity(prediction["team_2"], result["away"])
+        ) / 2
+        home_team_index = 1 if reversed_score > direct else 2
+        actual_team_index = (
+            home_team_index
+            if result["home_score"] > result["away_score"]
+            else 3 - home_team_index
+        )
         available_scores.discard(best_index)
         matched_scores.append(
             {
@@ -668,18 +699,37 @@ def score_model_history(
                     if result["home_score"] > result["away_score"]
                     else result["away"]
                 ),
+                "actual_team_index": actual_team_index,
             }
         )
 
     actuals = pd.DataFrame(matched_scores, index=scored.index)
     scored = pd.concat([scored, actuals], axis=1)
-    scored["model_correct"] = scored.apply(
-        lambda row: same_team(row["predicted_team"], row["actual_winner"]),
+    if "predicted_team_index" in scored:
+        predicted_team_index = pd.to_numeric(
+            scored["predicted_team_index"], errors="coerce"
+        )
+    else:
+        predicted_team_index = scored.apply(
+            lambda row: _best_team_index(
+                row["predicted_team"], row["team_1"], row["team_2"]
+            ),
+            axis=1,
+        )
+    market_team_index = scored.apply(
+        lambda row: _best_team_index(
+            row["market_favorite"], row["team_1"], row["team_2"]
+        )
+        if pd.notna(row["market_favorite"])
+        else None,
         axis=1,
     )
-    scored["market_correct"] = scored.apply(
-        lambda row: same_team(row["market_favorite"], row["actual_winner"]),
-        axis=1,
+    scored["predicted_team_index"] = predicted_team_index
+    scored["model_correct"] = (
+        predicted_team_index.eq(scored["actual_team_index"])
+    )
+    scored["market_correct"] = (
+        market_team_index.eq(scored["actual_team_index"])
     )
     scored["actual_total"] = scored["home_score"] + scored["away_score"]
     scored["actual_margin"] = (
@@ -696,7 +746,9 @@ def score_model_history(
     scored["actual_margin_for_market"] = scored.apply(
         lambda row: (
             row["actual_margin"]
-            if same_team(row["market_favorite"], row["actual_winner"])
+            if row["market_favorite"] is not None
+            and pd.notna(row["market_favorite"])
+            and row["market_correct"]
             else -row["actual_margin"]
         ),
         axis=1,
@@ -704,7 +756,8 @@ def score_model_history(
     scored["model_margin_for_market"] = scored.apply(
         lambda row: (
             row["point_spread"]
-            if same_team(row["predicted_team"], row["market_favorite"])
+            if row["predicted_team_index"]
+            == market_team_index.loc[row.name]
             else -row["point_spread"]
         ),
         axis=1,
