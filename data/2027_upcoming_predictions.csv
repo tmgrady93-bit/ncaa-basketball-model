@@ -1,14 +1,4 @@
 game_date,game_time,matchup,venue,neutral_site,predicted_team,win_pct,point_spread,projected_total
-2026-11-30,6:30 PM,Rider @ UConn,M&T Bank Center at Harry A. Gampel Pavilion,False,UConn,98.4,34.9,141.5
-2026-11-30,7:00 PM,Florida A&M @ Kennesaw St,VyStar Arena,False,Kennesaw St.,94.4,24.1,153.1
-2026-11-30,7:00 PM,Binghamton @ F Dickinson,Bogota Savings Bank Center,False,Binghamton,58.2,2.6,138.3
-2026-11-30,7:30 PM,SE Missouri St @ Wichita St,Charles Koch Arena,False,Wichita St.,91.7,20.5,154.9
-2026-11-30,8:00 PM,W Illinois @ Hou Christian,Sharp Gymnasium,False,Houston Christian,79.5,11.7,143.7
-2026-11-30,8:00 PM,Montana St @ South Dakota,Sanford Coyote Sports Center,False,Montana St.,59.3,3.0,149.8
-2026-11-30,8:00 PM,Chicago St @ Evansville,Ford Center,False,Evansville,81.6,12.8,148.1
-2026-11-30,8:00 PM,Lindenwood @ Missouri St,Great Southern Bank Arena,False,Missouri St.,69.6,7.2,144.8
-2026-11-30,8:00 PM,Washington St @ Murray St,CFSB Center,False,Murray St.,82.7,13.4,159.1
-2026-11-30,9:00 PM,Montana @ Arizona St,Desert Financial Arena,False,Arizona St.,88.1,17.1,147.9
 2026-12-01,10:00 PM,Norfolk St @ Seattle,Redhawk Center,False,Seattle U,93.4,22.7,147.3
 2026-12-01,10:00 PM,Oregon @ UCLA,Pauley Pavilion,False,UCLA,84.4,14.5,149.9
 2026-12-01,11:00 AM,S Indiana @ W Georgia,The Coliseum,False,West Ga.,59.7,3.5,151.3
