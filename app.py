@@ -542,15 +542,46 @@ st.markdown(
             font-family: Arial, Helvetica, sans-serif;
             min-width: 620px;
             overflow: hidden;
+            position: relative;
             width: 100%;
+        }
+        .board-schedule {
+            border-right: 1px solid #C13B3333;
+            bottom: 2rem;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 5.25rem;
+        }
+        .board-date,
+        .board-tipoff {
+            color: #1B2022;
+            left: 0;
+            position: absolute;
+            text-align: center;
+            width: 100%;
+        }
+        .board-date {
+            font-size: 0.54rem;
+            font-weight: 750;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            top: 0.65rem;
+        }
+        .board-tipoff {
+            font-size: 0.66rem;
+            font-weight: 800;
+            top: calc(2.15rem + 3.65rem);
+            transform: translateY(-50%);
         }
         .board-header,
         .board-team-row {
             display: grid;
-            grid-template-columns: minmax(210px, 1.9fr) minmax(70px, 0.55fr) repeat(
+            grid-template-columns: minmax(190px, 1.9fr) repeat(
                 3,
                 minmax(135px, 1fr)
             );
+            margin-left: 5.25rem;
         }
         .board-header {
             align-items: center;
@@ -576,8 +607,7 @@ st.markdown(
             letter-spacing: 0.04em;
             text-align: left;
         }
-        .board-title small,
-        .board-time-column {
+        .board-title small {
             color: #1B2022;
             font-size: 0.54rem;
             letter-spacing: 0;
@@ -597,13 +627,6 @@ st.markdown(
             gap: 0.5rem;
             grid-template-columns: minmax(0, 1fr) auto;
             min-width: 0;
-        }
-        .board-time-column {
-            align-items: center;
-            display: flex;
-            font-weight: 700;
-            justify-content: center;
-            text-align: center;
         }
         .board-team-name {
             color: #C13B33;
@@ -669,6 +692,7 @@ st.markdown(
             gap: 0.4rem;
             justify-content: space-between;
             min-height: 2rem;
+            margin-left: 5.25rem;
             padding: 0.3rem 0.65rem;
         }
         .board-footer-left {
@@ -1046,9 +1070,6 @@ for game in card_rows:
             f'<span class="board-team-name">{escape(team)}</span>'
             f'<span class="board-team-role">{escape(role)}</span>'
             "</div>"
-            '<div class="board-time-column">'
-            f'{escape(str(game["game_time"])) if index == 0 else "&nbsp;"}'
-            "</div>"
             '<div class="board-wager">'
             f'<span class="board-wager-value model" title="Model spread">{model_margin:+.1f}</span>'
             f'<span class="board-wager-value market" title="DraftKings spread">{escape(spread_main)}</span>'
@@ -1071,11 +1092,12 @@ for game in card_rows:
         venue_detail += " · Neutral site"
     board_html = (
         '<div class="board-scroll"><div class="betting-board">'
-        '<div class="board-header">'
-        '<div class="board-title">NCAAB'
-        f"<small>{escape(game_date)}</small>"
+        '<div class="board-schedule">'
+        f'<div class="board-date">{escape(game_date)}</div>'
+        f'<div class="board-tipoff">{escape(str(game["game_time"]))}</div>'
         "</div>"
-        '<div class="board-market-title">Tip-off</div>'
+        '<div class="board-header">'
+        '<div class="board-title">NCAAB</div>'
         '<div class="board-market-title">Spread</div>'
         '<div class="board-market-title">Money</div>'
         '<div class="board-market-title">Total</div>'
