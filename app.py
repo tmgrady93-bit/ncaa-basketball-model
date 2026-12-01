@@ -39,13 +39,6 @@ def probability_color(value: object) -> str:
         return "neutral"
 
 
-def team_initials(team: str) -> str:
-    words = [word for word in str(team).replace(".", "").split() if word]
-    if not words:
-        return "—"
-    return "".join(word[0] for word in words[:3]).upper()
-
-
 def render_delta(
     value: object,
     tooltip: str,
@@ -117,7 +110,7 @@ st.markdown(
             > [data-testid="stElementContainer"] .betting-card-marker
         ) {
             background: #1B2022;
-            border-color: #4467A2 !important;
+            border-color: #C13B33 !important;
             border-radius: 14px;
             box-shadow: 0 14px 36px #1B2022;
             color: #FFFFFF;
@@ -164,7 +157,7 @@ st.markdown(
         }
         .team-line {
             align-items: center;
-            border-top: 1px solid #4467A2;
+            border-top: 1px solid #C13B33;
             display: grid;
             gap: 0.65rem;
             grid-template-columns: 2.25rem minmax(0, 1fr) auto;
@@ -173,7 +166,7 @@ st.markdown(
         }
         .team-logo {
             align-items: center;
-            background: #4467A2;
+            background: #C13B33;
             border: 1px solid #FFFFFF;
             border-radius: 9px;
             color: #FFFFFF;
@@ -220,7 +213,7 @@ st.markdown(
             > [data-testid="stElementContainer"] .card-state-underdog
         ) {
             background: #1B2022;
-            border: 1px solid #4467A2 !important;
+            border: 1px solid #C13B33 !important;
             border-radius: 14px;
         }
         [data-testid="stVerticalBlock"]:has(
@@ -239,7 +232,7 @@ st.markdown(
             padding: 0.25rem 0.55rem;
         }
         .card-state-underdog {
-            background: #4467A2;
+            background: #C13B33;
             color: #FFFFFF;
         }
         .card-state-fade {
@@ -248,7 +241,7 @@ st.markdown(
         }
         .compact-metric {
             background: #1B2022;
-            border: 1px solid #4467A2;
+            border: 1px solid #C13B33;
             border-radius: 9px;
             min-width: 0;
             padding: 0.62rem 0.72rem;
@@ -268,7 +261,7 @@ st.markdown(
             overflow-wrap: anywhere;
         }
         .positive {
-            color: #4467A2 !important;
+            color: #C13B33 !important;
         }
         .negative {
             color: #FFFFFF !important;
@@ -387,7 +380,7 @@ st.markdown(
             }
         }
         .eyebrow {
-            color: #4467A2;
+            color: #C13B33;
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.12em;
@@ -409,9 +402,9 @@ st.markdown(
         }
         .scorecard-card {
             background: #FFFFFF;
-            border: 1px solid #4467A233;
+            border: 1px solid #C13B3333;
             border-radius: 10px;
-            box-shadow: 0 2px 7px #4467A214;
+            box-shadow: 0 2px 7px #C13B3314;
             overflow: hidden;
         }
         .scorecard-card-title {
@@ -434,7 +427,7 @@ st.markdown(
             padding: 0.65rem 0.7rem 0.72rem;
         }
         .scorecard-stat + .scorecard-stat {
-            border-left: 1px solid #4467A233;
+            border-left: 1px solid #C13B3333;
         }
         .scorecard-stat-label {
             color: #1B2022;
@@ -451,7 +444,7 @@ st.markdown(
             line-height: 1.1;
         }
         .scorecard-stat.model .scorecard-stat-value {
-            color: #4467A2;
+            color: #C13B33;
         }
         @media (max-width: 900px) {
             .scorecard-grid {
@@ -473,9 +466,9 @@ st.markdown(
         }
         .matchup-card {
             background: #FFFFFF;
-            border: 1px solid #4467A2;
+            border: 1px solid #C13B33;
             border-radius: 18px;
-            box-shadow: 0 8px 24px #4467A2;
+            box-shadow: 0 8px 24px #C13B33;
             padding: 1.1rem 1.15rem;
             min-height: 330px;
         }
@@ -491,12 +484,12 @@ st.markdown(
             margin: 0.4rem 0 0.65rem;
         }
         .winner {
-            color: #4467A2;
+            color: #C13B33;
             font-size: 1.45rem;
             font-weight: 800;
         }
         .comparison {
-            border-top: 1px solid #4467A2;
+            border-top: 1px solid #C13B33;
             margin-top: 0.95rem;
             padding-top: 0.8rem;
         }
@@ -526,7 +519,7 @@ st.markdown(
             font-size: 0.88rem;
         }
         .neutral-badge {
-            background: #4467A2;
+            background: #C13B33;
             border-radius: 999px;
             color: #FFFFFF;
             display: inline-block;
@@ -542,9 +535,9 @@ st.markdown(
         }
         .betting-board {
             background: #FFFFFF;
-            border: 1px solid #4467A266;
+            border: 1px solid #C13B3366;
             border-radius: 12px;
-            box-shadow: 0 3px 10px #4467A21F;
+            box-shadow: 0 3px 10px #C13B331F;
             color: #1B2022;
             font-family: Arial, Helvetica, sans-serif;
             min-width: 620px;
@@ -554,7 +547,7 @@ st.markdown(
         .board-header,
         .board-team-row {
             display: grid;
-            grid-template-columns: minmax(230px, 2.25fr) repeat(
+            grid-template-columns: minmax(210px, 1.9fr) minmax(70px, 0.55fr) repeat(
                 3,
                 minmax(135px, 1fr)
             );
@@ -562,7 +555,7 @@ st.markdown(
         .board-header {
             align-items: center;
             background: #FFFFFF;
-            border-bottom: 1px solid #4467A266;
+            border-bottom: 1px solid #C13B3366;
             min-height: 2.15rem;
         }
         .board-title,
@@ -583,7 +576,8 @@ st.markdown(
             letter-spacing: 0.04em;
             text-align: left;
         }
-        .board-title small {
+        .board-title small,
+        .board-time-column {
             color: #1B2022;
             font-size: 0.54rem;
             letter-spacing: 0;
@@ -592,7 +586,7 @@ st.markdown(
         .board-team-row {
             align-items: center;
             background: #FFFFFF;
-            border-bottom: 1px solid #4467A233;
+            border-bottom: 1px solid #C13B3333;
             gap: 0.45rem;
             min-height: 3.65rem;
             padding: 0.22rem 0.65rem;
@@ -601,24 +595,18 @@ st.markdown(
             align-items: center;
             display: grid;
             gap: 0.5rem;
-            grid-template-columns: 2rem minmax(0, 1fr) auto;
+            grid-template-columns: minmax(0, 1fr) auto;
             min-width: 0;
         }
-        .board-team-badge {
+        .board-time-column {
             align-items: center;
-            background: #4467A2;
-            border: 1px solid #4467A2;
-            border-radius: 50%;
-            color: #FFFFFF;
             display: flex;
-            font-size: 0.52rem;
-            font-weight: 850;
-            height: 1.8rem;
+            font-weight: 700;
             justify-content: center;
-            width: 1.8rem;
+            text-align: center;
         }
         .board-team-name {
-            color: #4467A2;
+            color: #C13B33;
             font-size: 0.76rem;
             font-weight: 500;
             min-width: 0;
@@ -633,18 +621,18 @@ st.markdown(
         }
         .board-wager {
             background: #FFFFFF;
-            border: 1px solid #4467A2;
+            border: 1px solid #C13B33;
             border-radius: 6px;
             min-height: 2.65rem;
             overflow: hidden;
             position: relative;
         }
         .board-wager:hover {
-            border-color: #4467A2;
-            box-shadow: 0 0 0 1px #4467A2;
+            border-color: #C13B33;
+            box-shadow: 0 0 0 1px #C13B33;
         }
         .board-wager::before {
-            background: #4467A2;
+            background: #C13B33;
             bottom: 0;
             content: "";
             left: 0;
@@ -671,7 +659,7 @@ st.markdown(
             left: 0;
         }
         .board-wager-value.market {
-            color: #4467A2;
+            color: #C13B33;
             left: 50%;
         }
         .board-footer {
@@ -707,7 +695,7 @@ st.markdown(
             font-weight: 600;
         }
         .board-status.positive {
-            color: #4467A2 !important;
+            color: #C13B33 !important;
         }
         .board-status.negative {
             color: #1B2022 !important;
@@ -965,7 +953,7 @@ if filtered.empty:
 
 st.subheader("Featured matchups")
 st.caption(
-    "Each market is split vertically: the blue half shows our model and the "
+    "Each market is split vertically: the red half shows our model and the "
     "white half shows DraftKings."
 )
 if "matchup_card_limit" not in st.session_state:
@@ -1055,9 +1043,11 @@ for game in card_rows:
         team_rows.append(
             '<div class="board-team-row">'
             '<div class="board-team">'
-            f'<span class="board-team-badge">{escape(team_initials(team))}</span>'
             f'<span class="board-team-name">{escape(team)}</span>'
             f'<span class="board-team-role">{escape(role)}</span>'
+            "</div>"
+            '<div class="board-time-column">'
+            f'{escape(str(game["game_time"])) if index == 0 else "&nbsp;"}'
             "</div>"
             '<div class="board-wager">'
             f'<span class="board-wager-value model" title="Model spread">{model_margin:+.1f}</span>'
@@ -1083,8 +1073,9 @@ for game in card_rows:
         '<div class="board-scroll"><div class="betting-board">'
         '<div class="board-header">'
         '<div class="board-title">NCAAB'
-        f"<small>{escape(game_date)} · {escape(str(game['game_time']))}</small>"
+        f"<small>{escape(game_date)}</small>"
         "</div>"
+        '<div class="board-market-title">Tip-off</div>'
         '<div class="board-market-title">Spread</div>'
         '<div class="board-market-title">Money</div>'
         '<div class="board-market-title">Total</div>'
