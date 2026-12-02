@@ -1,114 +1,127 @@
-game_date,matchup,team_1,team_2,predicted_team,win_pct,point_spread,projected_total,game_time,venue,neutral_site,predicted_team_index
-2026-11-29,Merrimack vs. Colgate,Merrimack,Colgate,Colgate,75.3,7.1,136.7,12:00 PM,David S. Mack Sports and Exhibition Complex,True,
-2026-11-29,Maine vs. Niagara,Maine,Niagara,Niagara,71.2,5.3,139.1,12:00 PM,Kirby Sports Center,True,
-2026-11-29,Memphis vs. Dayton,Memphis,Dayton,Dayton,71.5,5.4,156.2,1:00 PM,Nationwide Arena,True,
-2026-11-29,Dartmouth @ App State,Dartmouth,App State,App State,80.1,12.0,145.8,1:00 PM,George M. Holmes Convocation Center,False,
-2026-11-29,UMass Lowell vs. Radford,UMass Lowell,Radford,UMass Lowell,57.7,5.0,142.7,1:00 PM,Bender Arena,True,
-2026-11-29,Loyola Chi @ UMass,Loyola Chi,UMass,Loyola Chicago,56.6,2.0,145.6,1:00 PM,William D. Mullins Center,False,
-2026-11-29,Canisius @ Illinois Chicago,Canisius,Illinois Chicago,UIC,83.6,14.0,143.9,1:30 PM,Credit Union 1 Arena,False,
-2026-11-29,W Georgia @ SC Upstate,W Georgia,SC Upstate,USC Upstate,56.7,2.5,144.3,2:00 PM,G.B. Hodge Center,False,
-2026-11-29,Davidson @ Florida Atlantic,Davidson,Florida Atlantic,Fla. Atlantic,56.9,2.6,142.8,2:00 PM,Abessinio Court at Eleanor R. Baldwin Arena,False,
-2026-11-29,UL Monroe @ Tulane,UL Monroe,Tulane,Tulane,80.2,12.1,159.0,2:00 PM,Avron B. Fogelman Arena in the Devlin Fieldhouse,False,
-2026-11-29,New Hampshire @ Holy Cross,New Hampshire,Holy Cross,New Hampshire,57.5,2.3,141.8,2:00 PM,Hart Center Arena,False,
-2026-11-29,C Connecticut @ Fairfield,C Connecticut,Fairfield,Fairfield,66.2,5.9,137.6,2:00 PM,Leo D. Mahoney Arena,False,
-2026-11-29,North Dakota @ Green Bay,North Dakota,Green Bay,Green Bay,77.1,10.5,148.7,2:00 PM,Resch Center,False,
-2026-11-29,Quinnipiac @ Yale,Quinnipiac,Yale,Yale,79.5,11.7,145.8,2:00 PM,John J. Lee Amphitheater,False,
-2026-11-29,Utah St @ New Mexico,Utah St,New Mexico,Utah St.,56.4,2.0,157.5,2:00 PM,The Pit,False,
-2026-11-29,Milwaukee @ Oregon St,Milwaukee,Oregon St,Oregon St.,90.9,19.7,156.8,2:00 PM,Gill Coliseum,False,
-2026-11-29,IU Indy @ Tulsa,IU Indy,Tulsa,Tulsa,91.8,20.7,155.5,2:00 PM,Donald W. Reynolds Center,False,
-2026-11-29,Rice @ Arkansas St,Rice,Arkansas St,Arkansas St.,69.7,7.3,158.9,2:00 PM,First National Bank Arena,False,
-2026-11-29,NJIT @ Sacred Heart,NJIT,Sacred Heart,Sacred Heart,87.0,16.3,141.2,2:00 PM,William H. Pitt Center,False,
-2026-11-29,Howard @ Charleston,Howard,Charleston,Col. of Charleston,69.0,7.0,152.6,2:00 PM,TD Arena,False,
-2026-11-29,Vermont @ Hofstra,Vermont,Hofstra,Hofstra,64.6,5.3,141.6,2:30 PM,David S. Mack Sports and Exhibition Complex,False,
-2026-11-29,Le Moyne @ Lafayette,Le Moyne,Lafayette,Lafayette,83.0,13.6,146.6,2:30 PM,Kirby Sports Center,False,
-2026-11-29,W Carolina @ Charlotte,W Carolina,Charlotte,Charlotte,72.8,8.5,147.4,3:00 PM,Dale F. Halton Arena,False,
-2026-11-29,W Florida vs. Florida St,W Florida,Florida St,Florida St.,92.0,18.3,156.9,3:00 PM,Pensacola Bay Center,True,
-2026-11-29,E Washington @ Wyoming,E Washington,Wyoming,Wyoming,86.0,15.5,152.4,3:00 PM,Arena-Auditorium,False,
-2026-11-29,Maryland ES @ Longwood,Maryland ES,Longwood,Longwood,91.8,20.7,150.9,3:00 PM,Joan Perry Brock Center,False,
-2026-11-29,Tennessee St @ Oklahoma St,Tennessee St,Oklahoma St,Oklahoma St.,67.8,6.5,161.9,3:00 PM,Gallagher-Iba Arena,False,
-2026-11-29,S Florida vs. Saint Louis,S Florida,Saint Louis,Saint Louis,62.5,2.0,158.2,3:30 PM,Nationwide Arena,True,
-2026-11-29,Grambling @ Southern Miss,Grambling,Southern Miss,Southern Miss.,77.5,10.7,152.5,4:00 PM,Reed Green Coliseum,False,
-2026-11-29,William & Mary @ J Madison,William & Mary,J Madison,James Madison,82.1,13.1,156.1,4:00 PM,Atlantic Union Bank Center,False,
-2026-11-29,Tarleton St @ Texas So,Tarleton St,Texas So,Tarleton St.,55.1,1.5,156.2,4:00 PM,H&PE Arena,False,
-2026-11-29,Queens @ Houston,Queens,Houston,Houston,96.3,27.7,165.3,4:00 PM,Fertitta Center,False,
-2026-11-29,Iona @ Bryant,Iona,Bryant,Bryant,52.0,0.9,138.1,4:00 PM,Chace Athletic Center,False,
-2026-11-29,Morehead St @ E Tennessee St,Morehead St,E Tennessee St,ETSU,79.7,11.8,147.8,4:00 PM,Freedom Hall Civic Center,False,
-2026-11-29,Portland @ Stanford,Portland,Stanford,Stanford,75.2,9.6,154.0,4:00 PM,Maples Pavilion,False,
-2026-11-29,UTSA @ SIU Edward,UTSA,SIU Edward,SIUE,62.8,4.6,148.2,4:00 PM,Sam M. Vadalabene Center,False,
-2026-11-29,N Dakota St vs. Boise St,N Dakota St,Boise St,Boise St.,84.2,11.8,159.3,4:00 PM,Mountain America Center,True,
-2026-11-29,Hampton @ American,Hampton,American,American,80.8,12.3,139.7,4:00 PM,Bender Arena,False,
-2026-11-29,Nicholls @ Texas St,Nicholls,Texas St,Texas St.,90.1,18.9,145.3,5:00 PM,Strahan Arena at the University Events Center,False,
-2026-11-29,FGCU @ LSU New Orleans,FGCU,LSU New Orleans,FGCU,87.7,16.5,149.7,5:00 PM,Lakefront Arena,False,
-2026-11-29,Lipscomb @ Ohio St,Lipscomb,Ohio St,Ohio St.,87.3,16.5,153.6,5:30 PM,Value City Arena,False,
-2026-11-29,S Dakota St vs. Fresno St,S Dakota St,Fresno St,Fresno St.,56.6,0.1,150.7,6:00 PM,XULA Convocation Center,True,
-2026-11-29,Drake vs. N Texas,Drake,N Texas,North Texas,50.7,2.1,146.9,6:30 PM,Mountain America Center,True,
-2026-11-29,Norfolk St @ Washington,Norfolk St,Washington,Washington,87.7,16.9,156.2,7:30 PM,Alaska Airlines Arena at Hec Edmundson Pavilion,False,
-2026-11-29,Incarnate Word @ Grand Canyon,Incarnate Word,Grand Canyon,Grand Canyon,92.8,21.8,152.3,8:00 PM,Global Credit Union Arena,False,
-2026-11-30,Rider @ UConn,Rider,UConn,UConn,98.4,34.9,141.5,6:30 PM,M&T Bank Center at Harry A. Gampel Pavilion,False,
-2026-11-30,Florida A&M @ Kennesaw St,Florida A&M,Kennesaw St,Kennesaw St.,94.4,24.1,153.1,7:00 PM,VyStar Arena,False,
-2026-11-30,Binghamton @ F Dickinson,Binghamton,F Dickinson,Binghamton,58.2,2.6,138.3,7:00 PM,Bogota Savings Bank Center,False,
-2026-11-30,SE Missouri St @ Wichita St,SE Missouri St,Wichita St,Wichita St.,91.7,20.5,154.9,7:30 PM,Charles Koch Arena,False,
-2026-11-30,W Illinois @ Hou Christian,W Illinois,Hou Christian,Houston Christian,79.5,11.7,143.7,8:00 PM,Sharp Gymnasium,False,
-2026-11-30,Montana St @ South Dakota,Montana St,South Dakota,Montana St.,59.3,3.0,149.8,8:00 PM,Sanford Coyote Sports Center,False,
-2026-11-30,Chicago St @ Evansville,Chicago St,Evansville,Evansville,81.6,12.8,148.1,8:00 PM,Ford Center,False,
-2026-11-30,Lindenwood @ Missouri St,Lindenwood,Missouri St,Missouri St.,69.6,7.2,144.8,8:00 PM,Great Southern Bank Arena,False,
-2026-11-30,Washington St @ Murray St,Washington St,Murray St,Murray St.,82.7,13.4,159.1,8:00 PM,CFSB Center,False,
-2026-11-30,Montana @ Arizona St,Montana,Arizona St,Arizona St.,88.1,17.1,147.9,9:00 PM,Desert Financial Arena,False,
-2026-12-01,Norfolk St @ Seattle,Norfolk St,Seattle,Seattle U,93.4,22.7,147.3,10:00 PM,Redhawk Center,False,2.0
-2026-12-01,Oregon @ UCLA,Oregon,UCLA,UCLA,84.4,14.5,149.9,10:00 PM,Pauley Pavilion,False,2.0
-2026-12-01,S Indiana @ W Georgia,S Indiana,W Georgia,West Ga.,59.7,3.5,151.3,11:00 AM,The Coliseum,False,2.0
-2026-12-01,Washington Adventist @ NC A&T,Washington Adventist,NC A&T,N.C. A&T,95.8,26.7,162.8,4:00 PM,Corbett Sports Center,False,2.0
-2026-12-01,Boston College @ Georgia,Boston College,Georgia,Georgia,70.1,7.4,149.4,5:00 PM,Stegeman Coliseum,False,2.0
-2026-12-01,Maine-Augusta @ Maine,Maine-Augusta,Maine,Maine,96.9,29.4,156.5,6:00 PM,Skip Chappelle Court at Memorial Gymnasium,False,2.0
-2026-12-01,NC Greensboro @ VMI,NC Greensboro,VMI,UNC Greensboro,55.8,1.8,151.9,6:00 PM,Cameron Hall,False,1.0
-2026-12-01,Villanova @ Temple,Villanova,Temple,Temple,60.9,3.9,147.5,6:30 PM,Liacouras Center,False,2.0
-2026-12-01,Columbia @ St John's,Columbia,St John's,St. John's (NY),87.5,16.6,147.8,6:30 PM,Carnesecca Arena,False,2.0
-2026-12-01,Auburn @ Clemson,Auburn,Clemson,Auburn,54.2,1.2,149.8,7:00 PM,Littlejohn Coliseum,False,1.0
-2026-12-01,Wofford @ La Salle,Wofford,La Salle,La Salle,69.5,7.2,160.1,7:00 PM,John Glaser Arena,False,2.0
-2026-12-01,Pittsburgh @ Missouri,Pittsburgh,Missouri,Missouri,76.3,10.1,152.5,7:00 PM,Mizzou Arena,False,2.0
-2026-12-01,Boston U @ Fordham,Boston U,Fordham,Fordham,78.4,11.1,145.9,7:00 PM,Rose Hill Gymnasium,False,2.0
-2026-12-01,Virginia-Lynchburg @ E Tennessee St,Virginia-Lynchburg,E Tennessee St,ETSU,99.6,46.3,166.4,7:00 PM,Freedom Hall Civic Center,False,2.0
-2026-12-01,Albany @ Penn St,Albany,Penn St,Penn St.,84.0,14.2,147.6,7:00 PM,Bryce Jordan Center,False,2.0
-2026-12-01,Mercer @ Georgia St,Mercer,Georgia St,Georgia St.,78.8,11.3,156.6,7:00 PM,Georgia State Convocation Center,False,2.0
-2026-12-01,Alabama A&M @ Chattanooga,Alabama A&M,Chattanooga,Chattanooga,54.1,1.6,155.2,7:00 PM,McKenzie Arena,False,2.0
-2026-12-01,SE Louisiana @ G Washington,SE Louisiana,G Washington,George Washington,93.6,22.8,150.9,7:00 PM,Charles E. Smith Center,False,2.0
-2026-12-01,Drexel @ Old Dominion,Drexel,Old Dominion,Old Dominion,75.6,9.7,142.5,7:00 PM,Chartway Arena,False,2.0
-2026-12-01,Stonehill @ Providence,Stonehill,Providence,Providence,92.8,21.9,145.8,7:00 PM,Amica Mutual Pavilion,False,2.0
-2026-12-01,Jacksonville @ UCF,Jacksonville,UCF,UCF,78.7,11.3,154.6,7:00 PM,Addition Financial Arena,False,2.0
-2026-12-01,Iowa @ Purdue,Iowa,Purdue,Purdue,50.8,0.5,142.7,7:00 PM,Mackey Arena,False,2.0
-2026-12-01,Brown @ Rhode Island,Brown,Rhode Island,Rhode Island,87.1,16.4,139.9,7:00 PM,Thomas M. Ryan Center,False,2.0
-2026-12-01,Florida St @ Tennessee,Florida St,Tennessee,Tennessee,59.2,3.4,148.8,7:00 PM,Thompson-Boling Arena,False,2.0
-2026-12-01,Furman @ Troy,Furman,Troy,Furman,60.3,3.3,147.8,7:00 PM,Trojan Arena,False,1.0
-2026-12-01,Mercyhurst @ West Virginia,Mercyhurst,West Virginia,West Virginia,95.1,25.3,142.6,7:00 PM,Hope Coliseum,False,2.0
-2026-12-01,Little Rock @ Jacksonville St,Little Rock,Jacksonville St,Jacksonville St.,71.3,7.9,149.2,7:00 PM,Pete Mathews Coliseum,False,2.0
-2026-12-01,Miss Valley St @ Michigan,Miss Valley St,Michigan,Michigan,97.1,29.8,154.9,7:00 PM,Crisler Center,False,2.0
-2026-12-01,South Carolina @ NC State,South Carolina,NC State,NC State,81.4,12.7,147.5,7:00 PM,Lenovo Center,False,2.0
-2026-12-01,The Citadel @ Charleston So,The Citadel,Charleston So,Charleston So.,70.1,7.4,152.0,7:00 PM,The Buc Dome,False,2.0
-2026-12-01,Richmond @ E Carolina,Richmond,E Carolina,East Carolina,58.3,3.0,153.6,7:00 PM,Williams Arena at Minges Coliseum,False,2.0
-2026-12-01,Wagner @ Marquette,Wagner,Marquette,Marquette,95.7,26.4,137.7,7:30 PM,Fiserv Forum,False,2.0
-2026-12-01,Arkansas @ North Carolina,Arkansas,North Carolina,North Carolina,62.1,4.4,154.9,7:30 PM,Dean E. Smith Center,False,2.0
-2026-12-01,Toccoa Falls @ NC Central,Toccoa Falls,NC Central,N.C. Central,98.4,35.3,162.0,7:30 PM,McDougald-McLendon Arena,False,2.0
-2026-12-01,Tenn Tech @ Middle Tenn,Tenn Tech,Middle Tenn,Tennessee Tech,51.3,0.2,159.4,7:30 PM,Murphy Center,False,1.0
-2026-12-01,Belmont @ W Kentucky,Belmont,W Kentucky,Western Ky.,73.8,9.0,149.2,7:30 PM,E. A. Diddle Arena,False,2.0
-2026-12-01,New Haven @ Delaware St,New Haven,Delaware St,Delaware St.,68.6,6.8,135.6,7:30 PM,Memorial Hall Gym,False,2.0
-2026-12-01,Alcorn St @ Iowa St,Alcorn St,Iowa St,Iowa St.,98.3,34.5,150.4,8:00 PM,James H. Hilton Coliseum,False,2.0
-2026-12-01,N Iowa @ Kansas,N Iowa,Kansas,Kansas,90.5,19.2,155.0,8:00 PM,Allen Fieldhouse,False,2.0
-2026-12-01,Oral Roberts @ Creighton,Oral Roberts,Creighton,Creighton,71.5,8.0,152.2,8:00 PM,CHI Health Center Omaha,False,2.0
-2026-12-01,Loras @ Bradley,Loras,Bradley,Bradley,98.4,35.0,139.2,8:00 PM,Carver Arena,False,2.0
-2026-12-01,Pepperdine @ Abl Christian,Pepperdine,Abl Christian,Pepperdine,56.5,2.0,156.4,8:00 PM,Moody Coliseum (Abilene),False,1.0
-2026-12-01,N Alabama @ DePaul,N Alabama,DePaul,DePaul,94.5,24.3,135.7,8:00 PM,Wintrust Arena,False,2.0
-2026-12-01,Rutgers @ Indiana,Rutgers,Indiana,Indiana,79.3,11.5,151.7,8:00 PM,Simon Skjodt Assembly Hall,False,2.0
-2026-12-01,SF Austin @ SMU,SF Austin,SMU,SMU,84.9,14.8,150.7,8:00 PM,Moody Coliseum,False,2.0
-2026-12-01,Texas @ Louisville,Texas,Louisville,Texas,61.9,3.9,155.3,9:00 PM,KFC Yum! Center,False,1.0
-2026-12-01,Syracuse @ Oklahoma,Syracuse,Oklahoma,Oklahoma,63.0,4.7,153.1,9:00 PM,Lloyd Noble Center,False,2.0
-2026-12-01,Wisconsin @ Northwestern,Wisconsin,Northwestern,Northwestern,54.5,1.7,142.9,9:00 PM,Welsh-Ryan Arena,False,2.0
-2026-12-01,Denver @ Air Force,Denver,Air Force,Denver,54.5,1.3,155.3,9:00 PM,Clune Arena,False,1.0
-2026-12-01,Portland @ UC Davis,Portland,UC Davis,UC Davis,63.4,4.9,153.5,9:00 PM,University Credit Union Center,False,2.0
-2026-12-01,Wake Forest @ LSU,Wake Forest,LSU,LSU,65.2,5.5,154.4,9:00 PM,Pete Maravich Assembly Center,False,2.0
-2026-12-01,UTEP @ Colorado,UTEP,Colorado,Colorado,64.2,5.1,148.7,9:00 PM,CU Events Center,False,2.0
-2026-12-01,LSU New Orleans @ Arizona,LSU New Orleans,Arizona,Arizona,97.7,32.1,160.5,9:00 PM,McKale Center,False,2.0
-2026-12-01,Mississippi @ Virginia Tech,Mississippi,Virginia Tech,Ole Miss,57.5,2.4,150.6,9:00 PM,Cassell Coliseum,False,1.0
-2026-12-01,UT Arlington @ Colorado St,UT Arlington,Colorado St,Colorado St.,68.1,6.6,145.8,9:00 PM,Moby Arena,False,2.0
-2026-12-01,Duke @ Florida,Duke,Florida,Florida,67.5,6.4,151.2,9:30 PM,Tower Hill Arena,False,2.0
-2026-12-01,Hofstra @ Saint Mary's,Hofstra,Saint Mary's,Saint Mary's (CA),93.9,23.3,150.0,9:30 PM,University Credit Union Pavilion,False,2.0
-2026-12-01,Hawai'i @ San Diego,Hawai'i,San Diego,San Diego,68.1,6.6,146.8,9:30 PM,Jenny Craig Pavilion,False,2.0
+game_date,game_time,matchup,venue,neutral_site,predicted_team,predicted_team_index,win_pct,point_spread,projected_total,team_1,team_2
+2026-12-01,10:00 PM,Norfolk St @ Seattle,Redhawk Center,False,Seattle U,2,93.4,22.7,147.3,,
+2026-12-01,10:00 PM,Oregon @ UCLA,Pauley Pavilion,False,UCLA,2,84.4,14.5,149.9,,
+2026-12-01,11:00 AM,S Indiana @ W Georgia,The Coliseum,False,West Ga.,2,59.7,3.5,151.3,,
+2026-12-01,4:00 PM,Washington Adventist @ NC A&T,Corbett Sports Center,False,N.C. A&T,2,95.8,26.7,162.8,,
+2026-12-01,5:00 PM,Boston College @ Georgia,Stegeman Coliseum,False,Georgia,2,70.1,7.4,149.4,,
+2026-12-01,6:00 PM,Maine-Augusta @ Maine,Skip Chappelle Court at Memorial Gymnasium,False,Maine,2,96.9,29.4,156.5,,
+2026-12-01,6:00 PM,NC Greensboro @ VMI,Cameron Hall,False,UNC Greensboro,1,55.8,1.8,151.9,,
+2026-12-01,6:30 PM,Villanova @ Temple,Liacouras Center,False,Temple,2,60.9,3.9,147.5,,
+2026-12-01,6:30 PM,Columbia @ St John's,Carnesecca Arena,False,St. John's (NY),2,87.5,16.6,147.8,,
+2026-12-01,7:00 PM,Auburn @ Clemson,Littlejohn Coliseum,False,Auburn,1,54.2,1.2,149.8,,
+2026-12-01,7:00 PM,Wofford @ La Salle,John Glaser Arena,False,La Salle,2,69.5,7.2,160.1,,
+2026-12-01,7:00 PM,Pittsburgh @ Missouri,Mizzou Arena,False,Missouri,2,76.3,10.1,152.5,,
+2026-12-01,7:00 PM,Boston U @ Fordham,Rose Hill Gymnasium,False,Fordham,2,78.4,11.1,145.9,,
+2026-12-01,7:00 PM,Virginia-Lynchburg @ E Tennessee St,Freedom Hall Civic Center,False,ETSU,2,99.6,46.3,166.4,,
+2026-12-01,7:00 PM,Albany @ Penn St,Bryce Jordan Center,False,Penn St.,2,84.0,14.2,147.6,,
+2026-12-01,7:00 PM,Mercer @ Georgia St,Georgia State Convocation Center,False,Georgia St.,2,78.8,11.3,156.6,,
+2026-12-01,7:00 PM,Alabama A&M @ Chattanooga,McKenzie Arena,False,Chattanooga,2,54.1,1.6,155.2,,
+2026-12-01,7:00 PM,SE Louisiana @ G Washington,Charles E. Smith Center,False,George Washington,2,93.6,22.8,150.9,,
+2026-12-01,7:00 PM,Drexel @ Old Dominion,Chartway Arena,False,Old Dominion,2,75.6,9.7,142.5,,
+2026-12-01,7:00 PM,Stonehill @ Providence,Amica Mutual Pavilion,False,Providence,2,92.8,21.9,145.8,,
+2026-12-01,7:00 PM,Jacksonville @ UCF,Addition Financial Arena,False,UCF,2,78.7,11.3,154.6,,
+2026-12-01,7:00 PM,Iowa @ Purdue,Mackey Arena,False,Purdue,2,50.8,0.5,142.7,,
+2026-12-01,7:00 PM,Brown @ Rhode Island,Thomas M. Ryan Center,False,Rhode Island,2,87.1,16.4,139.9,,
+2026-12-01,7:00 PM,Florida St @ Tennessee,Thompson-Boling Arena,False,Tennessee,2,59.2,3.4,148.8,,
+2026-12-01,7:00 PM,Furman @ Troy,Trojan Arena,False,Furman,1,60.3,3.3,147.8,,
+2026-12-01,7:00 PM,Mercyhurst @ West Virginia,Hope Coliseum,False,West Virginia,2,95.1,25.3,142.6,,
+2026-12-01,7:00 PM,Little Rock @ Jacksonville St,Pete Mathews Coliseum,False,Jacksonville St.,2,71.3,7.9,149.2,,
+2026-12-01,7:00 PM,Miss Valley St @ Michigan,Crisler Center,False,Michigan,2,97.1,29.8,154.9,,
+2026-12-01,7:00 PM,South Carolina @ NC State,Lenovo Center,False,NC State,2,81.4,12.7,147.5,,
+2026-12-01,7:00 PM,The Citadel @ Charleston So,The Buc Dome,False,Charleston So.,2,70.1,7.4,152.0,,
+2026-12-01,7:00 PM,Richmond @ E Carolina,Williams Arena at Minges Coliseum,False,East Carolina,2,58.3,3.0,153.6,,
+2026-12-01,7:30 PM,Wagner @ Marquette,Fiserv Forum,False,Marquette,2,95.7,26.4,137.7,,
+2026-12-01,7:30 PM,Arkansas @ North Carolina,Dean E. Smith Center,False,North Carolina,2,62.1,4.4,154.9,,
+2026-12-01,7:30 PM,Toccoa Falls @ NC Central,McDougald-McLendon Arena,False,N.C. Central,2,98.4,35.3,162.0,,
+2026-12-01,7:30 PM,Tenn Tech @ Middle Tenn,Murphy Center,False,Tennessee Tech,1,51.3,0.2,159.4,,
+2026-12-01,7:30 PM,Belmont @ W Kentucky,E. A. Diddle Arena,False,Western Ky.,2,73.8,9.0,149.2,,
+2026-12-01,7:30 PM,New Haven @ Delaware St,Memorial Hall Gym,False,Delaware St.,2,68.6,6.8,135.6,,
+2026-12-01,8:00 PM,Alcorn St @ Iowa St,James H. Hilton Coliseum,False,Iowa St.,2,98.3,34.5,150.4,,
+2026-12-01,8:00 PM,N Iowa @ Kansas,Allen Fieldhouse,False,Kansas,2,90.5,19.2,155.0,,
+2026-12-01,8:00 PM,Oral Roberts @ Creighton,CHI Health Center Omaha,False,Creighton,2,71.5,8.0,152.2,,
+2026-12-01,8:00 PM,Loras @ Bradley,Carver Arena,False,Bradley,2,98.4,35.0,139.2,,
+2026-12-01,8:00 PM,Pepperdine @ Abl Christian,Moody Coliseum (Abilene),False,Pepperdine,1,56.5,2.0,156.4,,
+2026-12-01,8:00 PM,N Alabama @ DePaul,Wintrust Arena,False,DePaul,2,94.5,24.3,135.7,,
+2026-12-01,8:00 PM,Rutgers @ Indiana,Simon Skjodt Assembly Hall,False,Indiana,2,79.3,11.5,151.7,,
+2026-12-01,8:00 PM,SF Austin @ SMU,Moody Coliseum,False,SMU,2,84.9,14.8,150.7,,
+2026-12-01,9:00 PM,Texas @ Louisville,KFC Yum! Center,False,Texas,1,61.9,3.9,155.3,,
+2026-12-01,9:00 PM,Syracuse @ Oklahoma,Lloyd Noble Center,False,Oklahoma,2,63.0,4.7,153.1,,
+2026-12-01,9:00 PM,Wisconsin @ Northwestern,Welsh-Ryan Arena,False,Northwestern,2,54.5,1.7,142.9,,
+2026-12-01,9:00 PM,Denver @ Air Force,Clune Arena,False,Denver,1,54.5,1.3,155.3,,
+2026-12-01,9:00 PM,Portland @ UC Davis,University Credit Union Center,False,UC Davis,2,63.4,4.9,153.5,,
+2026-12-01,9:00 PM,Wake Forest @ LSU,Pete Maravich Assembly Center,False,LSU,2,65.2,5.5,154.4,,
+2026-12-01,9:00 PM,UTEP @ Colorado,CU Events Center,False,Colorado,2,64.2,5.1,148.7,,
+2026-12-01,9:00 PM,LSU New Orleans @ Arizona,McKale Center,False,Arizona,2,97.7,32.1,160.5,,
+2026-12-01,9:00 PM,Mississippi @ Virginia Tech,Cassell Coliseum,False,Ole Miss,1,57.5,2.4,150.6,,
+2026-12-01,9:00 PM,UT Arlington @ Colorado St,Moby Arena,False,Colorado St.,2,68.1,6.6,145.8,,
+2026-12-01,9:30 PM,Duke @ Florida,Tower Hill Arena,False,Florida,2,67.5,6.4,151.2,,
+2026-12-01,9:30 PM,Hofstra @ Saint Mary's,University Credit Union Pavilion,False,Saint Mary's (CA),2,93.9,23.3,150.0,,
+2026-12-01,9:30 PM,Hawai'i @ San Diego,Jenny Craig Pavilion,False,San Diego,2,68.1,6.6,146.8,,
+2026-12-02,10:00 PM,UNLV @ San Francisco,War Memorial at the Sobrato Center,False,San Francisco,2,75.1,9.6,148.7,UNLV,San Francisco
+2026-12-02,10:00 PM,Fresno St @ Santa Clara,Leavey Center,False,Santa Clara,2,74.2,9.2,159.9,Fresno St,Santa Clara
+2026-12-02,10:00 PM,Eastern Oregon @ Gonzaga,McCarthey Athletic Center,False,Gonzaga,2,99.6,46.7,156.1,Eastern Oregon,Gonzaga
+2026-12-02,10:00 PM,Pacific @ Nevada,Lawlor Events Center,False,Nevada,2,80.1,12.0,142.8,Pacific,Nevada
+2026-12-02,10:30 PM,Washington @ USC,Galen Center,False,Southern California,2,83.0,13.6,155.4,Washington,USC
+2026-12-02,11:00 AM,UMBC @ Army,Christl Arena,False,Army West Point,2,68.7,6.9,144.5,UMBC,Army
+2026-12-02,11:00 AM,Bob Jones @ Gardner-Webb,Paul Porter Arena,False,Gardner-Webb,2,95.8,26.7,155.2,Bob Jones,Gardner-Webb
+2026-12-02,12:00 PM,Jackson St @ Memphis,FedExForum,False,Memphis,2,89.8,18.6,161.0,Jackson St,Memphis
+2026-12-02,6:00 PM,Piedmont @ W Carolina,Ramsey Regional Activity Center,False,Western Caro.,2,97.0,29.6,158.2,Piedmont,W Carolina
+2026-12-02,6:00 PM,Harvard @ New Hampshire,Lundholm Gymnasium,False,New Hampshire,2,63.7,4.9,136.2,Harvard,New Hampshire
+2026-12-02,6:30 PM,Minnesota @ Michigan St,Jack Breslin Students Events Center,False,Michigan St.,2,75.9,9.9,145.0,Minnesota,Michigan St
+2026-12-02,6:30 PM,Robert Morris @ IU Indy,James T. Morris Arena,False,IU Indy,2,52.8,1.1,152.5,Robert Morris,IU Indy
+2026-12-02,6:30 PM,UMass @ E Michigan,George Gervin GameAbove Center,False,Eastern Mich.,2,75.4,9.7,144.1,UMass,E Michigan
+2026-12-02,6:30 PM,UMass Lowell @ Georgetown,Capital One Arena,False,Georgetown,2,78.7,11.3,142.7,UMass Lowell,Georgetown
+2026-12-02,6:31 PM,Maryland ES @ Stony Brook,Stony Brook Arena,False,Stony Brook,2,89.2,18.1,139.7,Maryland ES,Stony Brook
+2026-12-02,7:00 PM,Buffalo @ W Michigan,University Arena,False,Western Mich.,2,83.0,13.6,147.4,Buffalo,W Michigan
+2026-12-02,7:00 PM,Valparaiso @ Illinois Chicago,Credit Union 1 Arena,False,UIC,2,71.2,7.9,145.8,Valparaiso,Illinois Chicago
+2026-12-02,7:00 PM,Dartmouth @ Davidson,John M. Belk Arena,False,Davidson,2,85.5,15.2,145.0,Dartmouth,Davidson
+2026-12-02,7:00 PM,Youngstown St @ Cleveland St,Wolstein Center,False,Cleveland St.,2,63.2,4.8,151.4,Youngstown St,Cleveland St
+2026-12-02,7:00 PM,C Michigan @ Miami OH,Millett Hall,False,Miami (OH),2,69.3,7.1,157.7,C Michigan,Miami OH
+2026-12-02,7:00 PM,Bowling Green @ Kent St,Memorial Athletic and Convocation Center,False,Kent St.,2,65.3,5.5,151.4,Bowling Green,Kent St
+2026-12-02,7:00 PM,Texas So @ Xavier,Cintas Center,False,Xavier,2,95.2,25.5,158.0,Texas So,Xavier
+2026-12-02,7:00 PM,George Mason @ High Point,Nido and Mariana Qubein Arena,False,High Point,2,57.1,2.6,142.0,George Mason,High Point
+2026-12-02,7:00 PM,Winthrop @ S Carolina St,Smith-Hammond-Middleton Memorial Center,False,South Carolina St.,2,65.8,5.7,161.3,Winthrop,S Carolina St
+2026-12-02,7:00 PM,Monmouth @ Cincinnati,Fifth Third Arena,False,Cincinnati,2,89.0,17.9,144.4,Monmouth,Cincinnati
+2026-12-02,7:00 PM,SIU Edward @ Indiana St,Hulman Center,False,Indiana St.,2,75.4,9.7,140.8,SIU Edward,Indiana St
+2026-12-02,7:00 PM,American @ Maryland,XFINITY Center,False,Maryland,2,78.5,11.2,142.9,American,Maryland
+2026-12-02,7:00 PM,Navy @ NJIT,NJIT Wellness and Events Center,False,Navy,1,61.9,3.9,135.4,Navy,NJIT
+2026-12-02,7:00 PM,Georgia So @ SC Upstate,G.B. Hodge Center,False,Ga. Southern,1,53.5,1.0,151.8,Georgia So,SC Upstate
+2026-12-02,7:00 PM,N Kentucky @ Oakland,Athletics Center O'rena,False,Northern Ky.,1,55.9,1.8,163.4,N Kentucky,Oakland
+2026-12-02,7:00 PM,Bucknell @ Delaware,Bob Carpenter Center,False,Delaware,2,70.1,7.4,148.0,Bucknell,Delaware
+2026-12-02,7:00 PM,Toledo @ Ohio,Convocation Center Ohio,False,Toledo,1,53.1,0.9,157.0,Toledo,Ohio
+2026-12-02,7:00 PM,Presbyterian @ Butler,Hinkle Fieldhouse,False,Butler,2,82.2,13.1,159.1,Presbyterian,Butler
+2026-12-02,7:00 PM,Holy Cross @ Northeastern,Cabot Center,False,Northeastern,2,78.4,11.1,154.0,Holy Cross,Northeastern
+2026-12-02,7:00 PM,Loyola MD @ Dayton,UD Arena,False,Dayton,2,86.1,15.7,145.2,Loyola MD,Dayton
+2026-12-02,7:00 PM,Ball St @ Akron,James A. Rhodes Arena,False,Akron,2,69.1,7.0,144.4,Ball St,Akron
+2026-12-02,7:00 PM,Detroit Mercy @ Purdue FW,Allen County War Memorial Coliseum,False,Purdue Fort Wayne,2,87.9,17.0,150.7,Detroit Mercy,Purdue FW
+2026-12-02,7:00 PM,Cornell @ LIU,Brooklyn Athletic Center,False,LIU,2,51.4,0.7,154.3,Cornell,LIU
+2026-12-02,7:00 PM,Campbell @ Longwood,Joan Perry Brock Center,False,Longwood,2,64.7,5.3,157.2,Campbell,Longwood
+2026-12-02,7:00 PM,Penn St.-York @ Towson,SECU Arena,False,Towson,2,98.1,33.4,144.3,Penn St.-York,Towson
+2026-12-02,7:00 PM,Florida Atlantic @ Florida Intl,Ocean Bank Convocation Center,False,FIU,2,77.6,10.7,156.3,Florida Atlantic,Florida Intl
+2026-12-02,7:00 PM,NC Wilmington @ Marshall,Cam Henderson Center,False,Marshall,2,53.1,1.2,156.2,NC Wilmington,Marshall
+2026-12-02,7:00 PM,Saint Peter's @ Manhattan,Draddy Gymnasium,False,Manhattan,2,63.4,4.9,131.1,Saint Peter's,Manhattan
+2026-12-02,7:00 PM,UL Monroe @ Lamar,Montagne Center,False,Lamar University,2,82.9,13.6,158.7,UL Monroe,Lamar
+2026-12-02,7:00 PM,Coastal Car @ Queens,Curry Arena,False,Queens (NC),2,68.6,6.8,165.6,Coastal Car,Queens
+2026-12-02,7:00 PM,Trinity Baptist @ Stetson,Insight Credit Union Arena at Edmunds Center,False,Stetson,2,95.6,26.2,154.5,Trinity Baptist,Stetson
+2026-12-02,7:00 PM,UT Martin @ E Kentucky,Baptist Health Arena,False,UT Martin,1,56.5,2.0,156.7,UT Martin,E Kentucky
+2026-12-02,7:00 PM,W Florida @ S Florida,Yuengling Center,False,South Fla.,2,91.3,20.1,152.3,W Florida,S Florida
+2026-12-02,7:15 PM,Vanderbilt @ Notre Dame,Purcell Pavilion,False,Vanderbilt,1,52.3,0.6,154.0,Vanderbilt,Notre Dame
+2026-12-02,7:15 PM,Kentucky @ Virginia,John Paul Jones Arena,False,Virginia,2,86.4,15.8,154.8,Kentucky,Virginia
+2026-12-02,7:30 PM,Samford @ UAB,Bartow Arena,False,UAB,2,70.7,7.7,157.5,Samford,UAB
+2026-12-02,7:45 PM,Bellarmine @ Morehead St,Ellis T. Johnson Arena,False,Morehead St.,2,57.9,2.9,153.9,Bellarmine,Morehead St
+2026-12-02,8:00 PM,AR-Pine Bluff @ Saint Louis,Chaifetz Arena,False,Saint Louis,2,98.4,34.9,160.4,AR-Pine Bluff,Saint Louis
+2026-12-02,8:00 PM,Chicago St @ Murray St,CFSB Center,False,Murray St.,2,93.7,23.0,152.2,Chicago St,Murray St
+2026-12-02,8:00 PM,Louisiana Tech @ Texas St,Strahan Arena at the University Events Center,False,Texas St.,2,81.4,12.7,144.6,Louisiana Tech,Texas St
+2026-12-02,8:00 PM,C Arkansas @ Houston,Fertitta Center,False,Houston,2,93.5,22.8,151.0,C Arkansas,Houston
+2026-12-02,8:00 PM,Grand Canyon @ Oklahoma St,Gallagher-Iba Arena,False,Oklahoma St.,2,66.4,6.0,162.7,Grand Canyon,Oklahoma St
+2026-12-02,8:00 PM,Illinois St @ E Illinois,Lantz Arena,False,Illinois St.,1,80.2,11.7,151.2,Illinois St,E Illinois
+2026-12-02,8:00 PM,Charleston @ Charlotte,Dale F. Halton Arena,False,Charlotte,2,62.6,4.5,149.6,Charleston,Charlotte
+2026-12-02,8:00 PM,NC Asheville @ Lipscomb,Allen Arena,False,Lipscomb,2,68.0,6.6,157.4,NC Asheville,Lipscomb
+2026-12-02,8:00 PM,Hou Christian @ Louisiana,Cajundome,False,Houston Christian,1,56.1,1.9,139.4,Hou Christian,Louisiana
+2026-12-02,8:30 PM,Ohio St @ Nebraska,Pinnacle Bank Arena,False,Nebraska,2,79.9,11.9,147.2,Ohio St,Nebraska
+2026-12-02,8:30 PM,Tulane @ Southern Miss,Reed Green Coliseum,False,Southern Miss.,2,73.6,8.9,154.8,Tulane,Southern Miss
+2026-12-02,9:00 PM,California @ Utah,Jon M. Huntsman Center,False,California,1,69.2,6.7,148.3,California,Utah
+2026-12-02,9:00 PM,Austin Peay @ Wyoming,Arena-Auditorium,False,Wyoming,2,75.6,9.8,151.9,Austin Peay,Wyoming
+2026-12-02,9:15 PM,Alabama @ Miami,Watsco Center,False,Miami (FL),2,68.9,6.9,159.1,Alabama,Miami
+2026-12-02,9:15 PM,Stanford @ Texas A&M,Reed Arena,False,Texas A&M,2,80.5,12.2,151.1,Stanford,Texas A&M
+2026-12-02,9:15 PM,Georgia Tech @ Mississippi St,Humphrey Coliseum,False,Mississippi St.,2,72.3,8.3,158.4,Georgia Tech,Mississippi St
