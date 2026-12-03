@@ -372,6 +372,14 @@ def normalize_team_name(value: Any) -> str:
         "st john s": "st john",
         "saint johns": "st john",
         "mississippi": "ole miss",
+        # Odds API spellings that differ from the model's names.
+        "tenn martin": "utmartin",
+        "tenn martin skyhawks": "utmartin",
+        "iupui": "iuindy",
+        "iupui jaguars": "iuindy",
+        "e kentucky": "easternkentucky",
+        "eastern ky": "easternkentucky",
+        "eastern kentucky colonels": "easternkentucky",
     }
     normalized = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
     normalized = " ".join(
@@ -649,6 +657,40 @@ SCORE_COLUMNS = (
 )
 
 
+def _name_variants(prediction: pd.Series, slot: int) -> list[str]:
+    """Schedule name plus the short name from the raw matchup text.
+
+    Schedule names such as "Army West Point" often differ from the Odds API
+    spelling ("Army Knights"), while the original matchup text ("Army") does not.
+    """
+    names = [prediction[f"team_{slot}"]]
+    raw = split_model_matchup(prediction.get("matchup"))[slot - 1]
+    if raw and raw not in names:
+        names.append(raw)
+    return names
+
+
+def _variant_similarity(variants: list[str], name: Any) -> float:
+    return max(_team_similarity(variant, name) for variant in variants)
+
+
+def _score_orientation(
+    first: list[str], second: list[str], score_game: pd.Series
+) -> tuple[float, float, bool]:
+    """Return (average, weaker side, team_1_is_away) for the better orientation."""
+    direct = (
+        _variant_similarity(first, score_game["away"]),
+        _variant_similarity(second, score_game["home"]),
+    )
+    flipped = (
+        _variant_similarity(first, score_game["home"]),
+        _variant_similarity(second, score_game["away"]),
+    )
+    if sum(direct) >= sum(flipped):
+        return sum(direct) / 2, min(direct), True
+    return sum(flipped) / 2, min(flipped), False
+
+
 def match_predictions_to_scores(
     predictions: pd.DataFrame,
     scores: pd.DataFrame,
@@ -686,6 +728,8 @@ def match_predictions_to_scores(
             .abs()
             .le(timedelta(days=1))
         ]
+        first = _name_variants(prediction, 1)
+        second = _name_variants(prediction, 2)
         best_index: int | None = None
         if "event_id" in prediction.index and pd.notna(prediction["event_id"]):
             event_matches = candidates[
@@ -696,19 +740,22 @@ def match_predictions_to_scores(
 
         if best_index is None:
             best_similarity = minimum_similarity
+            anchored: list[Any] = []
             for score_index, score_game in candidates.iterrows():
-                direct = (
-                    _team_similarity(prediction["team_1"], score_game["away"])
-                    + _team_similarity(prediction["team_2"], score_game["home"])
-                ) / 2
-                reversed_score = (
-                    _team_similarity(prediction["team_1"], score_game["home"])
-                    + _team_similarity(prediction["team_2"], score_game["away"])
-                ) / 2
-                similarity = max(direct, reversed_score)
+                similarity, weaker, _ = _score_orientation(
+                    first, second, score_game
+                )
                 if similarity > best_similarity:
                     best_similarity = similarity
                     best_index = score_index
+                # One team matches strongly and the other is at least a partial
+                # match (e.g. "SC Upstate" vs "South Carolina Upstate").
+                stronger = 2 * similarity - weaker
+                if stronger >= 0.9 and weaker >= 0.45:
+                    anchored.append(score_index)
+            # Only trust the partial match when it identifies a single game.
+            if best_index is None and len(anchored) == 1:
+                best_index = anchored[0]
 
         if best_index is None:
             score_rows.append(
@@ -724,17 +771,12 @@ def match_predictions_to_scores(
 
         score_game = score_games.loc[best_index]
         available_scores.discard(best_index)
+        _, _, team_1_is_away = _score_orientation(first, second, score_game)
         team_1_score = (
-            score_game["home_score"]
-            if _team_similarity(prediction["team_1"], score_game["home"])
-            >= _team_similarity(prediction["team_1"], score_game["away"])
-            else score_game["away_score"]
+            score_game["away_score"] if team_1_is_away else score_game["home_score"]
         )
         team_2_score = (
-            score_game["home_score"]
-            if _team_similarity(prediction["team_2"], score_game["home"])
-            >= _team_similarity(prediction["team_2"], score_game["away"])
-            else score_game["away_score"]
+            score_game["home_score"] if team_1_is_away else score_game["away_score"]
         )
         score_rows.append(
             {

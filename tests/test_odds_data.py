@@ -220,6 +220,70 @@ def test_attach_final_scores_gives_each_team_its_own_score() -> None:
     assert pd.isna(scored.loc[2, "score_status"])
 
 
+def test_match_predictions_to_scores_uses_short_matchup_names() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": [date(2026, 12, 2), date(2026, 12, 2)],
+            "matchup": ["UMBC @ Army", "UT Martin @ E Kentucky"],
+            "team_1": ["UMBC", "UT Martin"],
+            "team_2": ["Army West Point", "Eastern Ky."],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "event_id": ["e1", "e2"],
+            "commence_time": pd.to_datetime(
+                ["2026-12-02T16:00:00Z", "2026-12-03T00:00:00Z"], utc=True
+            ),
+            "status": ["final", "final"],
+            "last_update": pd.to_datetime(
+                ["2026-12-02T18:00:00Z", "2026-12-03T02:00:00Z"], utc=True
+            ),
+            "home": ["Army Knights", "Eastern Kentucky Colonels"],
+            "away": ["UMBC Retrievers", "Tenn-Martin Skyhawks"],
+            "home_score": [70, 81],
+            "away_score": [60, 77],
+        }
+    )
+
+    matched = match_predictions_to_scores(predictions, scores)
+
+    assert matched["score_event_id"].tolist() == ["e1", "e2"]
+    assert matched["team_1_score"].tolist() == [60, 77]
+    assert matched["team_2_score"].tolist() == [70, 81]
+
+
+def test_match_predictions_to_scores_rejects_ambiguous_partial_match() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": [date(2026, 12, 2)],
+            "matchup": ["Arkansas @ North Carolina"],
+            "team_1": ["Arkansas"],
+            "team_2": ["North Carolina"],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "event_id": ["e1", "e2"],
+            "commence_time": pd.to_datetime(
+                ["2026-12-02T23:00:00Z", "2026-12-02T23:00:00Z"], utc=True
+            ),
+            "status": ["final", "final"],
+            "last_update": pd.to_datetime(
+                ["2026-12-03T01:00:00Z", "2026-12-03T01:00:00Z"], utc=True
+            ),
+            "home": ["Houston Cougars", "Texas Longhorns"],
+            "away": ["Arkansas-Pine Bluff Golden Lions", "Arkansas Razorbacks"],
+            "home_score": [77, 80],
+            "away_score": [38, 70],
+        }
+    )
+
+    matched = match_predictions_to_scores(predictions, scores)
+
+    assert pd.isna(matched.loc[0, "score_status"])
+
+
 def test_match_predictions_to_scores_replaces_retained_score_columns() -> None:
     predictions = pd.DataFrame(
         {
