@@ -838,6 +838,7 @@ with st.sidebar:
     st.header("Explore projections")
     selected_dates = st.date_input(
         "Date range",
+        key="projection_date_range_today_v2",
         value=(default_start_date, default_end_date),
         min_value=minimum_date,
         max_value=maximum_date,
