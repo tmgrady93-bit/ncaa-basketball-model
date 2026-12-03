@@ -635,8 +635,9 @@ st.markdown(
         }
         .board-team {
             align-items: center;
-            display: flex;
-            gap: 0.65rem;
+            display: grid;
+            gap: 0.5rem;
+            grid-template-columns: minmax(0, 1fr) 2rem;
             min-width: 0;
         }
         .board-team-name {
@@ -655,9 +656,9 @@ st.markdown(
         }
         .board-team-score {
             color: #1B2022;
-            flex: 0 0 auto;
             font-size: 0.9rem;
             font-weight: 850;
+            text-align: right;
         }
         .board-wager {
             background: #FFFFFF;
