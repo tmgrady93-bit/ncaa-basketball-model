@@ -29,6 +29,9 @@ PREDICTIONS_PATH = (
 )
 SCHEDULE_PATH = PROJECT_ROOT / "data" / "schedule_2027_upcoming.csv"
 YESTERDAY_PATH = PROJECT_ROOT / "data" / "yesterday_model_scorecard.csv"
+YESTERDAY_PREDICTIONS_PATH = (
+    PROJECT_ROOT / "data" / "yesterday_model_predictions.csv"
+)
 
 
 def format_number(value: object, digits: int = 1, signed: bool = False) -> str:
@@ -789,8 +792,8 @@ def get_yesterday_scorecard(path: Path, modified_at: float) -> pd.DataFrame:
 
 
 @st.cache_data(ttl=300, show_spinner=False)
-def get_live_scores(api_key: str) -> pd.DataFrame:
-    return summarize_scores(fetch_scores(api_key, days_from=2))
+def get_live_scores(api_key: str, days_from: int = 6) -> pd.DataFrame:
+    return summarize_scores(fetch_scores(api_key, days_from=days_from))
 
 
 def configured_odds_api_key() -> str | None:
@@ -820,9 +823,9 @@ try:
         YESTERDAY_PATH, YESTERDAY_PATH.stat().st_mtime
     )
     historical_predictions = get_predictions(
-        YESTERDAY_PATH,
+        YESTERDAY_PREDICTIONS_PATH,
         SCHEDULE_PATH,
-        YESTERDAY_PATH.stat().st_mtime,
+        YESTERDAY_PREDICTIONS_PATH.stat().st_mtime,
         SCHEDULE_PATH.stat().st_mtime,
     )
 except (FileNotFoundError, ValueError, pd.errors.ParserError) as error:
@@ -841,6 +844,40 @@ yesterday = scorecard_history[scorecard_dates.eq(scorecard_date)].copy()
 available_game_dates = [
     today + timedelta(days=offset) for offset in range(-5, 9)
 ]
+scorecard_benchmark_columns = [
+    "game_date",
+    "matchup",
+    "event_id",
+    "commence_time",
+    "market_home",
+    "market_away",
+    "market_favorite",
+    "market_win_pct",
+    "market_spread",
+    "home_spread",
+    "away_spread",
+    "market_total",
+    "market_spread_for_prediction",
+    "market_margin_for_prediction",
+    "model_win_probability_edge",
+    "model_spread_edge",
+    "model_total_edge",
+    "home_score",
+    "away_score",
+]
+scorecard_values = scorecard_history[
+    [
+        column
+        for column in scorecard_benchmark_columns
+        if column in scorecard_history
+    ]
+].drop_duplicates(subset=["game_date", "matchup"], keep="last")
+historical_predictions = historical_predictions.merge(
+    scorecard_values,
+    on=["game_date", "matchup"],
+    how="left",
+    validate="many_to_one",
+)
 historical_predictions = historical_predictions[
     historical_predictions["game_date"].lt(today)
     & historical_predictions["game_date"].ge(available_game_dates[0])
@@ -962,7 +999,9 @@ if benchmark_only and not search_query.strip():
         .all(axis=1)
     )
     if complete_market.any():
-        filtered = filtered[complete_market]
+        filtered = filtered[
+            complete_market | filtered["game_date"].lt(today)
+        ]
     else:
         st.warning(
             "No current DraftKings markets are available for these dates. "
@@ -970,14 +1009,14 @@ if benchmark_only and not search_query.strip():
         )
 
 odds_api_key = configured_odds_api_key()
-score_dates = {today - timedelta(days=1), today}
+score_dates = {today - timedelta(days=days) for days in range(6)}
 score_window_games = filtered[
     filtered["game_date"].isin(score_dates)
 ].copy()
 if odds_api_key and not score_window_games.empty:
     try:
         scored_games = match_predictions_to_scores(
-            score_window_games, get_live_scores(odds_api_key)
+            score_window_games, get_live_scores(odds_api_key, days_from=6)
         )
         filtered = filtered.drop(
             columns=[
