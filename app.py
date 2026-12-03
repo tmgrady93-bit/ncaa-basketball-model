@@ -5,6 +5,7 @@ from html import escape
 import os
 from pathlib import Path
 import pandas as pd
+import requests
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
@@ -786,7 +787,7 @@ def get_yesterday_scorecard(path: Path, modified_at: float) -> pd.DataFrame:
     return load_yesterday_scorecard(path)
 
 
-@st.cache_data(ttl=60, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def get_live_scores(api_key: str) -> pd.DataFrame:
     return summarize_scores(fetch_scores(api_key, days_from=1))
 
@@ -821,20 +822,6 @@ except (FileNotFoundError, ValueError, pd.errors.ParserError) as error:
     st.error(str(error))
     st.stop()
 
-odds_api_key = configured_odds_api_key()
-if odds_api_key:
-    try:
-        predictions = match_predictions_to_scores(
-            predictions, get_live_scores(odds_api_key)
-        )
-    except (RuntimeError, ValueError) as error:
-        st.warning(f"Live scores are temporarily unavailable: {error}")
-else:
-    st.caption(
-        "Live scores are unavailable because ODDS_API_KEY_HIST or "
-        "ODDS_API_KEY is not configured."
-    )
-
 if yesterday.empty:
     st.warning("No completed scorecard data is available yet.")
     st.stop()
@@ -845,20 +832,21 @@ maximum_date = predictions["game_date"].max()
 default_start_date = max(minimum_date, local_today())
 if default_start_date > maximum_date:
     default_start_date = maximum_date
+default_end_date = min(maximum_date, max(default_start_date, local_today()))
 
 with st.sidebar:
     st.header("Explore projections")
     selected_dates = st.date_input(
         "Date range",
-        value=(default_start_date, maximum_date),
+        value=(default_start_date, default_end_date),
         min_value=minimum_date,
         max_value=maximum_date,
     )
     if isinstance(selected_dates, tuple) and len(selected_dates) == 2:
         start_date, end_date = selected_dates
     else:
-        start_date = minimum_date
-        end_date = maximum_date
+        start_date = default_start_date
+        end_date = default_end_date
 
     benchmark_only = st.checkbox(
         "DraftKings benchmark available",
@@ -934,6 +922,49 @@ if benchmark_only and not search_query.strip():
             "No current DraftKings markets are available for these dates. "
             "Showing model-only projections until the odds refresh completes."
         )
+
+odds_api_key = configured_odds_api_key()
+today_games = filtered[filtered["game_date"].eq(local_today())].copy()
+if odds_api_key and not today_games.empty:
+    try:
+        scored_today = match_predictions_to_scores(
+            today_games, get_live_scores(odds_api_key)
+        )
+        filtered = filtered.drop(
+            columns=[
+                column
+                for column in (
+                    "score_event_id",
+                    "score_status",
+                    "score_last_update",
+                    "team_1_score",
+                    "team_2_score",
+                )
+                if column in filtered
+            ]
+        ).join(
+            scored_today[
+                [
+                    column
+                    for column in (
+                        "score_event_id",
+                        "score_status",
+                        "score_last_update",
+                        "team_1_score",
+                        "team_2_score",
+                    )
+                    if column in scored_today
+                ]
+            ],
+            how="left",
+        )
+    except (requests.RequestException, RuntimeError, ValueError) as error:
+        st.warning(f"Live scores are temporarily unavailable: {error}")
+elif not odds_api_key:
+    st.caption(
+        "Live scores are unavailable because ODDS_API_KEY_HIST or "
+        "ODDS_API_KEY is not configured."
+    )
 
 ascending = sort_direction == "Ascending"
 if sort_by == "Model edge":
@@ -1047,7 +1078,8 @@ st.caption(
     f"Upcoming benchmarks refreshed {data_as_of(PREDICTIONS_PATH):%B %d, %Y} at "
     f"{data_as_of(PREDICTIONS_PATH):%I:%M %p}. "
     f"{len(filtered):,} games match the current filters. "
-    "The scorecard compares the latest completed game data available."
+    "Live scores are shared across users and refreshed at most every five "
+    "minutes. The scorecard compares the latest completed game data available."
 )
 
 if filtered.empty:
