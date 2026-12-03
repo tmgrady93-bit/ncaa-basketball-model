@@ -1216,6 +1216,70 @@ def write_market_files(
     return matched_upcoming, yesterday_scorecard
 
 
+def retain_scorecard_predictions(
+    existing: pd.DataFrame,
+    matched_upcoming: pd.DataFrame,
+    as_of: date,
+    *,
+    history_days: int = 5,
+) -> pd.DataFrame:
+    """Keep a bounded pregame history, including DraftKings' morning snapshot."""
+    current = matched_upcoming.copy()
+    current["game_date"] = pd.to_datetime(
+        current["game_date"], errors="raise"
+    ).dt.date
+    current = current[current["game_date"].eq(as_of)].copy()
+
+    split_predictions = current["matchup"].map(split_model_matchup)
+    current["team_1"] = split_predictions.map(lambda pair: pair[0])
+    current["team_2"] = split_predictions.map(lambda pair: pair[1])
+    benchmark_columns = [
+        "event_id",
+        "commence_time",
+        "bookmaker",
+        "market_home",
+        "market_away",
+        "market_favorite",
+        "market_win_pct",
+        "market_spread",
+        "home_spread",
+        "away_spread",
+        "market_total",
+        "over_price",
+        "under_price",
+        "market_win_pct_for_prediction",
+        "market_spread_for_prediction",
+        "market_margin_for_prediction",
+        "model_win_probability_edge",
+        "model_spread_edge",
+        "model_total_edge",
+        "benchmark_refreshed_at",
+    ]
+    archived_columns = list(
+        dict.fromkeys(
+            list(existing.columns)
+            + [column for column in benchmark_columns if column in current]
+        )
+    )
+    current = current[
+        [column for column in archived_columns if column in current]
+    ]
+
+    retained = pd.concat([existing, current], ignore_index=True)
+    retained["game_date"] = pd.to_datetime(
+        retained["game_date"], errors="raise"
+    ).dt.strftime("%Y-%m-%d")
+    retained = retained.drop_duplicates(
+        subset=["game_date", "matchup"], keep="last"
+    )
+    retained_dates = pd.to_datetime(
+        retained["game_date"], errors="raise"
+    ).dt.date
+    return retained[
+        retained_dates.ge(as_of - timedelta(days=history_days))
+    ].reset_index(drop=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Refresh DraftKings benchmarks and an optional scorecard."
@@ -1239,41 +1303,16 @@ def main() -> None:
         )
         print(f"Rolling five-day scorecard games: {len(scorecard):,}")
         today = local_today()
-        upcoming["game_date"] = pd.to_datetime(
-            upcoming["game_date"], errors="raise"
-        ).dt.date
-        next_scorecard_predictions = upcoming[
-            upcoming["game_date"].eq(today)
-        ].copy()
-        if not next_scorecard_predictions.empty:
-            split_predictions = next_scorecard_predictions["matchup"].map(
-                split_model_matchup
-            )
-            next_scorecard_predictions["team_1"] = split_predictions.map(
-                lambda pair: pair[0]
-            )
-            next_scorecard_predictions["team_2"] = split_predictions.map(
-                lambda pair: pair[1]
-            )
-            retained_predictions = pd.concat(
-                [yesterday, next_scorecard_predictions],
-                ignore_index=True,
-            )
-            retained_predictions["game_date"] = pd.to_datetime(
-                retained_predictions["game_date"], errors="raise"
-            ).dt.strftime("%Y-%m-%d")
-            retained_predictions = retained_predictions.drop_duplicates(
-                subset=["game_date", "matchup"], keep="last"
-            )
-            retained_dates = pd.to_datetime(
-                retained_predictions["game_date"], errors="raise"
-            ).dt.date
-            retained_predictions = retained_predictions[
-                retained_dates.ge(today - timedelta(days=5))
-            ]
+        retained_predictions = retain_scorecard_predictions(
+            yesterday, matched, today
+        )
+        next_scorecard_count = int(
+            retained_predictions["game_date"].eq(today.isoformat()).sum()
+        )
+        if next_scorecard_count:
             retained_predictions.to_csv(args.yesterday_predictions, index=False)
             print(
-                f"Prepared {len(next_scorecard_predictions):,} prediction rows "
+                f"Prepared {next_scorecard_count:,} prediction rows "
                 f"for the {today:%Y-%m-%d} scorecard."
             )
     else:

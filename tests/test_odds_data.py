@@ -11,6 +11,7 @@ from odds_data import (
     match_predictions_to_scores,
     match_predictions_to_odds,
     refresh_current_benchmarks,
+    retain_scorecard_predictions,
     score_model_history,
     score_yesterday,
     summarize_scores,
@@ -197,6 +198,49 @@ def test_fetch_scores_never_exceeds_odds_api_days_from_limit(monkeypatch) -> Non
     fetch_scores("test-key", days_from=6)
 
     assert requested["daysFrom"] == 3
+
+
+def test_retain_scorecard_predictions_archives_morning_draftkings_snapshot() -> None:
+    existing = pd.DataFrame(
+        {
+            "game_date": ["2026-12-02", "2026-11-25"],
+            "matchup": ["Old Away @ Old Home", "Expired Away @ Expired Home"],
+            "team_1": ["Old Away", "Expired Away"],
+            "team_2": ["Old Home", "Expired Home"],
+            "market_favorite": ["Old Home", "Expired Home"],
+            "market_spread": [4.5, 2.5],
+            "market_total": [140.5, 138.5],
+        }
+    )
+    matched = pd.DataFrame(
+        {
+            "game_date": ["2026-12-03", "2026-12-04"],
+            "matchup": ["Away @ Home", "Future Away @ Future Home"],
+            "market_favorite": ["Home", "Future Home"],
+            "market_spread": [3.5, 5.5],
+            "market_total": [145.5, 150.5],
+            "model_predicted_team": ["Home", "Future Home"],
+            "benchmark_refreshed_at": [
+                "2026-12-03T14:00:00+00:00",
+                "2026-12-03T14:00:00+00:00",
+            ],
+        }
+    )
+
+    retained = retain_scorecard_predictions(
+        existing, matched, date(2026, 12, 3)
+    )
+
+    assert retained["game_date"].tolist() == ["2026-12-02", "2026-12-03"]
+    assert retained.loc[
+        retained["game_date"].eq("2026-12-03"), "market_spread"
+    ].item() == 3.5
+    assert retained.loc[
+        retained["game_date"].eq("2026-12-03"), "benchmark_refreshed_at"
+    ].item() == "2026-12-03T14:00:00+00:00"
+    assert retained["team_1"].tolist() == ["Old Away", "Away"]
+    assert retained["team_2"].tolist() == ["Old Home", "Home"]
+    assert "model_predicted_team" not in retained
 
 
 def test_attach_final_scores_gives_each_team_its_own_score() -> None:

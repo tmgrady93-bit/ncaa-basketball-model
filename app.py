@@ -907,11 +907,37 @@ scorecard_values = scorecard_history[
         if column in scorecard_history
     ]
 ].drop_duplicates(subset=["game_date", "matchup"], keep="last")
+scorecard_value_columns = [
+    column
+    for column in scorecard_values.columns
+    if column not in {"game_date", "matchup"}
+]
+overlapping_scorecard_columns = [
+    column
+    for column in scorecard_value_columns
+    if column in historical_predictions.columns
+]
+scorecard_values = scorecard_values.rename(
+    columns={
+        column: f"scorecard_{column}"
+        for column in overlapping_scorecard_columns
+    }
+)
 historical_predictions = historical_predictions.merge(
     scorecard_values,
     on=["game_date", "matchup"],
     how="left",
     validate="many_to_one",
+)
+for column in overlapping_scorecard_columns:
+    historical_predictions[column] = historical_predictions[column].where(
+        historical_predictions[column].notna(),
+        historical_predictions[f"scorecard_{column}"],
+    )
+historical_predictions = historical_predictions.drop(
+    columns=[
+        f"scorecard_{column}" for column in overlapping_scorecard_columns
+    ]
 )
 # Show the same DraftKings team names the upcoming games use, so each side lines
 # up with its market spread and moneyline.

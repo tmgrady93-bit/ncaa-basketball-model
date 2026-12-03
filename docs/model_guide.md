@@ -88,6 +88,10 @@ model edge is shown. Missing markets are labeled rather than treated as zero.
 DraftKings prices are captured once each morning and remain fixed for that
 day. The app polls the separate scores endpoint for live and final scores, so
 an in-progress score update cannot replace the morning market snapshot.
+The 8 AM DraftKings-matched rows are also copied into the rolling prediction
+history before games begin. Completed-game scorecards can fill any missing
+fields for older retained rows, but they do not replace an archived pregame
+line.
 The featured-game slider covers up to five previous days (as retained history
 accumulates), today, and the next 14 days, with a tick for each day. Completed
 games from the previous days retain their pregame projections, DraftKings

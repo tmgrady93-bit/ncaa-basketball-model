@@ -423,7 +423,7 @@ def snapshot_yesterday_predictions(
     ).dt.date
     snapshot = snapshot[snapshot_dates.ge(as_of - timedelta(days=5))]
     snapshot = snapshot.drop_duplicates(
-        subset=["game_date", "matchup"], keep="last"
+        subset=["game_date", "matchup"], keep="first"
     )
     snapshot_path.parent.mkdir(parents=True, exist_ok=True)
     snapshot.to_csv(snapshot_path, index=False)

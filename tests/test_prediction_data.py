@@ -267,3 +267,37 @@ def test_snapshot_yesterday_predictions_retains_rolling_history(tmp_path) -> Non
         "2026-11-29",
         "2026-11-30",
     ]
+
+
+def test_snapshot_yesterday_predictions_keeps_archived_draftkings_line(
+    tmp_path,
+) -> None:
+    predictions_file = tmp_path / "upcoming.csv"
+    snapshot_file = tmp_path / "history.csv"
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-30"],
+            "matchup": ["Alpha @ Beta"],
+            "projected_total": [149.0],
+        }
+    ).to_csv(predictions_file, index=False)
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-30"],
+            "matchup": ["Alpha @ Beta"],
+            "projected_total": [148.0],
+            "market_spread": [4.5],
+            "market_total": [146.5],
+            "benchmark_refreshed_at": ["2026-11-30T14:00:00+00:00"],
+        }
+    ).to_csv(snapshot_file, index=False)
+
+    assert snapshot_yesterday_predictions(
+        predictions_file, snapshot_file, date(2026, 12, 1)
+    )
+
+    retained = pd.read_csv(snapshot_file)
+    assert len(retained) == 1
+    assert retained.loc[0, "projected_total"] == 148.0
+    assert retained.loc[0, "market_spread"] == 4.5
+    assert retained.loc[0, "market_total"] == 146.5
