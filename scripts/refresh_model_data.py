@@ -226,6 +226,33 @@ def build_model_games(
     return games, model_data, latest.rename(columns={"team_key": "lookup_team"})
 
 
+def build_common_opponent_history(
+    team_box: pd.DataFrame, schedule: pd.DataFrame, season: int
+) -> pd.DataFrame:
+    history = team_box.merge(
+        schedule, on="contest_id", how="left", validate="many_to_one"
+    )
+    history = history[
+        history["season"].eq(season)
+        & history["pts"].notna()
+        & history["d_pts"].notna()
+    ].copy()
+    history["game_date"] = pd.to_datetime(
+        history["game_date"], errors="raise"
+    ).dt.strftime("%Y-%m-%d")
+    history["opponent"] = np.where(
+        history["team"].eq(history["home"]),
+        history["away"],
+        history["home"],
+    )
+    history["venue"] = np.where(
+        history["team"].eq(history["home"]), "Home", "Away"
+    )
+    return history[
+        ["game_date", "team", "opponent", "venue", "pts", "d_pts"]
+    ].sort_values(["team", "game_date", "opponent"]).reset_index(drop=True)
+
+
 def fit_models(
     games: pd.DataFrame, model_data: pd.DataFrame
 ) -> tuple[Pipeline, Pipeline, Pipeline]:
@@ -443,6 +470,12 @@ def main() -> None:
         help="Snapshot yesterday's pregame projections before replacing output.",
     )
     parser.add_argument(
+        "--common-opponent-output",
+        type=Path,
+        default=Path("data") / "common_opponent_history.csv",
+        help="Write completed current-season team-vs-opponent results.",
+    )
+    parser.add_argument(
         "--skip-download", action="store_true", help="Use existing parquet files."
     )
     args = parser.parse_args()
@@ -461,6 +494,11 @@ def main() -> None:
         download_training_data(args.data_root)
     team_box, schedule = read_frames(args.data_root)
     games, model_data, latest = build_model_games(team_box, schedule)
+    common_opponent_history = build_common_opponent_history(
+        team_box, schedule, max(SEASONS)
+    )
+    args.common_opponent_output.parent.mkdir(parents=True, exist_ok=True)
+    common_opponent_history.to_csv(args.common_opponent_output, index=False)
     win_model, margin_model, total_model = fit_models(games, model_data)
     predictions = build_upcoming_predictions(
         args.schedule, latest, win_model, margin_model, total_model
@@ -468,7 +506,8 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     predictions.to_csv(args.output, index=False)
     print(
-        f"Generated {len(predictions):,} projections from "
+        f"Generated {len(predictions):,} projections and "
+        f"{len(common_opponent_history):,} common-opponent history rows from "
         f"{len(games):,} completed games."
     )
     if snapshotted:

@@ -9,6 +9,10 @@ import requests
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
+from common_opponents import (
+    common_opponent_comparison,
+    load_common_opponent_history,
+)
 from odds_data import (
     MAX_SCORES_DAYS_FROM,
     SCORE_COLUMNS,
@@ -36,6 +40,7 @@ YESTERDAY_PATH = PROJECT_ROOT / "data" / "yesterday_model_scorecard.csv"
 YESTERDAY_PREDICTIONS_PATH = (
     PROJECT_ROOT / "data" / "yesterday_model_predictions.csv"
 )
+COMMON_OPPONENT_PATH = PROJECT_ROOT / "data" / "common_opponent_history.csv"
 
 
 def format_number(value: object, digits: int = 1, signed: bool = False) -> str:
@@ -46,6 +51,101 @@ def format_number(value: object, digits: int = 1, signed: bool = False) -> str:
     if pd.isna(number):
         return "—"
     return f"{number:+.{digits}f}" if signed else f"{number:.{digits}f}"
+
+
+@st.cache_data(show_spinner=False)
+def get_common_opponent_history(path: Path, modified_at: float) -> pd.DataFrame:
+    del modified_at
+    return load_common_opponent_history(path)
+
+
+@st.dialog("Common-opponent comparison", width="large")
+def show_common_opponent_dialog(
+    history: pd.DataFrame,
+    selected_team: str,
+    comparison_team: str,
+) -> None:
+    evidence, summary = common_opponent_comparison(
+        history, selected_team, comparison_team, minimum_overlap=1
+    )
+    st.caption(
+        f"Direct common opponents only · {selected_team} vs {comparison_team}"
+    )
+    if evidence.empty:
+        st.info(
+            f"{selected_team} and {comparison_team} have not played any of "
+            "the same opponents this season."
+        )
+        return
+
+    score = float(summary["score"])
+    mean_edge = float(summary["mean_edge"])
+    score_column, margin_column, opponent_column = st.columns(3)
+    score_column.metric(
+        f"{selected_team} score",
+        f"{score:.1f}",
+        help=(
+            "Illustrative 0-100 score from the average direct margin "
+            "differential; 50 means even. This is not a win probability."
+        ),
+    )
+    margin_column.metric(
+        "Average margin edge",
+        f"{mean_edge:+.1f} pts",
+        help="Average of selected-team margin minus comparison-team margin.",
+    )
+    opponent_column.metric(
+        "Common opponents",
+        int(summary["opponents"]),
+    )
+
+    record_column, comparison_record_column = st.columns(2)
+    record_column.write(
+        f"**{selected_team}:** {int(summary['selected_wins'])}-"
+        f"{int(summary['selected_losses'])}"
+    )
+    comparison_record_column.write(
+        f"**{comparison_team}:** {int(summary['comparison_wins'])}-"
+        f"{int(summary['comparison_losses'])}"
+    )
+    display = evidence[
+        [
+            "opponent",
+            "selected_result",
+            "comparison_result",
+            "selected_margin",
+            "comparison_margin",
+            "edge",
+        ]
+    ].rename(
+        columns={
+            "opponent": "Common opponent",
+            "selected_result": f"{selected_team} result",
+            "comparison_result": f"{comparison_team} result",
+            "selected_margin": f"{selected_team} margin",
+            "comparison_margin": f"{comparison_team} margin",
+            "edge": "Margin differential",
+        }
+    )
+    st.dataframe(
+        display,
+        hide_index=True,
+        use_container_width=True,
+        column_config={
+            f"{selected_team} margin": st.column_config.NumberColumn(
+                format="%+.1f"
+            ),
+            f"{comparison_team} margin": st.column_config.NumberColumn(
+                format="%+.1f"
+            ),
+            "Margin differential": st.column_config.NumberColumn(format="%+.1f"),
+        },
+    )
+    st.caption(
+        "Positive margin differential favors the clicked team. Margins are raw "
+        "scoring margins and are not adjusted for home/away or neutral sites. "
+        "The 0-100 score is illustrative, not a calibrated win probability."
+    )
 
 
 def probability_color(value: object) -> str:
@@ -858,6 +958,9 @@ try:
         YESTERDAY_PREDICTIONS_PATH.stat().st_mtime,
         SCHEDULE_PATH.stat().st_mtime,
     )
+    common_opponent_history = get_common_opponent_history(
+        COMMON_OPPONENT_PATH, COMMON_OPPONENT_PATH.stat().st_mtime
+    )
 except (FileNotFoundError, ValueError, pd.errors.ParserError) as error:
     st.error(str(error))
     st.stop()
@@ -1264,13 +1367,14 @@ if filtered.empty:
 
 st.caption(
     "Each market is split vertically: the red half shows our model and the "
-    "white half shows DraftKings."
+    "white half shows DraftKings. Select a team name below any matchup to view "
+    "its direct common-opponent comparison."
 )
 card_limit_key = f"matchup_card_limit_{selected_game_date.isoformat()}"
 if card_limit_key not in st.session_state:
     st.session_state[card_limit_key] = 6
 card_rows = filtered.head(st.session_state[card_limit_key]).to_dict("records")
-for game in card_rows:
+for game_index, game in enumerate(card_rows):
     game_date = (
         game["game_date"].strftime("%a, %b %d")
         if isinstance(game["game_date"], date)
@@ -1393,6 +1497,27 @@ for game in card_rows:
         + "</div></div>"
     )
     st.markdown(board_html, unsafe_allow_html=True)
+    selected_comparison, opponent_comparison = st.columns(2)
+    team_buttons = (selected_comparison, opponent_comparison)
+    for team_index, (button_column, team_name) in enumerate(
+        zip(team_buttons, teams)
+    ):
+        other_team = teams[1 - team_index]
+        if button_column.button(
+            team_name,
+            key=(
+                f"common-opponents-{selected_game_date.isoformat()}-"
+                f"{game.get('event_id', '')}-{game_index}-{team_index}"
+            ),
+            help=(
+                f"Show direct current-season common opponents for {team_name} "
+                f"and {other_team}."
+            ),
+            use_container_width=True,
+        ):
+            show_common_opponent_dialog(
+                common_opponent_history, team_name, other_team
+            )
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state[card_limit_key]

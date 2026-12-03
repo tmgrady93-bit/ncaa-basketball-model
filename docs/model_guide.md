@@ -105,6 +105,14 @@ snapshot the app showed before tipoff. Completed results
 come from The Odds API so the scorecard can remain current even when the
 SportsDataverse completed-game feed is delayed.
 
+Selecting either team below a matchup opens a direct common-opponent
+comparison. Only teams that both selected teams actually played during the
+current season count; recursive opponent chains do not. The popup reports each
+team's raw scoring margins and records against shared opponents, plus an
+average margin differential. The clicked team's 0-100 score is derived from
+that differential with a logistic scale centered at 50. It is an illustrative
+comparison, not a calibrated win probability, and has no home/away adjustment.
+
 **MAE** means mean absolute error. For game totals, it is the average number
 of points by which the projection missed the final combined score. Lower is
 better.

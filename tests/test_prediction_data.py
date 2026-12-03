@@ -11,7 +11,10 @@ from prediction_data import (
     slider_dates,
     split_matchup,
 )
-from scripts.refresh_model_data import snapshot_yesterday_predictions
+from scripts.refresh_model_data import (
+    build_common_opponent_history,
+    snapshot_yesterday_predictions,
+)
 
 
 def sample_predictions() -> pd.DataFrame:
@@ -209,6 +212,47 @@ def test_slider_dates_spans_five_days_back_and_two_weeks_ahead() -> None:
     assert dates[-1] == date(2026, 12, 17)
     assert len(dates) == 19
     assert today in dates
+
+
+def test_build_common_opponent_history_uses_current_completed_season() -> None:
+    team_box = pd.DataFrame(
+        {
+            "contest_id": ["a", "a", "b", "b"],
+            "season": [2026, 2026, 2027, 2027],
+            "team": ["Alpha", "Beta", "Gamma", "Delta"],
+            "home": ["Beta", "Beta", "Delta", "Delta"],
+            "away": ["Alpha", "Alpha", "Gamma", "Gamma"],
+            "pts": [60, 70, 80, 75],
+            "d_pts": [70, 60, 75, 80],
+        }
+    )
+    schedule = pd.DataFrame(
+        {
+            "contest_id": ["a", "b"],
+            "game_date": ["12/01/2026", "11/30/2026"],
+        }
+    )
+
+    history = build_common_opponent_history(team_box, schedule, 2027)
+
+    assert history.to_dict("records") == [
+        {
+            "game_date": "2026-11-30",
+            "team": "Delta",
+            "opponent": "Gamma",
+            "venue": "Home",
+            "pts": 75,
+            "d_pts": 80,
+        },
+        {
+            "game_date": "2026-11-30",
+            "team": "Gamma",
+            "opponent": "Delta",
+            "venue": "Away",
+            "pts": 80,
+            "d_pts": 75,
+        },
+    ]
 
 
 def test_slider_dates_omits_days_without_history_or_projections() -> None:
