@@ -220,6 +220,37 @@ def test_attach_final_scores_gives_each_team_its_own_score() -> None:
     assert pd.isna(scored.loc[2, "score_status"])
 
 
+def test_match_predictions_to_scores_replaces_retained_score_columns() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": [date(2026, 12, 3)],
+            "team_1": ["Alpha"],
+            "team_2": ["Beta"],
+            "team_1_score": [60],
+            "team_2_score": [55],
+            "score_status": ["final"],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "event_id": ["e1"],
+            "commence_time": pd.to_datetime(["2026-12-03T23:00:00Z"], utc=True),
+            "status": ["final"],
+            "last_update": pd.to_datetime(["2026-12-04T01:00:00Z"], utc=True),
+            "home": ["Beta"],
+            "away": ["Alpha"],
+            "home_score": [70],
+            "away_score": [65],
+        }
+    )
+
+    matched = match_predictions_to_scores(predictions, scores)
+
+    assert matched.columns.is_unique
+    assert matched.loc[0, "team_1_score"] == 65
+    assert matched.loc[0, "team_2_score"] == 70
+
+
 def test_match_predictions_to_scores_maps_scores_to_model_team_order() -> None:
     predictions = pd.DataFrame(
         {

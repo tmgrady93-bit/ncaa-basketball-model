@@ -640,13 +640,26 @@ def match_predictions_to_odds(
     return matched
 
 
+SCORE_COLUMNS = (
+    "score_event_id",
+    "score_status",
+    "score_last_update",
+    "team_1_score",
+    "team_2_score",
+)
+
+
 def match_predictions_to_scores(
     predictions: pd.DataFrame,
     scores: pd.DataFrame,
     *,
     minimum_similarity: float = 0.72,
 ) -> pd.DataFrame:
-    matched = predictions.copy()
+    # Rows may already carry retained scores; replace them rather than duplicate
+    # the columns.
+    matched = predictions.drop(
+        columns=[column for column in SCORE_COLUMNS if column in predictions]
+    )
     if matched.empty or scores.empty:
         matched["score_status"] = pd.Series(pd.NA, index=matched.index, dtype="string")
         matched["team_1_score"] = pd.Series(pd.NA, index=matched.index, dtype="Int64")

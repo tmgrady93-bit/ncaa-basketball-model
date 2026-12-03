@@ -11,6 +11,7 @@ from streamlit.errors import StreamlitSecretNotFoundError
 
 from odds_data import (
     MAX_SCORES_DAYS_FROM,
+    SCORE_COLUMNS,
     attach_final_scores,
     fetch_scores,
     local_today,
@@ -1054,13 +1055,7 @@ if odds_api_key and not score_window_games.empty:
         scored_games = match_predictions_to_scores(
             score_window_games, get_live_scores(odds_api_key)
         )
-        score_columns = (
-            "score_event_id",
-            "score_status",
-            "score_last_update",
-            "team_1_score",
-            "team_2_score",
-        )
+        score_columns = SCORE_COLUMNS
         retained_scores = filtered[
             [column for column in score_columns if column in filtered]
         ]
@@ -1072,12 +1067,15 @@ if odds_api_key and not score_window_games.empty:
             ],
             how="left",
         )
-        # Scores retained from earlier days stay visible when the live feed no
-        # longer returns that game.
+        # Retained scores (from the stored history) are kept when the live feed
+        # no longer returns that game.
         for column in retained_scores.columns:
-            filtered[column] = filtered[column].where(
-                filtered[column].notna(), retained_scores[column]
-            )
+            if column not in filtered:
+                filtered[column] = retained_scores[column]
+            else:
+                filtered[column] = filtered[column].where(
+                    filtered[column].notna(), retained_scores[column]
+                )
     except (requests.RequestException, RuntimeError, ValueError) as error:
         st.warning(f"Live scores are temporarily unavailable: {error}")
 elif not odds_api_key:
