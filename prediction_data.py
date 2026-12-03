@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from typing import Iterable
@@ -336,6 +336,28 @@ def load_yesterday_scorecard(path: Path) -> pd.DataFrame:
     ):
         scorecard[column] = pd.to_numeric(scorecard[column], errors="coerce")
     return scorecard
+
+
+def slider_dates(
+    today: date,
+    history_dates: Iterable[date],
+    last_prediction_date: date | None = None,
+    *,
+    days_back: int = 5,
+    days_ahead: int = 14,
+) -> list[date]:
+    """Every day from the oldest retained results (up to days_back) through days_ahead.
+
+    Days before the earliest retained history are omitted so the slider never
+    offers a date that cannot show any games.
+    """
+    earliest_allowed = today - timedelta(days=days_back)
+    retained = [day for day in history_dates if earliest_allowed <= day < today]
+    start = min(retained) if retained else today
+    end = today + timedelta(days=days_ahead)
+    if last_prediction_date is not None:
+        end = max(today, min(end, last_prediction_date))
+    return [start + timedelta(days=offset) for offset in range((end - start).days + 1)]
 
 
 def data_as_of(path: Path) -> datetime:

@@ -16,6 +16,9 @@ ODDS_API_BASE_URL = "https://api.the-odds-api.com/v4"
 DEFAULT_SPORT = "basketball_ncaab"
 DEFAULT_BOOKMAKER = "draftkings"
 LOCAL_TIMEZONE = ZoneInfo("America/Chicago")
+# The Odds API scores endpoint rejects daysFrom values above 3, so older final
+# scores must come from the retained scorecard history instead.
+MAX_SCORES_DAYS_FROM = 3
 # The live benchmark is captured by the 8 AM Central workflow, so the scorecard
 # must judge DraftKings by the lines available at that same time.
 BENCHMARK_CAPTURE_TIME = time(8, 0)
@@ -87,7 +90,7 @@ def fetch_scores(
         f"{ODDS_API_BASE_URL}/sports/{sport}/scores",
         params={
             "apiKey": require_api_key(api_key),
-            "daysFrom": days_from,
+            "daysFrom": min(max(int(days_from), 1), MAX_SCORES_DAYS_FROM),
             "dateFormat": "iso",
         },
         timeout=30,
@@ -732,6 +735,42 @@ def match_predictions_to_scores(
 
     score_values = pd.DataFrame(score_rows, index=matched.index)
     return pd.concat([matched, score_values], axis=1)
+
+
+def attach_final_scores(frame: pd.DataFrame) -> pd.DataFrame:
+    """Add team_1/team_2 final scores to retained scorecard rows.
+
+    The winner's score goes to whichever team is the recorded winner, so a
+    home/away mix-up or an abbreviated team name cannot swap the two scores.
+    """
+    result = frame.copy()
+    home_score = pd.to_numeric(result.get("home_score"), errors="coerce")
+    away_score = pd.to_numeric(result.get("away_score"), errors="coerce")
+    high = pd.concat([home_score, away_score], axis=1).max(axis=1)
+    low = pd.concat([home_score, away_score], axis=1).min(axis=1)
+
+    winner_index = pd.to_numeric(
+        result.get("actual_team_index", pd.Series(index=result.index, dtype=float)),
+        errors="coerce",
+    )
+    if "actual_winner" in result:
+        by_name = result.apply(
+            lambda row: _best_team_index(
+                row["actual_winner"], row["team_1"], row["team_2"]
+            )
+            if pd.notna(row["actual_winner"])
+            else None,
+            axis=1,
+        )
+        winner_index = winner_index.where(
+            winner_index.notna(), pd.to_numeric(by_name, errors="coerce")
+        )
+
+    known = winner_index.notna() & high.notna() & low.notna()
+    result["team_1_score"] = high.where(winner_index.eq(1), low).where(known)
+    result["team_2_score"] = high.where(winner_index.eq(2), low).where(known)
+    result["score_status"] = pd.Series("final", index=result.index).where(known)
+    return result
 
 
 def score_yesterday(

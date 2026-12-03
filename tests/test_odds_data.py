@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timezone
 import pandas as pd
 
 from odds_data import (
+    attach_final_scores,
     benchmark_capture_datetime,
     fetch_scores,
     format_snapshot_timestamp,
@@ -175,6 +176,48 @@ def test_fetch_scores_uses_requested_score_endpoint(monkeypatch) -> None:
         },
         "timeout": 30,
     }
+
+
+def test_fetch_scores_never_exceeds_odds_api_days_from_limit(monkeypatch) -> None:
+    requested: dict[str, object] = {}
+
+    class Response:
+        ok = True
+
+        @staticmethod
+        def json() -> list[dict]:
+            return []
+
+    def get(url: str, *, params: dict[str, object], timeout: int) -> Response:
+        requested.update(params)
+        return Response()
+
+    monkeypatch.setattr("odds_data.requests.get", get)
+
+    fetch_scores("test-key", days_from=6)
+
+    assert requested["daysFrom"] == 3
+
+
+def test_attach_final_scores_gives_each_team_its_own_score() -> None:
+    games = pd.DataFrame(
+        {
+            "team_1": ["Rider Broncos", "Columbia Lions", "Alpha"],
+            "team_2": ["Army Knights", "St. John's Red Storm", "Beta"],
+            "actual_winner": ["Army Knights", "St. John's Red Storm", None],
+            "actual_team_index": [None, 2.0, None],
+            "home_score": [65, 92, None],
+            "away_score": [64, 57, None],
+        }
+    )
+
+    scored = attach_final_scores(games)
+
+    assert scored["team_1_score"].tolist()[:2] == [64, 57]
+    assert scored["team_2_score"].tolist()[:2] == [65, 92]
+    assert scored["score_status"].tolist()[:2] == ["final", "final"]
+    assert pd.isna(scored.loc[2, "team_1_score"])
+    assert pd.isna(scored.loc[2, "score_status"])
 
 
 def test_match_predictions_to_scores_maps_scores_to_model_team_order() -> None:

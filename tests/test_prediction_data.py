@@ -8,6 +8,7 @@ from prediction_data import (
     filter_predictions,
     load_predictions,
     load_yesterday_scorecard,
+    slider_dates,
     split_matchup,
 )
 from scripts.refresh_model_data import snapshot_yesterday_predictions
@@ -196,6 +197,29 @@ def test_load_yesterday_scorecard_parses_results(tmp_path) -> None:
 
     assert scorecard.loc[0, "model_correct"]
     assert not scorecard.loc[0, "market_correct"]
+
+
+def test_slider_dates_spans_five_days_back_and_two_weeks_ahead() -> None:
+    today = date(2026, 12, 3)
+    history = [date(2026, 11, 26), date(2026, 11, 29), date(2026, 12, 2)]
+
+    dates = slider_dates(today, history, date(2027, 3, 1))
+
+    assert dates[0] == date(2026, 11, 29)
+    assert dates[-1] == date(2026, 12, 17)
+    assert len(dates) == 19
+    assert today in dates
+
+
+def test_slider_dates_omits_days_without_history_or_projections() -> None:
+    today = date(2026, 12, 3)
+
+    assert slider_dates(today, [], date(2026, 12, 6)) == [
+        date(2026, 12, 3),
+        date(2026, 12, 4),
+        date(2026, 12, 5),
+        date(2026, 12, 6),
+    ]
 
 
 def test_snapshot_yesterday_predictions_preserves_pregame_rows(tmp_path) -> None:

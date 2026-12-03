@@ -10,6 +10,8 @@ import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
 from odds_data import (
+    MAX_SCORES_DAYS_FROM,
+    attach_final_scores,
     fetch_scores,
     local_today,
     match_predictions_to_scores,
@@ -21,6 +23,7 @@ from prediction_data import (
     filter_predictions,
     load_predictions,
     load_yesterday_scorecard,
+    slider_dates,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -405,6 +408,30 @@ st.markdown(
             line-height: 1.15;
             margin-bottom: 0.65rem;
             padding-bottom: 0.08rem;
+        }
+        .day-ticks {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 0.8rem;
+            margin: -0.55rem 0.55rem 0.35rem;
+        }
+        .day-tick {
+            width: 2px;
+            height: 0.45rem;
+            border-radius: 1px;
+            background: rgba(128, 128, 128, 0.6);
+        }
+        .day-tick.past {
+            background: rgba(128, 128, 128, 0.35);
+        }
+        .day-tick.selected {
+            height: 0.7rem;
+            background: currentColor;
+        }
+        .day-tick.today {
+            height: 0.8rem;
+            background: #d93a3a;
         }
         .scorecard-grid {
             display: grid;
@@ -792,8 +819,10 @@ def get_yesterday_scorecard(path: Path, modified_at: float) -> pd.DataFrame:
 
 
 @st.cache_data(ttl=300, show_spinner=False)
-def get_live_scores(api_key: str, days_from: int = 6) -> pd.DataFrame:
-    return summarize_scores(fetch_scores(api_key, days_from=days_from))
+def get_live_scores(api_key: str) -> pd.DataFrame:
+    return summarize_scores(
+        fetch_scores(api_key, days_from=MAX_SCORES_DAYS_FROM)
+    )
 
 
 def configured_odds_api_key() -> str | None:
@@ -841,9 +870,6 @@ today = local_today()
 scorecard_dates = pd.to_datetime(scorecard_history["game_date"]).dt.date
 scorecard_date = max(scorecard_dates)
 yesterday = scorecard_history[scorecard_dates.eq(scorecard_date)].copy()
-available_game_dates = [
-    today + timedelta(days=offset) for offset in range(-5, 9)
-]
 scorecard_benchmark_columns = [
     "game_date",
     "matchup",
@@ -864,6 +890,14 @@ scorecard_benchmark_columns = [
     "model_total_edge",
     "home_score",
     "away_score",
+    "actual_winner",
+    "actual_team_index",
+    "team_1_display",
+    "team_2_display",
+    "predicted_team_display",
+    "bookmaker",
+    "over_price",
+    "under_price",
 ]
 scorecard_values = scorecard_history[
     [
@@ -878,31 +912,31 @@ historical_predictions = historical_predictions.merge(
     how="left",
     validate="many_to_one",
 )
+# Show the same DraftKings team names the upcoming games use, so each side lines
+# up with its market spread and moneyline.
+for display_column, target_column in (
+    ("team_1_display", "team_1"),
+    ("team_2_display", "team_2"),
+    ("predicted_team_display", "predicted_team"),
+):
+    if display_column in historical_predictions:
+        historical_predictions[target_column] = historical_predictions[
+            display_column
+        ].where(
+            historical_predictions[display_column].notna(),
+            historical_predictions[target_column],
+        )
+available_game_dates = slider_dates(
+    today,
+    historical_predictions["game_date"].unique(),
+    predictions["game_date"].max(),
+)
 historical_predictions = historical_predictions[
     historical_predictions["game_date"].lt(today)
     & historical_predictions["game_date"].ge(available_game_dates[0])
 ].copy()
-
-
-def historical_team_score(row: pd.Series, team: str) -> object:
-    actual_home = row.get("market_home")
-    if pd.isna(actual_home):
-        actual_home = row.get("home_team")
-    return (
-        row.get("home_score")
-        if same_team(row.get(team), actual_home)
-        else row.get("away_score")
-    )
-
-
 if not historical_predictions.empty:
-    historical_predictions["team_1_score"] = historical_predictions.apply(
-        lambda row: historical_team_score(row, "team_1"), axis=1
-    )
-    historical_predictions["team_2_score"] = historical_predictions.apply(
-        lambda row: historical_team_score(row, "team_2"), axis=1
-    )
-    historical_predictions["score_status"] = "final"
+    historical_predictions = attach_final_scores(historical_predictions)
 predictions = pd.concat(
     [
         historical_predictions,
@@ -1009,43 +1043,41 @@ if benchmark_only and not search_query.strip():
         )
 
 odds_api_key = configured_odds_api_key()
-score_dates = {today - timedelta(days=days) for days in range(6)}
+score_dates = {
+    today - timedelta(days=days) for days in range(MAX_SCORES_DAYS_FROM + 1)
+}
 score_window_games = filtered[
     filtered["game_date"].isin(score_dates)
 ].copy()
 if odds_api_key and not score_window_games.empty:
     try:
         scored_games = match_predictions_to_scores(
-            score_window_games, get_live_scores(odds_api_key, days_from=6)
+            score_window_games, get_live_scores(odds_api_key)
         )
+        score_columns = (
+            "score_event_id",
+            "score_status",
+            "score_last_update",
+            "team_1_score",
+            "team_2_score",
+        )
+        retained_scores = filtered[
+            [column for column in score_columns if column in filtered]
+        ]
         filtered = filtered.drop(
-            columns=[
-                column
-                for column in (
-                    "score_event_id",
-                    "score_status",
-                    "score_last_update",
-                    "team_1_score",
-                    "team_2_score",
-                )
-                if column in filtered
-            ]
+            columns=[column for column in score_columns if column in filtered]
         ).join(
             scored_games[
-                [
-                    column
-                    for column in (
-                        "score_event_id",
-                        "score_status",
-                        "score_last_update",
-                        "team_1_score",
-                        "team_2_score",
-                    )
-                    if column in scored_games
-                ]
+                [column for column in score_columns if column in scored_games]
             ],
             how="left",
         )
+        # Scores retained from earlier days stay visible when the live feed no
+        # longer returns that game.
+        for column in retained_scores.columns:
+            filtered[column] = filtered[column].where(
+                filtered[column].notna(), retained_scores[column]
+            )
     except (requests.RequestException, RuntimeError, ValueError) as error:
         st.warning(f"Live scores are temporarily unavailable: {error}")
 elif not odds_api_key:
@@ -1180,9 +1212,23 @@ with featured_date:
             else game_date.strftime("%a · %b %d")
         ),
         help=(
-            "Choose from five prior days through the next eight days. "
+            "Choose from up to five prior days through the next two weeks. "
             "Each tick is one day."
         ),
+    )
+    day_ticks = "".join(
+        '<span class="day-tick'
+        + (" today" if game_date == today else "")
+        + (" selected" if game_date == selected_game_date else "")
+        + (" past" if game_date < today else "")
+        + '" title="'
+        + escape(f"{game_date:%a, %b %d}", quote=True)
+        + '"></span>'
+        for game_date in available_game_dates
+    )
+    st.markdown(
+        f'<div class="day-ticks" aria-hidden="true">{day_ticks}</div>',
+        unsafe_allow_html=True,
     )
 
 if filtered.empty:

@@ -88,9 +88,11 @@ model edge is shown. Missing markets are labeled rather than treated as zero.
 DraftKings prices are captured once each morning and remain fixed for that
 day. The app polls the separate scores endpoint for live and final scores, so
 an in-progress score update cannot replace the morning market snapshot.
-The featured-game slider spans 14 days: the previous five days, today, and the
-next eight days. Completed games from the previous five days retain their
-pregame projections, DraftKings benchmarks, and final scores.
+The featured-game slider covers up to five previous days (as retained history
+accumulates), today, and the next 14 days, with a tick for each day. Completed
+games from the previous days retain their pregame projections, DraftKings
+benchmarks, and final scores. The Odds API only returns scores from the last
+three days, so older final scores come from the stored scorecard history.
 
 The scorecard at the top compares winner picks, projected margin, and projected
 total for the model and DraftKings on the previous day's completed games. The
