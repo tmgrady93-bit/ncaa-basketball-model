@@ -790,7 +790,7 @@ def get_yesterday_scorecard(path: Path, modified_at: float) -> pd.DataFrame:
 
 @st.cache_data(ttl=300, show_spinner=False)
 def get_live_scores(api_key: str) -> pd.DataFrame:
-    return summarize_scores(fetch_scores(api_key, days_from=1))
+    return summarize_scores(fetch_scores(api_key, days_from=2))
 
 
 def configured_odds_api_key() -> str | None:
@@ -830,16 +830,17 @@ if yesterday.empty:
 
 minimum_date = predictions["game_date"].min()
 maximum_date = predictions["game_date"].max()
-default_start_date = max(minimum_date, local_today())
+today = local_today()
+default_start_date = max(minimum_date, today - timedelta(days=1))
 if default_start_date > maximum_date:
     default_start_date = maximum_date
-default_end_date = min(maximum_date, max(default_start_date, local_today()))
+default_end_date = min(maximum_date, max(default_start_date, today))
 
 with st.sidebar:
     st.header("Explore projections")
     selected_dates = st.date_input(
         "Date range",
-        key="projection_date_range_today_v2",
+        key="projection_date_range_yesterday_today_v1",
         value=(default_start_date, default_end_date),
         min_value=minimum_date,
         max_value=maximum_date,
@@ -926,11 +927,14 @@ if benchmark_only and not search_query.strip():
         )
 
 odds_api_key = configured_odds_api_key()
-today_games = filtered[filtered["game_date"].eq(local_today())].copy()
-if odds_api_key and not today_games.empty:
+score_dates = {today - timedelta(days=1), today}
+score_window_games = filtered[
+    filtered["game_date"].isin(score_dates)
+].copy()
+if odds_api_key and not score_window_games.empty:
     try:
-        scored_today = match_predictions_to_scores(
-            today_games, get_live_scores(odds_api_key)
+        scored_games = match_predictions_to_scores(
+            score_window_games, get_live_scores(odds_api_key)
         )
         filtered = filtered.drop(
             columns=[
@@ -945,7 +949,7 @@ if odds_api_key and not today_games.empty:
                 if column in filtered
             ]
         ).join(
-            scored_today[
+            scored_games[
                 [
                     column
                     for column in (
@@ -955,7 +959,7 @@ if odds_api_key and not today_games.empty:
                         "team_1_score",
                         "team_2_score",
                     )
-                    if column in scored_today
+                    if column in scored_games
                 ]
             ],
             how="left",
@@ -1080,8 +1084,9 @@ st.caption(
     f"Upcoming benchmarks refreshed {data_as_of(PREDICTIONS_PATH):%B %d, %Y} at "
     f"{data_as_of(PREDICTIONS_PATH):%I:%M %p}. "
     f"{len(filtered):,} games match the current filters. "
-    "Live scores are shared across users and refreshed at most every five "
-    "minutes. The scorecard compares the latest completed game data available."
+    "Scores for yesterday and today are shared across users and refreshed at "
+    "most every five minutes. The scorecard compares the latest completed "
+    "game data available."
 )
 
 if filtered.empty:
