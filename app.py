@@ -828,28 +828,26 @@ if yesterday.empty:
     st.stop()
 
 
-minimum_date = predictions["game_date"].min()
-maximum_date = predictions["game_date"].max()
 today = local_today()
-default_start_date = max(minimum_date, today)
-if default_start_date > maximum_date:
-    default_start_date = maximum_date
-default_end_date = min(maximum_date, max(default_start_date, today))
+available_game_dates = sorted(predictions["game_date"].unique())
+if today in available_game_dates:
+    default_game_date = today
+else:
+    default_game_date = min(
+        available_game_dates,
+        key=lambda game_date: abs((game_date - today).days),
+    )
 
 with st.sidebar:
     st.header("Explore projections")
-    selected_dates = st.date_input(
-        "Date range",
-        key="projection_date_range_model_edge_v1",
-        value=(default_start_date, default_end_date),
-        min_value=minimum_date,
-        max_value=maximum_date,
+    selected_game_date = st.select_slider(
+        "Featured game day",
+        options=available_game_dates,
+        value=default_game_date,
+        key="featured_game_day_v1",
+        format_func=lambda game_date: game_date.strftime("%a, %b %d"),
+        help="Slide to view all featured games from one day.",
     )
-    if isinstance(selected_dates, tuple) and len(selected_dates) == 2:
-        start_date, end_date = selected_dates
-    else:
-        start_date = default_start_date
-        end_date = default_end_date
 
     benchmark_only = st.checkbox(
         "DraftKings benchmark available",
@@ -904,8 +902,8 @@ with sort_column:
 filtered = filter_predictions(
     predictions,
     search_query=search_query,
-    start_date=start_date,
-    end_date=end_date,
+    start_date=selected_game_date,
+    end_date=selected_game_date,
 )
 if benchmark_only and not search_query.strip():
     complete_market = (
@@ -999,11 +997,6 @@ else:
 
 scorecard_date = yesterday["game_date"].iloc[0]
 st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
-if scorecard_date < local_today() - timedelta(days=1):
-    st.warning(
-        "The scorecard is waiting for the next successful data refresh. "
-        "It is showing the latest completed data available."
-    )
 h2h_games = yesterday[
     yesterday["market_win_pct"].notna()
 ].copy()
@@ -1102,9 +1095,10 @@ st.caption(
     "Each market is split vertically: the red half shows our model and the "
     "white half shows DraftKings."
 )
-if "matchup_card_limit" not in st.session_state:
-    st.session_state.matchup_card_limit = 4
-card_rows = filtered.head(st.session_state.matchup_card_limit).to_dict("records")
+card_limit_key = f"matchup_card_limit_{selected_game_date.isoformat()}"
+if card_limit_key not in st.session_state:
+    st.session_state[card_limit_key] = 6
+card_rows = filtered.head(st.session_state[card_limit_key]).to_dict("records")
 for game in card_rows:
     game_date = (
         game["game_date"].strftime("%a, %b %d")
@@ -1230,16 +1224,16 @@ for game in card_rows:
     st.markdown(board_html, unsafe_allow_html=True)
 
 remaining_matchups = max(
-    0, len(filtered) - st.session_state.matchup_card_limit
+    0, len(filtered) - st.session_state[card_limit_key]
 )
 load_column, count_column = st.columns([1, 3])
 if remaining_matchups:
     if load_column.button(
-        f"Load {min(4, remaining_matchups)} more",
+        f"Load {min(6, remaining_matchups)} more",
         use_container_width=True,
         type="primary",
     ):
-        st.session_state.matchup_card_limit += 4
+        st.session_state[card_limit_key] += 6
         st.rerun()
 else:
     load_column.button(
