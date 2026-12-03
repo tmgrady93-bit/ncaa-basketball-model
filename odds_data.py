@@ -16,10 +16,17 @@ ODDS_API_BASE_URL = "https://api.the-odds-api.com/v4"
 DEFAULT_SPORT = "basketball_ncaab"
 DEFAULT_BOOKMAKER = "draftkings"
 LOCAL_TIMEZONE = ZoneInfo("America/Chicago")
+# The live benchmark is captured by the 8 AM Central workflow, so the scorecard
+# must judge DraftKings by the lines available at that same time.
+BENCHMARK_CAPTURE_TIME = time(8, 0)
 
 
 def local_today() -> date:
     return datetime.now(LOCAL_TIMEZONE).date()
+
+
+def benchmark_capture_datetime(game_date: date) -> datetime:
+    return datetime.combine(game_date, BENCHMARK_CAPTURE_TIME, tzinfo=LOCAL_TIMEZONE)
 
 
 def require_api_key(value: str | None = None) -> str:
@@ -755,6 +762,81 @@ def score_yesterday(
     return scored
 
 
+def _assign_scores_to_predictions(
+    predictions: pd.DataFrame,
+    scores: pd.DataFrame,
+    *,
+    minimum_similarity: float = 0.72,
+) -> dict[Any, Any]:
+    """Map each prediction index to at most one completed-score index.
+
+    Games that DraftKings identified are matched by Odds API event id, or by the
+    exact DraftKings team names (both endpoints use the same spelling). Only
+    games without a DraftKings match fall back to fuzzy model-name matching, and
+    those are assigned best-first so a weak match cannot claim a score that a
+    stronger one needs.
+    """
+    score_dates = pd.to_datetime(scores["game_date"])
+    available = set(scores.index)
+    assignments: dict[Any, Any] = {}
+    identified: set[Any] = set()
+
+    def in_window(game_date: Any) -> pd.Series:
+        return (score_dates - pd.Timestamp(game_date)).abs().le(timedelta(days=1))
+
+    for prediction_index, prediction in predictions.iterrows():
+        event_id = prediction.get("event_id")
+        market_home = prediction.get("market_home")
+        market_away = prediction.get("market_away")
+        if pd.isna(event_id) and pd.isna(market_home):
+            continue
+        identified.add(prediction_index)
+        candidates = scores[
+            in_window(prediction["game_date"])
+            & scores.index.to_series().isin(available)
+        ]
+        match = pd.Series(False, index=candidates.index)
+        if "event_id" in candidates and pd.notna(event_id):
+            match = candidates["event_id"].eq(event_id)
+        if not match.any() and pd.notna(market_home) and pd.notna(market_away):
+            match = candidates["home"].eq(market_home) & candidates["away"].eq(
+                market_away
+            )
+        if match.any():
+            best_index = candidates.index[match.to_numpy()][0]
+            assignments[prediction_index] = best_index
+            available.discard(best_index)
+
+    pairs: list[tuple[float, Any, Any]] = []
+    for prediction_index, prediction in predictions.iterrows():
+        if prediction_index in identified:
+            continue
+        candidates = scores[
+            in_window(prediction["game_date"])
+            & scores.index.to_series().isin(available)
+        ]
+        for score_index, result in candidates.iterrows():
+            direct = (
+                _team_similarity(prediction["team_1"], result["away"])
+                + _team_similarity(prediction["team_2"], result["home"])
+            ) / 2
+            reversed_score = (
+                _team_similarity(prediction["team_1"], result["home"])
+                + _team_similarity(prediction["team_2"], result["away"])
+            ) / 2
+            similarity = max(direct, reversed_score)
+            if similarity >= minimum_similarity:
+                pairs.append((similarity, prediction_index, score_index))
+    for _, prediction_index, score_index in sorted(
+        pairs, key=lambda pair: pair[0], reverse=True
+    ):
+        if prediction_index in assignments or score_index not in available:
+            continue
+        assignments[prediction_index] = score_index
+        available.discard(score_index)
+    return assignments
+
+
 def score_model_history(
     model_predictions: pd.DataFrame,
     odds: pd.DataFrame,
@@ -762,10 +844,35 @@ def score_model_history(
     *,
     score_date: date,
 ) -> pd.DataFrame:
-    scored = match_predictions_to_odds(model_predictions, odds)
+    if odds.empty:
+        scored = model_predictions.copy()
+        split_matchups = scored["matchup"].map(split_model_matchup)
+        for position, team_column in enumerate(("team_1", "team_2")):
+            names = split_matchups.map(lambda pair: pair[position])
+            scored[team_column] = (
+                scored[team_column].where(scored[team_column].notna(), names)
+                if team_column in scored
+                else names
+            )
+        for column in (
+            "event_id",
+            "market_home",
+            "market_away",
+            "market_favorite",
+            "market_win_pct",
+            "market_spread",
+            "home_spread",
+            "away_spread",
+            "market_total",
+        ):
+            scored[column] = None
+    else:
+        scored = match_predictions_to_odds(model_predictions, odds)
     scored["game_date"] = pd.to_datetime(scored["game_date"]).dt.date
     scored = scored[scored["game_date"].eq(score_date)].copy()
     completed_scores = scores.copy()
+    if completed_scores.empty:
+        return scored.iloc[0:0].reset_index(drop=True)
     completed_scores["game_date"] = (
         completed_scores["commence_time"]
         .dt.tz_convert("America/New_York")
@@ -780,33 +887,13 @@ def score_model_history(
         .le(timedelta(days=1))
     ].copy()
 
-    available_scores = set(completed_scores.index)
+    if completed_scores.empty:
+        return scored.iloc[0:0].reset_index(drop=True)
+
+    assignments = _assign_scores_to_predictions(scored, completed_scores)
     matched_scores: list[dict[str, Any]] = []
-    for _, prediction in scored.iterrows():
-        score_dates = pd.to_datetime(completed_scores["game_date"])
-        candidates = completed_scores[
-            (
-                score_dates - pd.Timestamp(prediction["game_date"])
-            )
-            .abs()
-            .le(timedelta(days=1))
-            & completed_scores.index.to_series().isin(available_scores)
-        ]
-        best_index = None
-        best_similarity = 0.58
-        for score_index, result in candidates.iterrows():
-            direct = (
-                _team_similarity(prediction["team_1"], result["away"])
-                + _team_similarity(prediction["team_2"], result["home"])
-            ) / 2
-            reversed_score = (
-                _team_similarity(prediction["team_1"], result["home"])
-                + _team_similarity(prediction["team_2"], result["away"])
-            ) / 2
-            similarity = max(direct, reversed_score)
-            if similarity > best_similarity:
-                best_similarity = similarity
-                best_index = score_index
+    for prediction_index, prediction in scored.iterrows():
+        best_index = assignments.get(prediction_index)
         if best_index is None:
             matched_scores.append(
                 {
@@ -832,7 +919,6 @@ def score_model_history(
             if result["home_score"] > result["away_score"]
             else 3 - home_team_index
         )
-        available_scores.discard(best_index)
         matched_scores.append(
             {
                 "home_score": result["home_score"],
@@ -848,6 +934,14 @@ def score_model_history(
 
     actuals = pd.DataFrame(matched_scores, index=scored.index)
     scored = pd.concat([scored, actuals], axis=1)
+    unscored_matchups = scored.loc[
+        scored["actual_winner"].isna(), "matchup"
+    ].tolist()
+    scored = scored[scored["actual_winner"].notna()].reset_index(drop=True)
+    if scored.empty:
+        scored.attrs["unscored_matchups"] = unscored_matchups
+        return scored
+
     if "predicted_team_index" in scored:
         predicted_team_index = pd.to_numeric(
             scored["predicted_team_index"], errors="coerce"
@@ -859,78 +953,67 @@ def score_model_history(
             ),
             axis=1,
         )
-    market_team_index = scored.apply(
-        lambda row: _best_team_index(
-            row["market_favorite"], row["team_1"], row["team_2"]
-        )
-        if pd.notna(row["market_favorite"])
-        else None,
-        axis=1,
+    market_team_index = pd.to_numeric(
+        scored.apply(
+            lambda row: _best_team_index(
+                row["market_favorite"], row["team_1"], row["team_2"]
+            )
+            if pd.notna(row["market_favorite"])
+            else None,
+            axis=1,
+        ),
+        errors="coerce",
     )
+    has_favorite = market_team_index.notna()
+    favorite_won = market_team_index.eq(scored["actual_team_index"])
     scored["predicted_team_index"] = predicted_team_index
-    scored["model_correct"] = (
-        predicted_team_index.eq(scored["actual_team_index"])
+    scored["model_correct"] = predicted_team_index.eq(
+        scored["actual_team_index"]
     )
-    scored["market_correct"] = (
-        market_team_index.eq(scored["actual_team_index"])
-    )
+    # DraftKings metrics stay blank for games without a matched DraftKings line
+    # so they cannot be mistaken for a market miss.
+    scored["market_correct"] = favorite_won.where(has_favorite)
     scored["actual_total"] = scored["home_score"] + scored["away_score"]
     scored["actual_margin"] = (
         scored["home_score"] - scored["away_score"]
     ).abs()
 
+    market_total = pd.to_numeric(scored["market_total"], errors="coerce")
+    market_spread = pd.to_numeric(scored["market_spread"], errors="coerce")
+    point_spread = pd.to_numeric(scored["point_spread"], errors="coerce")
     scored["model_total_error"] = (
         scored["projected_total"] - scored["actual_total"]
     ).abs()
-    scored["market_total_error"] = (
-        pd.to_numeric(scored["market_total"], errors="coerce")
-        - scored["actual_total"]
-    ).abs()
-    scored["actual_margin_for_market"] = scored.apply(
-        lambda row: (
-            row["actual_margin"]
-            if row["market_favorite"] is not None
-            and pd.notna(row["market_favorite"])
-            and row["market_correct"]
-            else -row["actual_margin"]
-        ),
-        axis=1,
-    )
-    scored["model_margin_for_market"] = scored.apply(
-        lambda row: (
-            row["point_spread"]
-            if row["predicted_team_index"]
-            == market_team_index.loc[row.name]
-            else -row["point_spread"]
-        ),
-        axis=1,
-    )
+    scored["market_total_error"] = (market_total - scored["actual_total"]).abs()
+    scored["actual_margin_for_market"] = scored["actual_margin"].where(
+        favorite_won, -scored["actual_margin"]
+    ).where(has_favorite)
+    scored["model_margin_for_market"] = point_spread.where(
+        predicted_team_index.eq(market_team_index), -point_spread
+    ).where(has_favorite)
     scored["model_spread_error"] = (
         scored["model_margin_for_market"] - scored["actual_margin_for_market"]
     ).abs()
     scored["market_spread_error"] = (
-        abs(pd.to_numeric(scored["market_spread"], errors="coerce"))
-        - scored["actual_margin_for_market"]
+        market_spread.abs() - scored["actual_margin_for_market"]
     ).abs()
-    scored["model_spread_correct"] = (
-        scored["model_spread_error"] < scored["market_spread_error"]
-    )
-    scored["market_spread_correct"] = (
-        scored["market_spread_error"] < scored["model_spread_error"]
-    )
-    scored["model_total_correct"] = (
-        scored["model_total_error"] < scored["market_total_error"]
-    )
-    scored["market_total_correct"] = (
-        scored["market_total_error"] < scored["model_total_error"]
-    )
-    scored["spread_tie"] = (
-        scored["model_spread_error"] == scored["market_spread_error"]
-    )
-    scored["total_tie"] = (
-        scored["model_total_error"] == scored["market_total_error"]
-    )
-    return scored[scored["actual_winner"].notna()].reset_index(drop=True)
+
+    for prefix, model_error, market_error in (
+        ("spread", "model_spread_error", "market_spread_error"),
+        ("total", "model_total_error", "market_total_error"),
+    ):
+        comparable = scored[model_error].notna() & scored[market_error].notna()
+        scored[f"model_{prefix}_correct"] = (
+            scored[model_error] < scored[market_error]
+        ).where(comparable)
+        scored[f"market_{prefix}_correct"] = (
+            scored[market_error] < scored[model_error]
+        ).where(comparable)
+        scored[f"{prefix}_tie"] = (
+            scored[model_error] == scored[market_error]
+        ).where(comparable)
+    scored.attrs["unscored_matchups"] = unscored_matchups
+    return scored
 
 
 def refresh_current_benchmarks(
@@ -980,7 +1063,9 @@ def write_market_files(
     )
 
     previous_date = historical_date or (local_today() - timedelta(days=1))
-    historical_payload = fetch_odds_snapshot(api_key, snapshot_date=previous_date)
+    historical_payload = fetch_odds_snapshot(
+        api_key, snapshot_date=benchmark_capture_datetime(previous_date)
+    )
     historical_odds = summarize_odds_snapshot(historical_payload)
     completed_scores = summarize_completed_scores(
         fetch_completed_scores(api_key, days_from=3)
@@ -991,6 +1076,12 @@ def write_market_files(
         completed_scores,
         score_date=previous_date,
     )
+    unscored = yesterday_scorecard.attrs.get("unscored_matchups", [])
+    if unscored:
+        print(
+            f"{len(unscored)} {previous_date:%Y-%m-%d} predictions had no "
+            f"completed score and are excluded: {', '.join(unscored)}"
+        )
 
     output_dir.mkdir(parents=True, exist_ok=True)
     scorecard_path = output_dir / "yesterday_model_scorecard.csv"

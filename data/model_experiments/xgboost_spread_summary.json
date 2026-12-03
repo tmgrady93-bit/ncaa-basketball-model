@@ -1,0 +1,287 @@
+{
+  "features": [
+    "netrtg_strength_edge",
+    "scoring_rate_edge",
+    "rebound_rate_edge",
+    "momentum_edge"
+  ],
+  "core_features": [
+    "netrtg_strength_edge",
+    "scoring_rate_edge",
+    "rebound_rate_edge"
+  ],
+  "folds": [
+    {
+      "test_season": 2024,
+      "model": "ridge",
+      "test_games": 6158,
+      "mae_points": 10.292663987623914,
+      "rmse_points": 13.123355626640619,
+      "winner_sign_accuracy": 0.7124066255277688,
+      "mean_prediction_bias": 0.5180199503501431
+    },
+    {
+      "test_season": 2024,
+      "model": "xgboost_core",
+      "test_games": 6158,
+      "mae_points": 10.19863445119138,
+      "rmse_points": 12.99796017324383,
+      "winner_sign_accuracy": 0.7148424813251055,
+      "mean_prediction_bias": -0.7461321901716957
+    },
+    {
+      "test_season": 2024,
+      "model": "xgboost",
+      "test_games": 6158,
+      "mae_points": 10.199695476667094,
+      "rmse_points": 12.99269862996338,
+      "winner_sign_accuracy": 0.7119194543683014,
+      "mean_prediction_bias": -0.6350109975122746
+    },
+    {
+      "test_season": 2024,
+      "model": "blend_0.25",
+      "test_games": 6158,
+      "mae_points": 10.207419181954034,
+      "rmse_points": 13.009667544717757,
+      "winner_sign_accuracy": 0.7122442351412797,
+      "mean_prediction_bias": 0.2297622133845387
+    },
+    {
+      "test_season": 2024,
+      "model": "blend_0.50",
+      "test_games": 6158,
+      "mae_points": 10.166337670786662,
+      "rmse_points": 12.94961019987264,
+      "winner_sign_accuracy": 0.7099707697304319,
+      "mean_prediction_bias": -0.05849552358106579
+    },
+    {
+      "test_season": 2024,
+      "model": "blend_0.75",
+      "test_games": 6158,
+      "mae_points": 10.166290940718435,
+      "rmse_points": 12.94393013025142,
+      "winner_sign_accuracy": 0.7112698928223449,
+      "mean_prediction_bias": -0.3467532620731515
+    },
+    {
+      "test_season": 2025,
+      "model": "ridge",
+      "test_games": 6224,
+      "mae_points": 10.321499414663577,
+      "rmse_points": 13.264268563800375,
+      "winner_sign_accuracy": 0.7199550128534704,
+      "mean_prediction_bias": 0.0037224607523372285
+    },
+    {
+      "test_season": 2025,
+      "model": "xgboost_core",
+      "test_games": 6224,
+      "mae_points": 10.167053367613022,
+      "rmse_points": 13.135642527775333,
+      "winner_sign_accuracy": 0.719633676092545,
+      "mean_prediction_bias": -0.9583063365537579
+    },
+    {
+      "test_season": 2025,
+      "model": "xgboost",
+      "test_games": 6224,
+      "mae_points": 10.176761679968571,
+      "rmse_points": 13.16425532463605,
+      "winner_sign_accuracy": 0.7230077120822622,
+      "mean_prediction_bias": -0.8847240289344912
+    },
+    {
+      "test_season": 2025,
+      "model": "blend_0.25",
+      "test_games": 6224,
+      "mae_points": 10.234816418016937,
+      "rmse_points": 13.167712055484337,
+      "winner_sign_accuracy": 0.721401028277635,
+      "mean_prediction_bias": -0.21838916166936984
+    },
+    {
+      "test_season": 2025,
+      "model": "blend_0.50",
+      "test_games": 6224,
+      "mae_points": 10.182003719116578,
+      "rmse_points": 13.118589119156578,
+      "winner_sign_accuracy": 0.7220437017994858,
+      "mean_prediction_bias": -0.44050078409107696
+    },
+    {
+      "test_season": 2025,
+      "model": "blend_0.75",
+      "test_games": 6224,
+      "mae_points": 10.16135311024512,
+      "rmse_points": 13.117432659946264,
+      "winner_sign_accuracy": 0.7215616966580977,
+      "mean_prediction_bias": -0.662612399552143
+    },
+    {
+      "test_season": 2026,
+      "model": "ridge",
+      "test_games": 6238,
+      "mae_points": 10.586321024201286,
+      "rmse_points": 13.603326871337718,
+      "winner_sign_accuracy": 0.717697980121834,
+      "mean_prediction_bias": 0.1533631836810591
+    },
+    {
+      "test_season": 2026,
+      "model": "xgboost_core",
+      "test_games": 6238,
+      "mae_points": 10.366632288398069,
+      "rmse_points": 13.368055809488762,
+      "winner_sign_accuracy": 0.7207438281500481,
+      "mean_prediction_bias": -0.7112549498986152
+    },
+    {
+      "test_season": 2026,
+      "model": "xgboost",
+      "test_games": 6238,
+      "mae_points": 10.34308051632581,
+      "rmse_points": 13.335586764570076,
+      "winner_sign_accuracy": 0.7217056748958,
+      "mean_prediction_bias": -0.7064751768200579
+    },
+    {
+      "test_season": 2026,
+      "model": "blend_0.25",
+      "test_games": 6238,
+      "mae_points": 10.47841074706599,
+      "rmse_points": 13.472154924227093,
+      "winner_sign_accuracy": 0.7210644437319653,
+      "mean_prediction_bias": -0.061596406444220195
+    },
+    {
+      "test_season": 2026,
+      "model": "blend_0.50",
+      "test_games": 6238,
+      "mae_points": 10.403087673726915,
+      "rmse_points": 13.383310719381129,
+      "winner_sign_accuracy": 0.7210644437319653,
+      "mean_prediction_bias": -0.27655599656949936
+    },
+    {
+      "test_season": 2026,
+      "model": "blend_0.75",
+      "test_games": 6238,
+      "mae_points": 10.356842697060696,
+      "rmse_points": 13.337640142329644,
+      "winner_sign_accuracy": 0.7202629047771721,
+      "mean_prediction_bias": -0.4915155875870038
+    },
+    {
+      "test_season": 2027,
+      "model": "ridge",
+      "test_games": 922,
+      "mae_points": 14.230362989852507,
+      "rmse_points": 18.10305213062809,
+      "winner_sign_accuracy": 0.7841648590021691,
+      "mean_prediction_bias": -6.320850003520545
+    },
+    {
+      "test_season": 2027,
+      "model": "xgboost_core",
+      "test_games": 922,
+      "mae_points": 14.163609695392676,
+      "rmse_points": 18.09374213157296,
+      "winner_sign_accuracy": 0.7776572668112798,
+      "mean_prediction_bias": -6.279342992950323
+    },
+    {
+      "test_season": 2027,
+      "model": "xgboost",
+      "test_games": 922,
+      "mae_points": 14.157235366743313,
+      "rmse_points": 18.060649594032057,
+      "winner_sign_accuracy": 0.7787418655097614,
+      "mean_prediction_bias": -6.154976939954724
+    },
+    {
+      "test_season": 2027,
+      "model": "blend_0.25",
+      "test_games": 922,
+      "mae_points": 14.125435072391374,
+      "rmse_points": 18.001529750677413,
+      "winner_sign_accuracy": 0.7819956616052061,
+      "mean_prediction_bias": -6.27938173762909
+    },
+    {
+      "test_season": 2027,
+      "model": "blend_0.50",
+      "test_games": 922,
+      "mae_points": 14.072169994224158,
+      "rmse_points": 17.960448033303102,
+      "winner_sign_accuracy": 0.7765726681127982,
+      "mean_prediction_bias": -6.2379134717376346
+    },
+    {
+      "test_season": 2027,
+      "model": "blend_0.75",
+      "test_games": 922,
+      "mae_points": 14.085373863429083,
+      "rmse_points": 17.980221306229804,
+      "winner_sign_accuracy": 0.7765726681127982,
+      "mean_prediction_bias": -6.196445211671112
+    }
+  ],
+  "summary": [
+    {
+      "model": "blend_0.75",
+      "mean_mae": 11.192465152863333,
+      "std_mae": 1.9307521206697595,
+      "mean_rmse": 14.344806059689283,
+      "winner_sign_accuracy": 0.7324167905926032,
+      "mean_prediction_bias": -1.9243316152208527,
+      "seasons": 4
+    },
+    {
+      "model": "blend_0.50",
+      "mean_mae": 11.205899764463577,
+      "std_mae": 1.9139021867493553,
+      "mean_rmse": 14.352989517928362,
+      "winner_sign_accuracy": 0.7324128958436703,
+      "mean_prediction_bias": -1.7533664439948191,
+      "seasons": 4
+    },
+    {
+      "model": "xgboost",
+      "mean_mae": 11.219193259926197,
+      "std_mae": 1.9600768938906907,
+      "mean_rmse": 14.38829757830039,
+      "winner_sign_accuracy": 0.7338436767140313,
+      "mean_prediction_bias": -2.0952967858053873,
+      "seasons": 4
+    },
+    {
+      "model": "xgboost_core",
+      "mean_mae": 11.223982450648787,
+      "std_mae": 1.9617080351324803,
+      "mean_rmse": 14.398850160520222,
+      "winner_sign_accuracy": 0.7332193130947446,
+      "mean_prediction_bias": -2.173759117393598,
+      "seasons": 4
+    },
+    {
+      "model": "blend_0.25",
+      "mean_mae": 11.261520354857083,
+      "std_mae": 1.9131578105114486,
+      "mean_rmse": 14.41276606877665,
+      "winner_sign_accuracy": 0.7341763421890215,
+      "mean_prediction_bias": -1.5824012730895354,
+      "seasons": 4
+    },
+    {
+      "model": "ridge",
+      "mean_mae": 11.357711854085322,
+      "std_mae": 1.9196554845179932,
+      "mean_rmse": 14.5235007981017,
+      "winner_sign_accuracy": 0.7335561193763106,
+      "mean_prediction_bias": -1.4114361021842514,
+      "seasons": 4
+    }
+  ]
+}

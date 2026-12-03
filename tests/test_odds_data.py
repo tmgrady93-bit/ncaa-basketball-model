@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timezone
 import pandas as pd
 
 from odds_data import (
+    benchmark_capture_datetime,
     fetch_scores,
     format_snapshot_timestamp,
     local_today,
@@ -554,3 +555,120 @@ def test_score_model_history_only_scores_requested_date() -> None:
 
     assert scorecard["game_date"].tolist() == [date(2026, 11, 29)]
     assert scorecard["matchup"].tolist() == ["Gamma @ Delta"]
+
+
+def test_benchmark_capture_matches_8am_central_workflow() -> None:
+    assert (
+        format_snapshot_timestamp(benchmark_capture_datetime(date(2026, 12, 1)))
+        == "2026-12-01T14:00:00Z"
+    )
+    assert (
+        format_snapshot_timestamp(benchmark_capture_datetime(date(2026, 6, 1)))
+        == "2026-06-01T13:00:00Z"
+    )
+
+
+def test_score_model_history_matches_scores_by_event_and_skips_weak_names() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": ["2026-12-01", "2026-12-01"],
+            "matchup": ["Arkansas @ North Carolina", "Alpha @ Beta"],
+            "team_1": ["Arkansas", "Alpha"],
+            "team_2": ["North Carolina", "Beta"],
+            "predicted_team": ["North Carolina", "Beta"],
+            "predicted_team_index": [2, 2],
+            "win_pct": [70.0, 60.0],
+            "point_spread": [4.0, 3.0],
+            "projected_total": [150.0, 145.0],
+        }
+    )
+    odds = pd.DataFrame(
+        {
+            "event_id": ["alpha-beta"],
+            "commence_time": ["2026-12-02T00:00:00Z"],
+            "home": ["Beta Wildcats"],
+            "away": ["Alpha Bears"],
+            "market_favorite": ["Beta Wildcats"],
+            "market_win_pct": [65.0],
+            "market_spread": [4.0],
+            "market_total": [148.0],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "event_id": ["other-game", "alpha-beta"],
+            "commence_time": pd.to_datetime(
+                ["2026-12-02T00:00:00Z", "2026-12-02T00:00:00Z"], utc=True
+            ),
+            "home": ["Beta Hornets", "Beta Wildcats"],
+            "away": ["Alpha Lions", "Alpha Bears"],
+            "home_score": [60, 75],
+            "away_score": [50, 70],
+        }
+    )
+    unrelated = pd.DataFrame(
+        {
+            "event_id": ["houston"],
+            "commence_time": pd.to_datetime(["2026-12-02T01:00:00Z"], utc=True),
+            "home": ["Houston Cougars"],
+            "away": ["Arkansas-Pine Bluff Golden Lions"],
+            "home_score": [77],
+            "away_score": [38],
+        }
+    )
+
+    scorecard = score_model_history(
+        predictions,
+        odds,
+        pd.concat([scores, unrelated], ignore_index=True),
+        score_date=date(2026, 12, 1),
+    )
+
+    assert scorecard["matchup"].tolist() == ["Alpha @ Beta"]
+    assert scorecard.loc[0, "home_score"] == 75
+    assert scorecard.attrs["unscored_matchups"] == ["Arkansas @ North Carolina"]
+
+
+def test_score_model_history_leaves_market_metrics_blank_without_draftkings() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": ["2026-12-01"],
+            "matchup": ["Alpha @ Beta"],
+            "team_1": ["Alpha"],
+            "team_2": ["Beta"],
+            "predicted_team": ["Beta"],
+            "predicted_team_index": [2],
+            "win_pct": [60.0],
+            "point_spread": [3.0],
+            "projected_total": [145.0],
+        }
+    )
+    scores = pd.DataFrame(
+        {
+            "event_id": ["alpha-beta"],
+            "commence_time": pd.to_datetime(["2026-12-02T00:00:00Z"], utc=True),
+            "home": ["Beta"],
+            "away": ["Alpha"],
+            "home_score": [75],
+            "away_score": [70],
+        }
+    )
+
+    scorecard = score_model_history(
+        predictions,
+        pd.DataFrame(columns=["commence_time", "home", "away"]),
+        scores,
+        score_date=date(2026, 12, 1),
+    )
+
+    assert scorecard.loc[0, "model_correct"]
+    for column in (
+        "market_correct",
+        "model_spread_correct",
+        "market_spread_correct",
+        "model_total_correct",
+        "spread_tie",
+        "total_tie",
+        "model_spread_error",
+    ):
+        assert pd.isna(scorecard.loc[0, column]), column

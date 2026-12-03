@@ -89,8 +89,10 @@ DraftKings prices are captured once each morning and remain fixed for that
 day. The app polls the separate scores endpoint for live and final scores, so
 an in-progress score update cannot replace the morning market snapshot.
 
-The scorecard at the top compares winner picks and total-point error for the
-model and DraftKings on the previous day's completed games. Completed results
+The scorecard at the top compares winner picks, projected margin, and projected
+total for the model and DraftKings on the previous day's completed games. The
+DraftKings side uses the 8 AM Central lines from that game day, the same
+snapshot the app showed before tipoff. Completed results
 come from The Odds API so the scorecard can remain current even when the
 SportsDataverse completed-game feed is delayed.
 

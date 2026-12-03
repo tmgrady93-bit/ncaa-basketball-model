@@ -854,13 +854,8 @@ st.markdown(
     '<div class="hero-title">Grady\'s projections</div>',
     unsafe_allow_html=True,
 )
-selected_game_date = st.select_slider(
-    "Featured game day",
-    options=available_game_dates,
-    value=default_game_date,
-    key="featured_game_day_main_v1",
-    format_func=lambda game_date: game_date.strftime("%a, %b %d"),
-    help="Slide to view all featured games from one day.",
+selected_game_date = st.session_state.get(
+    "featured_game_day_main_v1", default_game_date
 )
 
 search_column, sort_column = st.columns([2.5, 1.5])
@@ -997,7 +992,7 @@ else:
 scorecard_date = yesterday["game_date"].iloc[0]
 st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
 h2h_games = yesterday[
-    yesterday["market_win_pct"].notna()
+    yesterday["market_favorite"].notna()
 ].copy()
 spread_games = yesterday[
     yesterday["market_favorite"].notna()
@@ -1082,6 +1077,19 @@ st.caption(
     "game data available."
 )
 
+featured_header, featured_date = st.columns([1, 2])
+with featured_header:
+    st.subheader("Featured matchups")
+with featured_date:
+    selected_game_date = st.select_slider(
+        "Featured game day",
+        options=available_game_dates,
+        value=selected_game_date,
+        key="featured_game_day_main_v1",
+        format_func=lambda game_date: game_date.strftime("%a, %b %d"),
+        help="Slide to change the games shown below.",
+    )
+
 if filtered.empty:
     st.info(
         "No games match these filters. Try a different team or school location, "
@@ -1089,7 +1097,6 @@ if filtered.empty:
     )
     st.stop()
 
-st.subheader("Featured matchups")
 st.caption(
     "Each market is split vertically: the red half shows our model and the "
     "white half shows DraftKings."
