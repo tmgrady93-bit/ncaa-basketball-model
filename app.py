@@ -831,7 +831,7 @@ if yesterday.empty:
 minimum_date = predictions["game_date"].min()
 maximum_date = predictions["game_date"].max()
 today = local_today()
-default_start_date = max(minimum_date, today - timedelta(days=1))
+default_start_date = max(minimum_date, today)
 if default_start_date > maximum_date:
     default_start_date = maximum_date
 default_end_date = min(maximum_date, max(default_start_date, today))
@@ -840,7 +840,7 @@ with st.sidebar:
     st.header("Explore projections")
     selected_dates = st.date_input(
         "Date range",
-        key="projection_date_range_yesterday_today_v1",
+        key="projection_date_range_model_edge_v1",
         value=(default_start_date, default_end_date),
         min_value=minimum_date,
         max_value=maximum_date,
@@ -885,6 +885,7 @@ with sort_column:
             "Benchmark edge",
             "Home team name",
         ],
+        index=1,
         help=(
             "Tip-off time sorts by scheduled start. Model edge sorts by the "
             "model's win-probability difference from DraftKings. Benchmark edge "
@@ -896,7 +897,7 @@ with sort_column:
     sort_direction = st.segmented_control(
         "Sort direction",
         options=["Ascending", "Descending"],
-        default="Ascending",
+        default="Descending",
         label_visibility="collapsed",
     )
 
