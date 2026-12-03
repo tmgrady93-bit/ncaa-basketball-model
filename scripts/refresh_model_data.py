@@ -411,9 +411,20 @@ def snapshot_yesterday_predictions(
     existing = pd.read_csv(existing_predictions_path)
     game_dates = pd.to_datetime(existing["game_date"], errors="raise").dt.date
     snapshot = existing[game_dates.eq(as_of - timedelta(days=1))].copy()
+    if snapshot_path.is_file():
+        retained = pd.read_csv(snapshot_path)
+        if not retained.empty:
+            snapshot = pd.concat([retained, snapshot], ignore_index=True)
     if snapshot.empty:
         return False
 
+    snapshot_dates = pd.to_datetime(
+        snapshot["game_date"], errors="raise"
+    ).dt.date
+    snapshot = snapshot[snapshot_dates.ge(as_of - timedelta(days=5))]
+    snapshot = snapshot.drop_duplicates(
+        subset=["game_date", "matchup"], keep="last"
+    )
     snapshot_path.parent.mkdir(parents=True, exist_ok=True)
     snapshot.to_csv(snapshot_path, index=False)
     return True

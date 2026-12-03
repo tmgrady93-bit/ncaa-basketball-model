@@ -816,25 +816,72 @@ try:
         PREDICTIONS_PATH.stat().st_mtime,
         SCHEDULE_PATH.stat().st_mtime,
     )
-    yesterday = get_yesterday_scorecard(
+    scorecard_history = get_yesterday_scorecard(
         YESTERDAY_PATH, YESTERDAY_PATH.stat().st_mtime
+    )
+    historical_predictions = get_predictions(
+        YESTERDAY_PATH,
+        SCHEDULE_PATH,
+        YESTERDAY_PATH.stat().st_mtime,
+        SCHEDULE_PATH.stat().st_mtime,
     )
 except (FileNotFoundError, ValueError, pd.errors.ParserError) as error:
     st.error(str(error))
     st.stop()
 
-if yesterday.empty:
+if scorecard_history.empty:
     st.warning("No completed scorecard data is available yet.")
     st.stop()
 
 
 today = local_today()
-available_game_dates = sorted(predictions["game_date"].unique())
-if today in available_game_dates:
+scorecard_dates = pd.to_datetime(scorecard_history["game_date"]).dt.date
+scorecard_date = max(scorecard_dates)
+yesterday = scorecard_history[scorecard_dates.eq(scorecard_date)].copy()
+available_game_dates = [
+    today + timedelta(days=offset) for offset in range(-5, 9)
+]
+historical_predictions = historical_predictions[
+    historical_predictions["game_date"].lt(today)
+    & historical_predictions["game_date"].ge(available_game_dates[0])
+].copy()
+
+
+def historical_team_score(row: pd.Series, team: str) -> object:
+    actual_home = row.get("market_home")
+    if pd.isna(actual_home):
+        actual_home = row.get("home_team")
+    return (
+        row.get("home_score")
+        if same_team(row.get(team), actual_home)
+        else row.get("away_score")
+    )
+
+
+if not historical_predictions.empty:
+    historical_predictions["team_1_score"] = historical_predictions.apply(
+        lambda row: historical_team_score(row, "team_1"), axis=1
+    )
+    historical_predictions["team_2_score"] = historical_predictions.apply(
+        lambda row: historical_team_score(row, "team_2"), axis=1
+    )
+    historical_predictions["score_status"] = "final"
+predictions = pd.concat(
+    [
+        historical_predictions,
+        predictions[predictions["game_date"].ge(today)],
+    ],
+    ignore_index=True,
+    sort=False,
+).drop_duplicates(subset=["game_date", "matchup"], keep="last")
+
+if predictions.empty:
+    default_game_date = today
+elif today in predictions["game_date"].values:
     default_game_date = today
 else:
     default_game_date = min(
-        available_game_dates,
+        predictions["game_date"].unique(),
         key=lambda game_date: abs((game_date - today).days),
     )
 
@@ -857,6 +904,9 @@ st.markdown(
 selected_game_date = st.session_state.get(
     "featured_game_day_main_v1", default_game_date
 )
+if selected_game_date not in available_game_dates:
+    selected_game_date = default_game_date
+    st.session_state["featured_game_day_main_v1"] = selected_game_date
 
 search_column, sort_column = st.columns([2.5, 1.5])
 with search_column:
@@ -989,7 +1039,6 @@ else:
         "tipoff_datetime", ascending=ascending, na_position="last"
     )
 
-scorecard_date = yesterday["game_date"].iloc[0]
 st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
 h2h_games = yesterday[
     yesterday["market_favorite"].notna()
@@ -1072,9 +1121,9 @@ st.caption(
     f"Upcoming benchmarks refreshed {data_as_of(PREDICTIONS_PATH):%B %d, %Y} at "
     f"{data_as_of(PREDICTIONS_PATH):%I:%M %p}. "
     f"{len(filtered):,} games match the current filters. "
-    "Scores for yesterday and today are shared across users and refreshed at "
-    "most every five minutes. The scorecard compares the latest completed "
-    "game data available."
+    "Final scores are retained for the previous five days; today's live scores "
+    "are refreshed at most every five minutes. The scorecard compares the "
+    "latest completed game data available."
 )
 
 featured_header, featured_date = st.columns([1, 2])
@@ -1086,8 +1135,15 @@ with featured_date:
         options=available_game_dates,
         value=selected_game_date,
         key="featured_game_day_main_v1",
-        format_func=lambda game_date: game_date.strftime("%a, %b %d"),
-        help="Slide to change the games shown below.",
+        format_func=lambda game_date: (
+            f"Today · {game_date:%b %d}"
+            if game_date == today
+            else game_date.strftime("%a · %b %d")
+        ),
+        help=(
+            "Choose from five prior days through the next eight days. "
+            "Each tick is one day."
+        ),
     )
 
 if filtered.empty:

@@ -1085,14 +1085,39 @@ def write_market_files(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     scorecard_path = output_dir / "yesterday_model_scorecard.csv"
-    if yesterday_scorecard.empty and scorecard_path.exists():
+    previous_scorecard = pd.DataFrame()
+    if scorecard_path.exists():
         previous_scorecard = pd.read_csv(scorecard_path)
-        if not previous_scorecard.empty:
-            print(
-                "No completed matches were available for the new scorecard; "
-                "keeping the previous non-empty scorecard."
-            )
-            yesterday_scorecard = previous_scorecard
+    if yesterday_scorecard.empty and not previous_scorecard.empty:
+        print(
+            "No completed matches were available for the new scorecard; "
+            "keeping the previous non-empty scorecard."
+        )
+        yesterday_scorecard = previous_scorecard
+    elif not previous_scorecard.empty:
+        yesterday_scorecard = pd.concat(
+            [
+                previous_scorecard[
+                    pd.to_datetime(
+                        previous_scorecard["game_date"], errors="coerce"
+                    )
+                    .dt.date.ne(previous_date)
+                ],
+                yesterday_scorecard,
+            ],
+            ignore_index=True,
+        )
+    if not yesterday_scorecard.empty:
+        scorecard_dates = pd.to_datetime(
+            yesterday_scorecard["game_date"], errors="raise"
+        ).dt.date
+        yesterday_scorecard = yesterday_scorecard[
+            scorecard_dates.ge(previous_date - timedelta(days=4))
+            & scorecard_dates.le(previous_date)
+        ]
+        yesterday_scorecard = yesterday_scorecard.sort_values(
+            ["game_date", "matchup"]
+        ).reset_index(drop=True)
     yesterday_scorecard.to_csv(scorecard_path, index=False)
     return matched_upcoming, yesterday_scorecard
 
@@ -1118,7 +1143,7 @@ def main() -> None:
             args.output_dir,
             args.historical_date,
         )
-        print(f"Yesterday scorecard games: {len(scorecard):,}")
+        print(f"Rolling five-day scorecard games: {len(scorecard):,}")
         today = local_today()
         upcoming["game_date"] = pd.to_datetime(
             upcoming["game_date"], errors="raise"
@@ -1150,7 +1175,7 @@ def main() -> None:
                 retained_predictions["game_date"], errors="raise"
             ).dt.date
             retained_predictions = retained_predictions[
-                retained_dates.ge(today - timedelta(days=2))
+                retained_dates.ge(today - timedelta(days=5))
             ]
             retained_predictions.to_csv(args.yesterday_predictions, index=False)
             print(

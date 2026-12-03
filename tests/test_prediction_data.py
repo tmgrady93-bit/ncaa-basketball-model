@@ -212,3 +212,34 @@ def test_snapshot_yesterday_predictions_preserves_pregame_rows(tmp_path) -> None
         predictions_file, snapshot_file, date(2026, 11, 30)
     )
     assert pd.read_csv(snapshot_file)["matchup"].tolist() == ["Alpha @ Beta"]
+
+
+def test_snapshot_yesterday_predictions_retains_rolling_history(tmp_path) -> None:
+    predictions_file = tmp_path / "upcoming.csv"
+    snapshot_file = tmp_path / "history.csv"
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-30"],
+            "matchup": ["Today @ Yesterday"],
+        }
+    ).to_csv(predictions_file, index=False)
+    pd.DataFrame(
+        {
+            "game_date": ["2026-11-24", "2026-11-25", "2026-11-29"],
+            "matchup": [
+                "Too Old @ Home",
+                "Old @ Home",
+                "Recent @ Home",
+            ],
+        }
+    ).to_csv(snapshot_file, index=False)
+
+    assert snapshot_yesterday_predictions(
+        predictions_file, snapshot_file, date(2026, 12, 1)
+    )
+
+    history = pd.read_csv(snapshot_file)
+    assert history["game_date"].tolist() == [
+        "2026-11-29",
+        "2026-11-30",
+    ]
