@@ -840,15 +840,6 @@ else:
 
 with st.sidebar:
     st.header("Explore projections")
-    selected_game_date = st.select_slider(
-        "Featured game day",
-        options=available_game_dates,
-        value=default_game_date,
-        key="featured_game_day_v1",
-        format_func=lambda game_date: game_date.strftime("%a, %b %d"),
-        help="Slide to view all featured games from one day.",
-    )
-
     benchmark_only = st.checkbox(
         "DraftKings benchmark available",
         value=True,
@@ -862,6 +853,14 @@ st.markdown('<div class="eyebrow">2026–27 season</div>', unsafe_allow_html=Tru
 st.markdown(
     '<div class="hero-title">Grady\'s projections</div>',
     unsafe_allow_html=True,
+)
+selected_game_date = st.select_slider(
+    "Featured game day",
+    options=available_game_dates,
+    value=default_game_date,
+    key="featured_game_day_main_v1",
+    format_func=lambda game_date: game_date.strftime("%a, %b %d"),
+    help="Slide to view all featured games from one day.",
 )
 
 search_column, sort_column = st.columns([2.5, 1.5])
