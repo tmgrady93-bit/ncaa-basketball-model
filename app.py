@@ -2,11 +2,19 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from html import escape
+import os
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
-from odds_data import local_today, same_team
+from odds_data import (
+    fetch_scores,
+    local_today,
+    match_predictions_to_scores,
+    same_team,
+    summarize_scores,
+)
 from prediction_data import (
     data_as_of,
     filter_predictions,
@@ -574,6 +582,9 @@ st.markdown(
             top: calc(2.15rem + 3.65rem);
             transform: translateY(-50%);
         }
+        .board-tipoff.live {
+            color: #C13B33;
+        }
         .board-header,
         .board-team-row {
             display: grid;
@@ -641,6 +652,11 @@ st.markdown(
             color: #1B2022;
             font-size: 0.58rem;
             font-weight: 700;
+        }
+        .board-team-score {
+            color: #1B2022;
+            font-size: 0.9rem;
+            font-weight: 850;
         }
         .board-wager {
             background: #FFFFFF;
@@ -770,6 +786,27 @@ def get_yesterday_scorecard(path: Path, modified_at: float) -> pd.DataFrame:
     return load_yesterday_scorecard(path)
 
 
+@st.cache_data(ttl=60, show_spinner=False)
+def get_live_scores(api_key: str) -> pd.DataFrame:
+    return summarize_scores(fetch_scores(api_key, days_from=1))
+
+
+def configured_odds_api_key() -> str | None:
+    api_key = (
+        os.environ.get("ODDS_API_KEY_HIST")
+        or os.environ.get("ODDS_API_KEY")
+    )
+    if api_key:
+        return api_key
+    try:
+        return (
+            st.secrets.get("ODDS_API_KEY_HIST")
+            or st.secrets.get("ODDS_API_KEY")
+        )
+    except StreamlitSecretNotFoundError:
+        return None
+
+
 try:
     predictions = get_predictions(
         PREDICTIONS_PATH,
@@ -783,6 +820,20 @@ try:
 except (FileNotFoundError, ValueError, pd.errors.ParserError) as error:
     st.error(str(error))
     st.stop()
+
+odds_api_key = configured_odds_api_key()
+if odds_api_key:
+    try:
+        predictions = match_predictions_to_scores(
+            predictions, get_live_scores(odds_api_key)
+        )
+    except (RuntimeError, ValueError) as error:
+        st.warning(f"Live scores are temporarily unavailable: {error}")
+else:
+    st.caption(
+        "Live scores are unavailable because ODDS_API_KEY_HIST or "
+        "ODDS_API_KEY is not configured."
+    )
 
 if yesterday.empty:
     st.warning("No completed scorecard data is available yet.")
@@ -1027,6 +1078,8 @@ for game in card_rows:
     )
     teams = (str(game["team_1"]), str(game["team_2"]))
     team_rows: list[str] = []
+    score_status = game.get("score_status")
+    display_score_status = score_status if score_status in {"live", "final"} else None
     for index, team in enumerate(teams):
         if same_team(team, game.get("market_home")):
             market_spread = game.get("home_spread")
@@ -1072,16 +1125,26 @@ for game in card_rows:
             if has_benchmark
             else "—"
         )
+        team_score = game.get(f"team_{index + 1}_score")
         role = (
-            ""
-            if game["neutral_site"]
-            else ("AT" if index == 0 else "HOME")
+            f'<span class="board-team-score">{int(float(team_score))}</span>'
+            if display_score_status and pd.notna(team_score)
+            else (
+                ""
+                if game["neutral_site"]
+                else ("AT" if index == 0 else "HOME")
+            )
+        )
+        role_html = (
+            role
+            if display_score_status and pd.notna(team_score)
+            else f'<span class="board-team-role">{escape(role)}</span>'
         )
         team_rows.append(
             '<div class="board-team-row">'
             '<div class="board-team">'
             f'<span class="board-team-name">{escape(team)}</span>'
-            f'<span class="board-team-role">{escape(role)}</span>'
+            f"{role_html}"
             "</div>"
             '<div class="board-wager">'
             f'<span class="board-wager-value model" title="Model spread">{model_margin:+.1f}</span>'
@@ -1100,11 +1163,20 @@ for game in card_rows:
             "</div>"
         )
 
+    schedule_label = (
+        "LIVE"
+        if score_status == "live"
+        else "FINAL"
+        if score_status == "final"
+        else str(game["game_time"])
+    )
     board_html = (
         '<div class="board-scroll"><div class="betting-board">'
         '<div class="board-schedule">'
         f'<div class="board-date">{escape(game_date)}</div>'
-        f'<div class="board-tipoff">{escape(str(game["game_time"]))}</div>'
+        '<div class="board-tipoff'
+        + (" live" if score_status == "live" else "")
+        + f'">{escape(schedule_label)}</div>'
         "</div>"
         '<div class="board-header">'
         '<div class="board-title">NCAAB</div>'

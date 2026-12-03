@@ -1,13 +1,17 @@
-from datetime import date
+from datetime import date, datetime, time, timezone
 
 import pandas as pd
 
 from odds_data import (
+    fetch_scores,
     format_snapshot_timestamp,
     local_today,
+    match_predictions_to_scores,
     match_predictions_to_odds,
+    refresh_current_benchmarks,
     score_model_history,
     score_yesterday,
+    summarize_scores,
     summarize_odds_snapshot,
     same_team,
     split_model_matchup,
@@ -92,6 +96,146 @@ def test_summarize_odds_snapshot_builds_game_benchmark() -> None:
     assert summary.loc[0, "market_spread"] == 4.5
     assert summary.loc[0, "market_total"] == 145.5
     assert summary.loc[0, "market_win_pct"] > 60
+
+
+def test_summarize_scores_distinguishes_live_final_and_scheduled_games() -> None:
+    payload = [
+        {
+            "id": "live",
+            "commence_time": "2026-11-23T18:00:00Z",
+            "home_team": "Beta Wildcats",
+            "away_team": "Alpha Aces",
+            "completed": False,
+            "last_update": "2026-11-23T19:00:00Z",
+            "scores": [
+                {"name": "Beta Wildcats", "score": "42"},
+                {"name": "Alpha Aces", "score": "38"},
+            ],
+        },
+        {
+            "id": "final",
+            "commence_time": "2026-11-23T16:00:00Z",
+            "home_team": "Delta Devils",
+            "away_team": "Gamma Gators",
+            "completed": True,
+            "scores": [
+                {"name": "Delta Devils", "score": "71"},
+                {"name": "Gamma Gators", "score": "68"},
+            ],
+        },
+        {
+            "id": "scheduled",
+            "commence_time": "2026-11-24T02:00:00Z",
+            "home_team": "Zeta Zebras",
+            "away_team": "Epsilon Eagles",
+            "completed": False,
+            "scores": None,
+        },
+    ]
+
+    scores = summarize_scores(
+        payload, as_of=datetime(2026, 11, 23, 19, tzinfo=timezone.utc)
+    )
+
+    assert scores.set_index("event_id")["status"].to_dict() == {
+        "live": "live",
+        "final": "final",
+        "scheduled": "scheduled",
+    }
+    assert scores.set_index("event_id").loc["live", "home_score"] == 42
+
+
+def test_fetch_scores_uses_requested_score_endpoint(monkeypatch) -> None:
+    requested: dict[str, object] = {}
+
+    class Response:
+        ok = True
+
+        @staticmethod
+        def json() -> list[dict]:
+            return []
+
+    def get(url: str, *, params: dict[str, object], timeout: int) -> Response:
+        requested.update(url=url, params=params, timeout=timeout)
+        return Response()
+
+    monkeypatch.setattr("odds_data.requests.get", get)
+
+    assert fetch_scores("test-key", days_from=2) == []
+    assert requested == {
+        "url": (
+            "https://api.the-odds-api.com/v4/"
+            "sports/basketball_ncaab/scores"
+        ),
+        "params": {
+            "apiKey": "test-key",
+            "daysFrom": 2,
+            "dateFormat": "iso",
+        },
+        "timeout": 30,
+    }
+
+
+def test_match_predictions_to_scores_maps_scores_to_model_team_order() -> None:
+    predictions = pd.DataFrame(
+        {
+            "game_date": [date(2026, 11, 23)],
+            "team_1": ["Alpha"],
+            "team_2": ["Beta"],
+            "event_id": ["event-1"],
+        }
+    )
+    scores = summarize_scores(
+        [
+            {
+                "id": "event-1",
+                "commence_time": "2026-11-24T02:00:00Z",
+                "home_team": "Beta Wildcats",
+                "away_team": "Alpha Aces",
+                "completed": False,
+                "scores": [
+                    {"name": "Beta Wildcats", "score": 51},
+                    {"name": "Alpha Aces", "score": 47},
+                ],
+            }
+        ],
+        as_of=datetime(2026, 11, 24, 3, tzinfo=timezone.utc),
+    )
+
+    matched = match_predictions_to_scores(predictions, scores)
+
+    assert matched.loc[0, "score_status"] == "live"
+    assert matched.loc[0, "team_1_score"] == 47
+    assert matched.loc[0, "team_2_score"] == 51
+
+
+def test_refresh_current_benchmarks_reuses_todays_snapshot(
+    tmp_path, monkeypatch
+) -> None:
+    refreshed_at = datetime.combine(
+        local_today(), time(8), tzinfo=timezone.utc
+    ).isoformat()
+    existing = pd.DataFrame(
+        {
+            "event_id": ["event-1"],
+            "benchmark_refreshed_at": [refreshed_at],
+        }
+    )
+    existing.to_csv(
+        tmp_path / "2027_upcoming_with_benchmarks.csv", index=False
+    )
+    monkeypatch.setattr(
+        "odds_data.fetch_odds_snapshot",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            AssertionError("odds endpoint should not be called")
+        ),
+    )
+
+    result = refresh_current_benchmarks(
+        pd.DataFrame({"game_date": [local_today()]}), "test-key", tmp_path
+    )
+
+    assert result.loc[0, "event_id"] == "event-1"
 
 
 def test_summarize_odds_snapshot_keeps_spread_without_moneyline() -> None:

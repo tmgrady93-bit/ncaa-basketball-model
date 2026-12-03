@@ -52,16 +52,6 @@ jobs:
             --output data/2027_upcoming_predictions.csv \
             --yesterday-output data/yesterday_model_predictions.csv
 
-      - name: Refresh DraftKings comparisons
-        if: steps.schedule.outputs.run == 'true'
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
-          python odds_data.py \
-            --predictions data/2027_upcoming_predictions.csv \
-            --yesterday-predictions data/yesterday_model_predictions.csv \
-            --output-dir data
-
       - name: Commit regenerated projections
         if: steps.schedule.outputs.run == 'true'
         run: |
@@ -69,10 +59,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
             data/2027_upcoming_predictions.csv \
-            data/2027_upcoming_with_benchmarks.csv \
-            data/draftkings_ncaab_odds.csv \
             data/yesterday_model_predictions.csv \
-            data/yesterday_model_scorecard.csv
           if git diff --cached --quiet; then
             echo "No model refresh changes to commit."
             exit 0

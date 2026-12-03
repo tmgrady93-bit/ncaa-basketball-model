@@ -23,10 +23,15 @@ def local_today() -> date:
 
 
 def require_api_key(value: str | None = None) -> str:
-    api_key = value or os.environ.get("ODDS_API_KEY")
+    api_key = (
+        value
+        or os.environ.get("ODDS_API_KEY_HIST")
+        or os.environ.get("ODDS_API_KEY")
+    )
     if not api_key:
         raise RuntimeError(
-            "Set ODDS_API_KEY before refreshing DraftKings benchmark data."
+            "Set ODDS_API_KEY_HIST or ODDS_API_KEY before refreshing "
+            "DraftKings benchmark data."
         )
     return api_key
 
@@ -65,10 +70,10 @@ def fetch_odds_snapshot(
     return payload
 
 
-def fetch_completed_scores(
+def fetch_scores(
     api_key: str,
     *,
-    days_from: int = 3,
+    days_from: int = 1,
     sport: str = DEFAULT_SPORT,
 ) -> list[dict[str, Any]]:
     response = requests.get(
@@ -90,34 +95,75 @@ def fetch_completed_scores(
     return payload
 
 
-def summarize_completed_scores(payload: list[dict[str, Any]]) -> pd.DataFrame:
+def fetch_completed_scores(
+    api_key: str,
+    *,
+    days_from: int = 3,
+    sport: str = DEFAULT_SPORT,
+) -> list[dict[str, Any]]:
+    return fetch_scores(api_key, days_from=days_from, sport=sport)
+
+
+def summarize_scores(
+    payload: list[dict[str, Any]],
+    *,
+    as_of: datetime | None = None,
+) -> pd.DataFrame:
+    current_time = as_of or datetime.now(timezone.utc)
+    if current_time.tzinfo is None:
+        current_time = current_time.replace(tzinfo=timezone.utc)
+    else:
+        current_time = current_time.astimezone(timezone.utc)
+
     rows: list[dict[str, Any]] = []
     for game in payload:
-        if not game.get("completed"):
-            continue
         scores = {
             item.get("name"): item.get("score")
-            for item in game.get("scores", [])
+            for item in (game.get("scores") or [])
         }
         home_score = pd.to_numeric(scores.get(game["home_team"]), errors="coerce")
         away_score = pd.to_numeric(scores.get(game["away_team"]), errors="coerce")
-        if pd.isna(home_score) or pd.isna(away_score):
-            continue
+        commence_time = pd.to_datetime(game["commence_time"], utc=True)
+        has_scores = not pd.isna(home_score) and not pd.isna(away_score)
+        if game.get("completed"):
+            status = "final"
+        elif has_scores and commence_time <= current_time:
+            status = "live"
+        else:
+            status = "scheduled"
         rows.append(
             {
                 "event_id": game["id"],
                 "commence_time": game["commence_time"],
+                "status": status,
+                "completed": bool(game.get("completed")),
+                "last_update": game.get("last_update"),
                 "home": game["home_team"],
                 "away": game["away_team"],
-                "home_score": home_score,
-                "away_score": away_score,
+                "home_score": home_score if has_scores else None,
+                "away_score": away_score if has_scores else None,
             }
         )
     summary = pd.DataFrame(rows)
     if summary.empty:
         return summary
     summary["commence_time"] = pd.to_datetime(summary["commence_time"], utc=True)
+    summary["last_update"] = pd.to_datetime(
+        summary["last_update"], utc=True, errors="coerce"
+    )
     return summary
+
+
+def summarize_completed_scores(payload: list[dict[str, Any]]) -> pd.DataFrame:
+    scores = summarize_scores(payload)
+    if scores.empty:
+        return scores
+    completed = scores[
+        scores["status"].eq("final")
+        & scores["home_score"].notna()
+        & scores["away_score"].notna()
+    ]
+    return completed.reset_index(drop=True)
 
 
 def format_snapshot_timestamp(value: date | datetime | str) -> str:
@@ -584,6 +630,103 @@ def match_predictions_to_odds(
     return matched
 
 
+def match_predictions_to_scores(
+    predictions: pd.DataFrame,
+    scores: pd.DataFrame,
+    *,
+    minimum_similarity: float = 0.72,
+) -> pd.DataFrame:
+    matched = predictions.copy()
+    if matched.empty or scores.empty:
+        matched["score_status"] = pd.Series(pd.NA, index=matched.index, dtype="string")
+        matched["team_1_score"] = pd.Series(pd.NA, index=matched.index, dtype="Int64")
+        matched["team_2_score"] = pd.Series(pd.NA, index=matched.index, dtype="Int64")
+        return matched
+
+    score_games = scores.copy()
+    score_games["game_date"] = (
+        pd.to_datetime(score_games["commence_time"], utc=True)
+        .dt.tz_convert("America/New_York")
+        .dt.date
+    )
+    prediction_dates = pd.to_datetime(matched["game_date"]).dt.date
+    available_scores = set(score_games.index)
+    score_rows: list[dict[str, Any]] = []
+
+    for prediction_index, prediction in matched.iterrows():
+        candidates = score_games[
+            score_games.index.to_series().isin(available_scores)
+            & (
+                pd.to_datetime(score_games["game_date"])
+                - pd.Timestamp(prediction_dates.loc[prediction_index])
+            )
+            .abs()
+            .le(timedelta(days=1))
+        ]
+        best_index: int | None = None
+        if "event_id" in prediction.index and pd.notna(prediction["event_id"]):
+            event_matches = candidates[
+                candidates["event_id"].eq(prediction["event_id"])
+            ]
+            if not event_matches.empty:
+                best_index = event_matches.index[0]
+
+        if best_index is None:
+            best_similarity = minimum_similarity
+            for score_index, score_game in candidates.iterrows():
+                direct = (
+                    _team_similarity(prediction["team_1"], score_game["away"])
+                    + _team_similarity(prediction["team_2"], score_game["home"])
+                ) / 2
+                reversed_score = (
+                    _team_similarity(prediction["team_1"], score_game["home"])
+                    + _team_similarity(prediction["team_2"], score_game["away"])
+                ) / 2
+                similarity = max(direct, reversed_score)
+                if similarity > best_similarity:
+                    best_similarity = similarity
+                    best_index = score_index
+
+        if best_index is None:
+            score_rows.append(
+                {
+                    "score_event_id": None,
+                    "score_status": None,
+                    "score_last_update": None,
+                    "team_1_score": None,
+                    "team_2_score": None,
+                }
+            )
+            continue
+
+        score_game = score_games.loc[best_index]
+        available_scores.discard(best_index)
+        team_1_score = (
+            score_game["home_score"]
+            if _team_similarity(prediction["team_1"], score_game["home"])
+            >= _team_similarity(prediction["team_1"], score_game["away"])
+            else score_game["away_score"]
+        )
+        team_2_score = (
+            score_game["home_score"]
+            if _team_similarity(prediction["team_2"], score_game["home"])
+            >= _team_similarity(prediction["team_2"], score_game["away"])
+            else score_game["away_score"]
+        )
+        score_rows.append(
+            {
+                "score_event_id": score_game["event_id"],
+                "score_status": score_game["status"],
+                "score_last_update": score_game["last_update"],
+                "team_1_score": team_1_score,
+                "team_2_score": team_2_score,
+            }
+        )
+
+    score_values = pd.DataFrame(score_rows, index=matched.index)
+    return pd.concat([matched, score_values], axis=1)
+
+
 def score_yesterday(
     model_results: pd.DataFrame,
     odds: pd.DataFrame,
@@ -795,6 +938,23 @@ def refresh_current_benchmarks(
     api_key: str,
     output_dir: Path,
 ) -> pd.DataFrame:
+    benchmark_path = output_dir / "2027_upcoming_with_benchmarks.csv"
+    if benchmark_path.is_file():
+        existing = pd.read_csv(benchmark_path)
+        if "benchmark_refreshed_at" in existing:
+            refreshed_at = pd.to_datetime(
+                existing["benchmark_refreshed_at"], utc=True, errors="coerce"
+            )
+            local_refresh_dates = refreshed_at.dt.tz_convert(
+                LOCAL_TIMEZONE
+            ).dt.date
+            if local_refresh_dates.eq(local_today()).any():
+                print(
+                    "DraftKings benchmark was already captured today; "
+                    "reusing the morning snapshot."
+                )
+                return existing
+
     live_payload = fetch_odds_snapshot(api_key)
     live_odds = summarize_odds_snapshot(live_payload)
     matched_upcoming = match_predictions_to_odds(upcoming_predictions, live_odds)
@@ -804,9 +964,7 @@ def refresh_current_benchmarks(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     live_odds.to_csv(output_dir / "draftkings_ncaab_odds.csv", index=False)
-    matched_upcoming.to_csv(
-        output_dir / "2027_upcoming_with_benchmarks.csv", index=False
-    )
+    matched_upcoming.to_csv(benchmark_path, index=False)
     return matched_upcoming
 
 

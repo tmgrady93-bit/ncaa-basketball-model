@@ -85,6 +85,9 @@ The dashboard places the model's prediction beside the current DraftKings
 moneyline favorite, spread, and total when a market match is available.
 Moneyline prices are converted to no-vig implied probabilities before the
 model edge is shown. Missing markets are labeled rather than treated as zero.
+DraftKings prices are captured once each morning and remain fixed for that
+day. The app polls the separate scores endpoint for live and final scores, so
+an in-progress score update cannot replace the morning market snapshot.
 
 The scorecard at the top compares winner picks and total-point error for the
 model and DraftKings on the previous day's completed games. Completed results
