@@ -1154,16 +1154,15 @@ with sort_column:
         options=[
             "Tip-off time",
             "Model edge",
-            "Benchmark edge",
-            "Home team name",
+            "Common-opponent edge",
         ],
         index=1,
         help=(
             "Tip-off time sorts by scheduled start. Model edge sorts by the "
-            "model's win-probability difference from DraftKings. Benchmark edge "
-            "sorts the inverse, highlighting where DraftKings is more confident. "
-            "Home team name uses the canonical scheduled home team. Choose "
-            "Ascending or Descending to reverse the selected order."
+            "model's win-probability difference from DraftKings. Common-opponent "
+            "edge ranks games by how far the direct shared-opponent score differs "
+            "from 50, with games lacking shared opponents last. Choose Ascending "
+            "or Descending to reverse the selected order."
         ),
     )
     sort_direction = st.segmented_control(
@@ -1247,19 +1246,25 @@ if sort_by == "Model edge":
     filtered = filtered.sort_values(
         "model_win_probability_edge", ascending=ascending, na_position="last"
     )
-elif sort_by == "Benchmark edge":
+elif sort_by == "Common-opponent edge":
+    def common_opponent_edge(row: pd.Series) -> float:
+        try:
+            _, summary = common_opponent_comparison(
+                common_opponent_history,
+                str(row["team_1"]),
+                str(row["team_2"]),
+                minimum_overlap=1,
+            )
+        except ValueError:
+            return float("nan")
+        return abs(float(summary["score"]) - 50)
+
     filtered = filtered.assign(
-        benchmark_win_probability_edge=-filtered[
-            "model_win_probability_edge"
-        ]
+        common_opponent_edge=filtered.apply(common_opponent_edge, axis=1)
     ).sort_values(
-        "benchmark_win_probability_edge",
+        "common_opponent_edge",
         ascending=ascending,
         na_position="last",
-    )
-elif sort_by == "Home team name":
-    filtered = filtered.sort_values(
-        "home_team", ascending=ascending, na_position="last"
     )
 else:
     filtered = filtered.sort_values(
