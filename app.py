@@ -1152,12 +1152,44 @@ st.markdown(
     '<div class="hero-title">Grady\'s projections</div>',
     unsafe_allow_html=True,
 )
-selected_game_date = st.session_state.get(
-    "featured_game_day_main_v1", default_game_date
-)
+slider_state_key = "featured_game_day_main_v1"
+selected_game_date = st.session_state.get(slider_state_key, default_game_date)
 if selected_game_date not in available_game_dates:
     selected_game_date = default_game_date
-    st.session_state["featured_game_day_main_v1"] = selected_game_date
+st.session_state[slider_state_key] = selected_game_date
+
+featured_header, featured_date = st.columns([1, 2])
+with featured_header:
+    st.subheader("Featured matchups")
+with featured_date:
+    selected_game_date = st.select_slider(
+        "Featured game day",
+        options=available_game_dates,
+        key=slider_state_key,
+        format_func=lambda game_date: (
+            f"Today · {game_date:%b %d}"
+            if game_date == today
+            else game_date.strftime("%a · %b %d")
+        ),
+        help=(
+            "Choose from up to five prior days through the next two weeks. "
+            "Each tick is one day."
+        ),
+    )
+    day_ticks = "".join(
+        '<span class="day-tick'
+        + (" today" if game_date == today else "")
+        + (" selected" if game_date == selected_game_date else "")
+        + (" past" if game_date < today else "")
+        + '" title="'
+        + escape(f"{game_date:%a, %b %d}", quote=True)
+        + '"></span>'
+        for game_date in available_game_dates
+    )
+    st.markdown(
+        f'<div class="day-ticks" aria-hidden="true">{day_ticks}</div>',
+        unsafe_allow_html=True,
+    )
 
 search_column, sort_column = st.columns([2.5, 1.5])
 with search_column:
@@ -1379,39 +1411,7 @@ st.caption(
     "latest completed game data available."
 )
 
-featured_header, featured_date = st.columns([1, 2])
-with featured_header:
-    st.subheader("Featured matchups")
-with featured_date:
-    selected_game_date = st.select_slider(
-        "Featured game day",
-        options=available_game_dates,
-        value=selected_game_date,
-        key="featured_game_day_main_v1",
-        format_func=lambda game_date: (
-            f"Today · {game_date:%b %d}"
-            if game_date == today
-            else game_date.strftime("%a · %b %d")
-        ),
-        help=(
-            "Choose from up to five prior days through the next two weeks. "
-            "Each tick is one day."
-        ),
-    )
-    day_ticks = "".join(
-        '<span class="day-tick'
-        + (" today" if game_date == today else "")
-        + (" selected" if game_date == selected_game_date else "")
-        + (" past" if game_date < today else "")
-        + '" title="'
-        + escape(f"{game_date:%a, %b %d}", quote=True)
-        + '"></span>'
-        for game_date in available_game_dates
-    )
-    st.markdown(
-        f'<div class="day-ticks" aria-hidden="true">{day_ticks}</div>',
-        unsafe_allow_html=True,
-    )
+st.subheader(f"Games for {selected_game_date:%a, %b %d}")
 
 if filtered.empty:
     st.info(
