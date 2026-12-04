@@ -736,11 +736,6 @@ st.markdown(
                 minmax(82px, 1fr)
             );
         }
-        .board-matchup-header {
-            align-items: center;
-            border-bottom: 1px solid #C13B3366;
-            min-height: 2.15rem;
-        }
         .board-title {
             align-items: center;
             color: #1B2022;
@@ -749,14 +744,28 @@ st.markdown(
             letter-spacing: 0.04em;
             text-align: left;
         }
-        .board-schedule-title {
+        .board-schedule-title,
+        .board-analysis-cell,
+        .board-market-header {
             align-items: center;
             display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-            line-height: 1.2;
             min-height: 2.15rem;
+            padding: 0 0.3rem;
+        }
+        .board-schedule-title {
+            justify-content: flex-start;
             text-transform: none;
+        }
+        .board-analysis-cell {
+            justify-content: center;
+        }
+        .board-market-header {
+            font-size: 0.64rem;
+            font-weight: 700;
+            justify-content: center;
+            letter-spacing: 0.1em;
+            text-align: center;
+            text-transform: uppercase;
         }
         .board-schedule-title small {
             font-size: 0.66rem;
@@ -775,7 +784,6 @@ st.markdown(
             letter-spacing: 0;
             margin-left: 0.6rem;
         }
-        .board-matchup-header,
         .board-team-row {
             align-items: center;
             background: #FFFFFF;
@@ -896,7 +904,6 @@ st.markdown(
             .betting-board {
                 min-width: 0;
             }
-            .board-matchup-header,
             .board-team-row {
                 grid-template-columns: minmax(92px, 1.35fr) repeat(
                     3,
@@ -1522,39 +1529,49 @@ for game_index, game in enumerate(card_rows):
     )
     board_header = st.container(border=True)
     with board_header:
-        schedule_column, analysis_column = st.columns([4, 1], gap="small")
+        (
+            schedule_column,
+            analysis_column,
+            spread_column,
+            money_column,
+            total_column,
+        ) = st.columns([1.5, 0.8, 1, 1, 1], gap="small")
         with schedule_column:
             st.markdown(
-                '<div class="board-title board-schedule-title">'
+                '<div class="board-schedule-title">'
                 f'<small class="{escape(str(score_status or ""))}">'
                 f"{escape(schedule_status)}</small>"
                 "</div>",
                 unsafe_allow_html=True,
             )
         with analysis_column:
-            if not common_evidence.empty and st.button(
-                "Analysis",
-                key=(
-                    f"common-opponents-{selected_game_date.isoformat()}-"
-                    f"{game.get('event_id', '')}-{game_index}"
-                ),
-                help=(
-                    f"Compare {teams[0]} and {teams[1]} against their direct "
-                    "common opponents."
-                ),
-                width="content",
-                type="tertiary",
-            ):
-                show_common_opponent_dialog(
-                    common_opponent_history, teams[0], teams[1]
-                )
-        st.markdown(
-            '<div class="board-matchup-header">'
-            '<div class="board-title"></div>'
-            '<div class="board-market-title">Spread</div>'
-            '<div class="board-market-title">Money</div>'
-            '<div class="board-market-title">Total</div>'
-            "</div>",
+            if not common_evidence.empty:
+                if st.button(
+                    "Analysis",
+                    key=(
+                        f"common-opponents-{selected_game_date.isoformat()}-"
+                        f"{game.get('event_id', '')}-{game_index}"
+                    ),
+                    help=(
+                        f"Compare {teams[0]} and {teams[1]} against their "
+                        "direct common opponents."
+                    ),
+                    width="content",
+                    type="tertiary",
+                ):
+                    show_common_opponent_dialog(
+                        common_opponent_history, teams[0], teams[1]
+                    )
+        spread_column.markdown(
+            '<div class="board-market-header">Spread</div>',
+            unsafe_allow_html=True,
+        )
+        money_column.markdown(
+            '<div class="board-market-header">Money</div>',
+            unsafe_allow_html=True,
+        )
+        total_column.markdown(
+            '<div class="board-market-header">Total</div>',
             unsafe_allow_html=True,
         )
         board_html = (
