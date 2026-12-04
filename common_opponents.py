@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from odds_data import same_team
+from odds_data import normalize_team_name
 
 
 COMMON_OPPONENT_COLUMNS = {
@@ -55,32 +55,39 @@ def common_opponent_comparison(
         history["game_date"] = pd.to_datetime(
             history["game_date"], errors="raise"
         ).dt.date
+    selected_team_key = _resolve_history_team(history, selected_team)
+    comparison_team_key = _resolve_history_team(history, comparison_team)
     selected = history[
-        history["team"].map(lambda team: same_team(team, selected_team))
+        history["team"].map(normalize_team_name).eq(
+            normalize_team_name(selected_team_key)
+        )
     ].copy()
     comparison = history[
-        history["team"].map(lambda team: same_team(team, comparison_team))
+        history["team"].map(normalize_team_name).eq(
+            normalize_team_name(comparison_team_key)
+        )
     ].copy()
     rows: list[dict[str, object]] = []
     processed_opponents: list[str] = []
 
     for opponent_name in selected["opponent"].drop_duplicates():
+        opponent_key = normalize_team_name(opponent_name)
         if any(
-            same_team(opponent_name, previous)
+            normalize_team_name(previous) == opponent_key
             for previous in processed_opponents
         ):
             continue
         processed_opponents.append(str(opponent_name))
         comparison_games = comparison[
             comparison["opponent"].map(
-                lambda opponent: same_team(opponent, opponent_name)
+                lambda opponent: normalize_team_name(opponent) == opponent_key
             )
         ]
         if comparison_games.empty:
             continue
         selected_games = selected[
             selected["opponent"].map(
-                lambda opponent: same_team(opponent, opponent_name)
+                lambda opponent: normalize_team_name(opponent) == opponent_key
             )
         ]
         selected_margin = float(selected_games["margin"].mean())
@@ -121,6 +128,35 @@ def common_opponent_comparison(
         "comparison_losses": len(evidence) - comparison_wins,
         "opponents": len(evidence),
     }
+
+
+def _resolve_history_team(history: pd.DataFrame, display_name: str) -> str:
+    """Resolve a display/mascot name to exactly one schedule team.
+
+    The broad sportsbook matcher intentionally allows substrings, but that is
+    unsafe here: \"Utah\" and \"Utah Tech\" must remain different teams.
+    """
+    display_key = normalize_team_name(display_name)
+    candidates = history["team"].dropna().astype(str).drop_duplicates()
+    exact = candidates[
+        candidates.map(normalize_team_name).eq(display_key)
+    ]
+    if len(exact) == 1:
+        return str(exact.iloc[0])
+
+    # A display name normally adds a mascot after the canonical schedule name.
+    prefixes = candidates[
+        candidates.map(
+            lambda candidate: display_key.startswith(normalize_team_name(candidate))
+        )
+    ]
+    if not prefixes.empty:
+        return str(
+            max(prefixes, key=lambda candidate: len(normalize_team_name(candidate)))
+        )
+    raise ValueError(
+        f"Could not uniquely match {display_name!r} to a completed-game team."
+    )
 
 
 def _result_summary(games: pd.DataFrame) -> str:

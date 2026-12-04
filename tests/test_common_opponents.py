@@ -72,6 +72,48 @@ def test_common_opponent_comparison_averages_multiple_games_per_opponent() -> No
     assert summary["mean_edge"] == 10
 
 
+def test_common_opponent_comparison_keeps_utah_and_utah_state_distinct() -> None:
+    history = pd.DataFrame(
+        {
+            "game_date": [date(2026, 11, 1)] * 4,
+            "team": ["Weber St.", "Utah", "Utah Tech", "Utah St."],
+            "opponent": ["Utah", "Weber St.", "Utah St.", "Utah Tech"],
+            "pts": [64, 85, 86, 118],
+            "d_pts": [85, 64, 118, 86],
+            "margin": [-21, 21, -32, 32],
+            "venue": ["Away", "Home", "Away", "Home"],
+        }
+    )
+
+    evidence, summary = common_opponent_comparison(
+        history, "Weber State Wildcats", "Utah Tech Trailblazers"
+    )
+
+    assert evidence.empty
+    assert summary["opponents"] == 0
+
+
+def test_common_opponent_comparison_resolves_longest_schedule_team_name() -> None:
+    history = pd.DataFrame(
+        {
+            "game_date": [date(2026, 11, 1)] * 3,
+            "team": ["Utah", "Utah Tech", "Alpha"],
+            "opponent": ["Beta", "Common", "Common"],
+            "pts": [70, 80, 75],
+            "d_pts": [60, 70, 70],
+            "margin": [10, 10, 5],
+            "venue": ["Home", "Home", "Away"],
+        }
+    )
+
+    evidence, summary = common_opponent_comparison(
+        history, "Utah Tech Trailblazers", "Alpha"
+    )
+
+    assert summary["opponents"] == 1
+    assert evidence["selected_margin"].item() == 10
+
+
 def test_load_common_opponent_history_validates_required_columns(
     tmp_path: Path,
 ) -> None:

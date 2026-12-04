@@ -65,16 +65,21 @@ def show_common_opponent_dialog(
     first_team: str,
     second_team: str,
 ) -> None:
-    evidence, summary = common_opponent_comparison(
-        history, first_team, second_team, minimum_overlap=1
-    )
+    try:
+        evidence, summary = common_opponent_comparison(
+            history, first_team, second_team, minimum_overlap=1
+        )
+    except ValueError as error:
+        st.warning(str(error))
+        return
     st.caption(
         f"Direct common opponents only · {first_team} vs {second_team}"
     )
     if evidence.empty:
         st.info(
             f"{first_team} and {second_team} have not played any of "
-            "the same opponents this season."
+            "the same opponents this season. Similar names are kept distinct "
+            "(for example, Utah and Utah State are different teams)."
         )
         return
 
