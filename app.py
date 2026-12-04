@@ -59,7 +59,7 @@ def get_common_opponent_history(path: Path, modified_at: float) -> pd.DataFrame:
     return load_common_opponent_history(path)
 
 
-@st.dialog("Common-opponent comparison", width="large")
+@st.dialog("Common opponents", width="small")
 def show_common_opponent_dialog(
     history: pd.DataFrame,
     first_team: str,
@@ -85,40 +85,38 @@ def show_common_opponent_dialog(
 
     score = float(summary["score"])
     mean_edge = float(summary["mean_edge"])
-    first_score, second_score, opponent_count = st.columns(3)
-    first_score.metric(
-        f"{first_team} score",
-        f"{score:.1f}",
+    st.markdown(
+        '<div class="common-summary">'
+        '<div class="common-score">'
+        f'<span>{escape(first_team)}</span><strong>{score:.1f}</strong>'
+        f'<small>{int(summary["selected_wins"])}-'
+        f'{int(summary["selected_losses"])}</small>'
+        "</div>"
+        '<div class="common-score">'
+        f'<span>{escape(second_team)}</span><strong>{100 - score:.1f}</strong>'
+        f'<small>{int(summary["comparison_wins"])}-'
+        f'{int(summary["comparison_losses"])}</small>'
+        "</div>"
+        "</div>",
+        unsafe_allow_html=True,
     )
-    second_score.metric(
-        f"{second_team} score",
-        f"{100 - score:.1f}",
+    st.caption(f"{int(summary['opponents'])} common opponent(s)")
+    matrix_rows = "".join(
+        "<tr>"
+        f"<td>{escape(str(row['opponent']))}</td>"
+        f"<td>{escape(str(row['selected_result']))}</td>"
+        f"<td>{escape(str(row['comparison_result']))}</td>"
+        "</tr>"
+        for _, row in evidence.iterrows()
     )
-    opponent_count.metric(
-        "Common opponents",
-        int(summary["opponents"]),
-    )
-
-    first_record, second_record = st.columns(2)
-    first_record.write(
-        f"**{first_team}:** {int(summary['selected_wins'])}-"
-        f"{int(summary['selected_losses'])}"
-    )
-    second_record.write(
-        f"**{second_team}:** {int(summary['comparison_wins'])}-"
-        f"{int(summary['comparison_losses'])}"
-    )
-    display = evidence[["opponent", "selected_result", "comparison_result"]].rename(
-        columns={
-            "opponent": "Common opponent",
-            "selected_result": f"{first_team} result",
-            "comparison_result": f"{second_team} result",
-        }
-    )
-    st.dataframe(
-        display,
-        hide_index=True,
-        width="stretch",
+    st.markdown(
+        '<div class="common-matrix-scroll">'
+        '<table class="common-matrix">'
+        "<thead><tr><th>Common opponent</th>"
+        f"<th>{escape(first_team)} result</th>"
+        f"<th>{escape(second_team)} result</th></tr></thead>"
+        f"<tbody>{matrix_rows}</tbody></table></div>",
+        unsafe_allow_html=True,
     )
     st.caption(
         f"Average margin edge: {mean_edge:+.1f} points for {first_team}. "
@@ -652,6 +650,63 @@ st.markdown(
             padding-bottom: 0.1rem;
             width: 100%;
         }
+        .common-summary {
+            display: grid;
+            gap: 0.65rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin: 0.35rem 0 0.25rem;
+        }
+        .common-score {
+            background: #F7F4F1;
+            border: 1px solid #C13B3333;
+            border-radius: 8px;
+            display: grid;
+            gap: 0.2rem;
+            min-width: 0;
+            padding: 0.65rem;
+        }
+        .common-score span {
+            color: #555F62;
+            font-size: 0.72rem;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+        .common-score strong {
+            color: #1B2022;
+            font-size: 1.45rem;
+            line-height: 1;
+        }
+        .common-score small {
+            color: #6C7477;
+            font-size: 0.68rem;
+        }
+        .common-matrix-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        .common-matrix {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: 100%;
+        }
+        .common-matrix th,
+        .common-matrix td {
+            border: 1px solid #C13B3333;
+            overflow-wrap: anywhere;
+            padding: 0.48rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .common-matrix th {
+            background: #F7F4F1;
+            color: #1B2022;
+            font-size: 0.68rem;
+            line-height: 1.2;
+        }
+        .common-matrix td {
+            color: #1B2022;
+            font-size: 0.72rem;
+        }
         .betting-board {
             background: #FFFFFF;
             border: 1px solid #C13B3366;
@@ -664,19 +719,17 @@ st.markdown(
             position: relative;
             width: 100%;
         }
-        .board-schedule {
-            border-right: 1px solid #C13B3333;
-            bottom: 0;
-            left: 0;
-            position: absolute;
-            top: 0;
-            width: 4.25rem;
+        .board-rail {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            min-height: 4.4rem;
+            padding-top: 0.65rem;
+            text-align: center;
         }
         .board-date,
         .board-tipoff {
             color: #1B2022;
-            left: 0;
-            position: absolute;
             text-align: center;
             width: 100%;
         }
@@ -685,13 +738,11 @@ st.markdown(
             font-weight: 750;
             letter-spacing: 0.02em;
             line-height: 1.2;
-            top: 0.65rem;
         }
         .board-tipoff {
             font-size: 0.66rem;
             font-weight: 800;
-            top: calc(2.15rem + 3.65rem);
-            transform: translateY(-50%);
+            margin-top: 1.8rem;
         }
         .board-tipoff.live {
             color: #C13B33;
@@ -703,7 +754,6 @@ st.markdown(
                 3,
                 minmax(82px, 1fr)
             );
-            margin-left: 4.25rem;
         }
         .board-header {
             align-items: center;
@@ -823,6 +873,25 @@ st.markdown(
             }
         }
         @media (max-width: 600px) {
+            [role="dialog"] {
+                box-sizing: border-box;
+                max-width: min(23rem, calc(100vw - 1.5rem)) !important;
+                width: min(23rem, calc(100vw - 1.5rem)) !important;
+            }
+            .common-summary {
+                gap: 0.4rem;
+            }
+            .common-score {
+                padding: 0.5rem;
+            }
+            .common-score strong {
+                font-size: 1.2rem;
+            }
+            .common-matrix th,
+            .common-matrix td {
+                font-size: 0.65rem;
+                padding: 0.35rem;
+            }
             [data-testid="stSegmentedControl"] [role="radiogroup"] {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -836,16 +905,12 @@ st.markdown(
             .betting-board {
                 min-width: 0;
             }
-            .board-schedule {
-                width: 3.75rem;
-            }
             .board-header,
             .board-team-row {
                 grid-template-columns: minmax(92px, 1.35fr) repeat(
                     3,
                     minmax(54px, 1fr)
                 );
-                margin-left: 3.75rem;
             }
             .board-team-row {
                 gap: 0.2rem;
@@ -1346,8 +1411,8 @@ if filtered.empty:
 
 st.caption(
     "Each market is split vertically: the red half shows our model and the "
-    "white half shows DraftKings. Use the Common opponents button below any "
-    "matchup to compare how both teams performed against shared opponents."
+    "white half shows DraftKings. When available, use Common beside the game "
+    "time to compare both teams against shared opponents."
 )
 card_limit_key = f"matchup_card_limit_{selected_game_date.isoformat()}"
 if card_limit_key not in st.session_state:
@@ -1458,14 +1523,15 @@ for game_index, game in enumerate(card_rows):
         if score_status == "final"
         else str(game["game_time"])
     )
+    common_evidence = pd.DataFrame()
+    try:
+        common_evidence, _ = common_opponent_comparison(
+            common_opponent_history, teams[0], teams[1], minimum_overlap=1
+        )
+    except ValueError:
+        common_evidence = pd.DataFrame()
     board_html = (
         '<div class="board-scroll"><div class="betting-board">'
-        '<div class="board-schedule">'
-        f'<div class="board-date">{escape(game_date)}</div>'
-        '<div class="board-tipoff'
-        + (" live" if score_status == "live" else "")
-        + f'">{escape(schedule_label)}</div>'
-        "</div>"
         '<div class="board-header">'
         '<div class="board-title">NCAAB</div>'
         '<div class="board-market-title">Spread</div>'
@@ -1475,22 +1541,35 @@ for game_index, game in enumerate(card_rows):
         + "".join(team_rows)
         + "</div></div>"
     )
-    st.markdown(board_html, unsafe_allow_html=True)
-    if st.button(
-        "Common opponents",
-        key=(
-            f"common-opponents-{selected_game_date.isoformat()}-"
-            f"{game.get('event_id', '')}-{game_index}"
-        ),
-        help=(
-            f"Show direct current-season common opponents for "
-            f"{teams[0]} and {teams[1]}."
-        ),
-        width="stretch",
-    ):
-        show_common_opponent_dialog(
-            common_opponent_history, teams[0], teams[1]
+    schedule_rail, board_column = st.columns([0.8, 7.2], gap="small")
+    with schedule_rail:
+        st.markdown(
+            '<div class="board-rail">'
+            f'<div class="board-date">{escape(game_date)}</div>'
+            '<div class="board-tipoff'
+            + (" live" if score_status == "live" else "")
+            + f'">{escape(schedule_label)}</div>'
+            "</div>",
+            unsafe_allow_html=True,
         )
+        if not common_evidence.empty and st.button(
+            "Common",
+            key=(
+                f"common-opponents-{selected_game_date.isoformat()}-"
+                f"{game.get('event_id', '')}-{game_index}"
+            ),
+            help=(
+                f"Compare {teams[0]} and {teams[1]} against their direct "
+                "common opponents."
+            ),
+            width="content",
+            type="tertiary",
+        ):
+            show_common_opponent_dialog(
+                common_opponent_history, teams[0], teams[1]
+            )
+    with board_column:
+        st.markdown(board_html, unsafe_allow_html=True)
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state[card_limit_key]
