@@ -719,78 +719,81 @@ st.markdown(
             position: relative;
             width: 100%;
         }
-        .board-title,
-        .board-market-title {
-            color: #1B2022;
-            font-size: 0.64rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            padding: 0 0.4rem;
-            text-align: center;
-            text-transform: uppercase;
+        [class*="st-key-matchup-"] {
+            --board-pad: 0.4rem;
+            --board-time-width: 4.4rem;
+            position: relative;
         }
+        .board-header,
         .board-team-row {
             display: grid;
+            gap: 0.45rem;
             grid-template-columns: minmax(145px, 1.5fr) repeat(
                 3,
                 minmax(82px, 1fr)
             );
         }
-        .board-title {
+        .board-header {
             align-items: center;
-            color: #1B2022;
-            display: flex;
-            justify-content: space-between;
-            letter-spacing: 0.04em;
-            text-align: left;
-        }
-        .board-schedule-title,
-        .board-analysis-cell,
-        .board-market-header {
-            align-items: center;
-            display: flex;
+            background: #FFFFFF;
+            border-bottom: 1px solid #C13B3366;
             min-height: 2.15rem;
-            padding: 0 0.3rem;
+            padding: 0 var(--board-pad, 0.4rem);
         }
-        .board-schedule-title {
-            justify-content: flex-start;
-            text-transform: none;
+        .board-header-lead {
+            align-items: center;
+            display: flex;
+            min-width: 0;
         }
-        .board-analysis-cell {
-            justify-content: center;
+        .board-header-time {
+            color: #1B2022;
+            flex: 0 0 var(--board-time-width, 4.4rem);
+            font-size: 0.66rem;
+            font-weight: 800;
+            white-space: nowrap;
         }
-        .board-market-header {
+        .board-header-time.live {
+            color: #C13B33;
+        }
+        .board-header-time.final {
+            color: #555F62;
+        }
+        .board-market-title {
+            color: #1B2022;
             font-size: 0.64rem;
             font-weight: 700;
-            justify-content: center;
             letter-spacing: 0.1em;
             text-align: center;
             text-transform: uppercase;
         }
-        .board-schedule-title small {
-            font-size: 0.66rem;
-            font-weight: 800;
-            margin: 0;
+        /* The Analysis button is a real Streamlit button placed into the
+           header's first cell, so the header stays one HTML grid row. */
+        [class*="st-key-analysis-"] {
+            left: calc(var(--board-pad, 0.4rem) + var(--board-time-width, 4.4rem) + 1px);
+            margin: 0 !important;
+            position: absolute;
+            top: 1px;
+            width: auto !important;
+            z-index: 2;
         }
-        .board-schedule-title small.live {
+        [class*="st-key-analysis-"] button {
+            min-height: 2.15rem;
+            padding: 0 0.15rem;
+        }
+        [class*="st-key-analysis-"] button,
+        [class*="st-key-analysis-"] button p {
             color: #C13B33;
-        }
-        .board-schedule-title small.final {
-            color: #555F62;
-        }
-        .board-title small {
-            color: #1B2022;
-            font-size: 0.54rem;
-            letter-spacing: 0;
-            margin-left: 0.6rem;
+            font-size: 0.66rem;
+            font-weight: 700;
+            line-height: 1;
+            text-decoration: underline;
         }
         .board-team-row {
             align-items: center;
             background: #FFFFFF;
             border-bottom: 1px solid #C13B3333;
-            gap: 0.45rem;
             min-height: 3.65rem;
-            padding: 0.22rem 0.4rem;
+            padding: 0.22rem var(--board-pad, 0.4rem);
         }
         .board-team {
             align-items: center;
@@ -904,20 +907,31 @@ st.markdown(
             .betting-board {
                 min-width: 0;
             }
+            [class*="st-key-matchup-"] {
+                --board-pad: 0.25rem;
+                --board-time-width: 2.9rem;
+            }
+            .board-header,
             .board-team-row {
+                gap: 0.2rem;
                 grid-template-columns: minmax(92px, 1.35fr) repeat(
                     3,
                     minmax(54px, 1fr)
                 );
             }
             .board-team-row {
-                gap: 0.2rem;
-                padding: 0.18rem 0.25rem;
+                padding: 0.18rem var(--board-pad);
             }
-            .board-title,
+            .board-header-time,
+            [class*="st-key-analysis-"] button,
+            [class*="st-key-analysis-"] button p {
+                font-size: 0.56rem;
+            }
+            [class*="st-key-analysis-"] button {
+                padding: 0 0.1rem;
+            }
             .board-market-title {
                 font-size: 0.54rem;
-                padding: 0 0.2rem;
             }
             .board-team-name {
                 font-size: 0.64rem;
@@ -1520,66 +1534,44 @@ for game_index, game in enumerate(card_rows):
         )
     except ValueError:
         common_evidence = pd.DataFrame()
-    schedule_status = (
-        f"LIVE · {game['game_time']}"
+    header_label = (
+        "LIVE"
         if score_status == "live"
-        else f"FINAL · {game['game_time']}"
+        else "FINAL"
         if score_status == "final"
         else str(game["game_time"])
     )
-    board_header = st.container(border=True)
-    with board_header:
-        (
-            schedule_column,
-            analysis_column,
-            spread_column,
-            money_column,
-            total_column,
-        ) = st.columns([1.5, 0.8, 1, 1, 1], gap="small")
-        with schedule_column:
-            st.markdown(
-                '<div class="board-schedule-title">'
-                f'<small class="{escape(str(score_status or ""))}">'
-                f"{escape(schedule_status)}</small>"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-        with analysis_column:
-            if not common_evidence.empty:
-                if st.button(
-                    "Analysis",
-                    key=(
-                        f"common-opponents-{selected_game_date.isoformat()}-"
-                        f"{game.get('event_id', '')}-{game_index}"
-                    ),
-                    help=(
-                        f"Compare {teams[0]} and {teams[1]} against their "
-                        "direct common opponents."
-                    ),
-                    width="content",
-                    type="tertiary",
-                ):
-                    show_common_opponent_dialog(
-                        common_opponent_history, teams[0], teams[1]
-                    )
-        spread_column.markdown(
-            '<div class="board-market-header">Spread</div>',
-            unsafe_allow_html=True,
-        )
-        money_column.markdown(
-            '<div class="board-market-header">Money</div>',
-            unsafe_allow_html=True,
-        )
-        total_column.markdown(
-            '<div class="board-market-header">Total</div>',
-            unsafe_allow_html=True,
-        )
-        board_html = (
-            '<div class="board-scroll"><div class="betting-board">'
-            + "".join(team_rows)
-            + "</div></div>"
-        )
+    header_class = (
+        score_status if score_status in {"live", "final"} else ""
+    )
+    board_html = (
+        '<div class="board-scroll"><div class="betting-board">'
+        '<div class="board-header">'
+        '<div class="board-header-lead">'
+        f'<span class="board-header-time {header_class}">'
+        f"{escape(header_label)}</span>"
+        "</div>"
+        '<div class="board-market-title">Spread</div>'
+        '<div class="board-market-title">Money</div>'
+        '<div class="board-market-title">Total</div>'
+        "</div>"
+        + "".join(team_rows)
+        + "</div></div>"
+    )
+    with st.container(key=f"matchup-{selected_game_date.isoformat()}-{game_index}"):
         st.markdown(board_html, unsafe_allow_html=True)
+        if not common_evidence.empty and st.button(
+            "Analysis",
+            key=f"analysis-{selected_game_date.isoformat()}-{game_index}",
+            help=(
+                f"Compare {teams[0]} and {teams[1]} against their direct "
+                "common opponents."
+            ),
+            type="tertiary",
+        ):
+            show_common_opponent_dialog(
+                common_opponent_history, teams[0], teams[1]
+            )
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state[card_limit_key]
