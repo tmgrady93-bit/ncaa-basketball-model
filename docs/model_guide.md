@@ -105,7 +105,7 @@ snapshot the app showed before tipoff. Completed results
 come from The Odds API so the scorecard can remain current even when the
 SportsDataverse completed-game feed is delayed.
 
-The compact **Common** button beside a matchup's game time opens one shared
+The compact **Analysis** button beside a matchup's date and time opens one shared
 comparison and is shown only when direct overlap exists. Only teams that both
 selected teams actually played during the
 current season count; recursive opponent chains do not. The popup reports each

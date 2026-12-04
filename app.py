@@ -719,47 +719,12 @@ st.markdown(
             position: relative;
             width: 100%;
         }
-        .board-rail {
-            align-items: center;
-            display: flex;
-            flex-direction: column;
-            min-height: 4.4rem;
-            padding-top: 0.65rem;
-            text-align: center;
-        }
-        .board-date,
-        .board-tipoff {
-            color: #1B2022;
-            text-align: center;
-            width: 100%;
-        }
-        .board-date {
-            font-size: 0.54rem;
-            font-weight: 750;
-            letter-spacing: 0.02em;
-            line-height: 1.2;
-        }
-        .board-tipoff {
-            font-size: 0.66rem;
-            font-weight: 800;
-            margin-top: 1.8rem;
-        }
-        .board-tipoff.live {
-            color: #C13B33;
-        }
-        .board-header,
         .board-team-row {
             display: grid;
             grid-template-columns: minmax(145px, 1.5fr) repeat(
                 3,
                 minmax(82px, 1fr)
             );
-        }
-        .board-header {
-            align-items: center;
-            background: #FFFFFF;
-            border-bottom: 1px solid #C13B3366;
-            min-height: 2.15rem;
         }
         .board-title,
         .board-market-title {
@@ -778,6 +743,27 @@ st.markdown(
             justify-content: space-between;
             letter-spacing: 0.04em;
             text-align: left;
+        }
+        .board-schedule-title {
+            align-items: flex-start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.2;
+            min-height: 2.15rem;
+            text-transform: none;
+        }
+        .board-schedule-title span {
+            font-size: 0.58rem;
+            font-weight: 750;
+        }
+        .board-schedule-title small {
+            font-size: 0.58rem;
+            font-weight: 800;
+            margin: 0.15rem 0 0;
+        }
+        .board-schedule-title small.live {
+            color: #C13B33;
         }
         .board-title small {
             color: #1B2022;
@@ -905,7 +891,6 @@ st.markdown(
             .betting-board {
                 min-width: 0;
             }
-            .board-header,
             .board-team-row {
                 grid-template-columns: minmax(92px, 1.35fr) repeat(
                     3,
@@ -1411,8 +1396,8 @@ if filtered.empty:
 
 st.caption(
     "Each market is split vertically: the red half shows our model and the "
-    "white half shows DraftKings. When available, use Common beside the game "
-    "time to compare both teams against shared opponents."
+    "white half shows DraftKings. When available, use Analysis in the game "
+    "header to compare both teams against shared opponents."
 )
 card_limit_key = f"matchup_card_limit_{selected_game_date.isoformat()}"
 if card_limit_key not in st.session_state:
@@ -1516,13 +1501,6 @@ for game_index, game in enumerate(card_rows):
             "</div>"
         )
 
-    schedule_label = (
-        "LIVE"
-        if score_status == "live"
-        else "FINAL"
-        if score_status == "final"
-        else str(game["game_time"])
-    )
     common_evidence = pd.DataFrame()
     try:
         common_evidence, _ = common_opponent_comparison(
@@ -1530,46 +1508,56 @@ for game_index, game in enumerate(card_rows):
         )
     except ValueError:
         common_evidence = pd.DataFrame()
+    board_header_team, spread_header, money_header, total_header = st.columns(
+        [1.5, 1, 1, 1], gap="small"
+    )
+    with board_header_team:
+        schedule_column, analysis_column = st.columns([1.15, 0.85], gap="small")
+        with schedule_column:
+            st.markdown(
+                '<div class="board-title board-schedule-title">'
+                f'<span>{escape(game_date)}</span>'
+                f'<small class="'
+                + ("live" if score_status == "live" else "")
+                + f'">{escape(game["game_time"])}</small>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        with analysis_column:
+            if not common_evidence.empty and st.button(
+                "Analysis",
+                key=(
+                    f"common-opponents-{selected_game_date.isoformat()}-"
+                    f"{game.get('event_id', '')}-{game_index}"
+                ),
+                help=(
+                    f"Compare {teams[0]} and {teams[1]} against their direct "
+                    "common opponents."
+                ),
+                width="content",
+                type="tertiary",
+            ):
+                show_common_opponent_dialog(
+                    common_opponent_history, teams[0], teams[1]
+                )
+    spread_header.markdown(
+        '<div class="board-market-title">Spread</div>',
+        unsafe_allow_html=True,
+    )
+    money_header.markdown(
+        '<div class="board-market-title">Money</div>',
+        unsafe_allow_html=True,
+    )
+    total_header.markdown(
+        '<div class="board-market-title">Total</div>',
+        unsafe_allow_html=True,
+    )
     board_html = (
         '<div class="board-scroll"><div class="betting-board">'
-        '<div class="board-header">'
-        '<div class="board-title">NCAAB</div>'
-        '<div class="board-market-title">Spread</div>'
-        '<div class="board-market-title">Money</div>'
-        '<div class="board-market-title">Total</div>'
-        "</div>"
         + "".join(team_rows)
         + "</div></div>"
     )
-    schedule_rail, board_column = st.columns([0.8, 7.2], gap="small")
-    with schedule_rail:
-        st.markdown(
-            '<div class="board-rail">'
-            f'<div class="board-date">{escape(game_date)}</div>'
-            '<div class="board-tipoff'
-            + (" live" if score_status == "live" else "")
-            + f'">{escape(schedule_label)}</div>'
-            "</div>",
-            unsafe_allow_html=True,
-        )
-        if not common_evidence.empty and st.button(
-            "Common",
-            key=(
-                f"common-opponents-{selected_game_date.isoformat()}-"
-                f"{game.get('event_id', '')}-{game_index}"
-            ),
-            help=(
-                f"Compare {teams[0]} and {teams[1]} against their direct "
-                "common opponents."
-            ),
-            width="content",
-            type="tertiary",
-        ):
-            show_common_opponent_dialog(
-                common_opponent_history, teams[0], teams[1]
-            )
-    with board_column:
-        st.markdown(board_html, unsafe_allow_html=True)
+    st.markdown(board_html, unsafe_allow_html=True)
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state[card_limit_key]
