@@ -719,13 +719,6 @@ st.markdown(
             position: relative;
             width: 100%;
         }
-        .board-team-row {
-            display: grid;
-            grid-template-columns: minmax(145px, 1.5fr) repeat(
-                3,
-                minmax(82px, 1fr)
-            );
-        }
         .board-title,
         .board-market-title {
             color: #1B2022;
@@ -736,6 +729,18 @@ st.markdown(
             text-align: center;
             text-transform: uppercase;
         }
+        .board-team-row {
+            display: grid;
+            grid-template-columns: minmax(145px, 1.5fr) repeat(
+                3,
+                minmax(82px, 1fr)
+            );
+        }
+        .board-matchup-header {
+            align-items: center;
+            border-bottom: 1px solid #C13B3366;
+            min-height: 2.15rem;
+        }
         .board-title {
             align-items: center;
             color: #1B2022;
@@ -745,25 +750,24 @@ st.markdown(
             text-align: left;
         }
         .board-schedule-title {
-            align-items: flex-start;
+            align-items: center;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            flex-direction: row;
+            justify-content: flex-start;
             line-height: 1.2;
             min-height: 2.15rem;
             text-transform: none;
         }
-        .board-schedule-title span {
-            font-size: 0.58rem;
-            font-weight: 750;
-        }
         .board-schedule-title small {
-            font-size: 0.58rem;
+            font-size: 0.66rem;
             font-weight: 800;
-            margin: 0.15rem 0 0;
+            margin: 0;
         }
         .board-schedule-title small.live {
             color: #C13B33;
+        }
+        .board-schedule-title small.final {
+            color: #555F62;
         }
         .board-title small {
             color: #1B2022;
@@ -771,6 +775,7 @@ st.markdown(
             letter-spacing: 0;
             margin-left: 0.6rem;
         }
+        .board-matchup-header,
         .board-team-row {
             align-items: center;
             background: #FFFFFF;
@@ -891,6 +896,7 @@ st.markdown(
             .betting-board {
                 min-width: 0;
             }
+            .board-matchup-header,
             .board-team-row {
                 grid-template-columns: minmax(92px, 1.35fr) repeat(
                     3,
@@ -916,12 +922,6 @@ st.markdown(
                 min-height: 2.35rem;
             }
             .board-wager-value {
-                font-size: 0.58rem;
-            }
-            .board-date {
-                font-size: 0.48rem;
-            }
-            .board-tipoff {
                 font-size: 0.58rem;
             }
         }
@@ -1508,18 +1508,21 @@ for game_index, game in enumerate(card_rows):
         )
     except ValueError:
         common_evidence = pd.DataFrame()
-    board_header_team, spread_header, money_header, total_header = st.columns(
-        [1.5, 1, 1, 1], gap="small"
+    schedule_status = (
+        f"LIVE · {game['game_time']}"
+        if score_status == "live"
+        else f"FINAL · {game['game_time']}"
+        if score_status == "final"
+        else str(game["game_time"])
     )
-    with board_header_team:
-        schedule_column, analysis_column = st.columns([1.15, 0.85], gap="small")
+    board_header = st.container(border=True)
+    with board_header:
+        schedule_column, analysis_column = st.columns([4, 1], gap="small")
         with schedule_column:
             st.markdown(
                 '<div class="board-title board-schedule-title">'
-                f'<span>{escape(game_date)}</span>'
-                f'<small class="'
-                + ("live" if score_status == "live" else "")
-                + f'">{escape(game["game_time"])}</small>'
+                f'<small class="{escape(str(score_status or ""))}">'
+                f"{escape(schedule_status)}</small>"
                 "</div>",
                 unsafe_allow_html=True,
             )
@@ -1540,24 +1543,21 @@ for game_index, game in enumerate(card_rows):
                 show_common_opponent_dialog(
                     common_opponent_history, teams[0], teams[1]
                 )
-    spread_header.markdown(
-        '<div class="board-market-title">Spread</div>',
-        unsafe_allow_html=True,
-    )
-    money_header.markdown(
-        '<div class="board-market-title">Money</div>',
-        unsafe_allow_html=True,
-    )
-    total_header.markdown(
-        '<div class="board-market-title">Total</div>',
-        unsafe_allow_html=True,
-    )
-    board_html = (
-        '<div class="board-scroll"><div class="betting-board">'
-        + "".join(team_rows)
-        + "</div></div>"
-    )
-    st.markdown(board_html, unsafe_allow_html=True)
+        st.markdown(
+            '<div class="board-matchup-header">'
+            '<div class="board-title"></div>'
+            '<div class="board-market-title">Spread</div>'
+            '<div class="board-market-title">Money</div>'
+            '<div class="board-market-title">Total</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+        board_html = (
+            '<div class="board-scroll"><div class="betting-board">'
+            + "".join(team_rows)
+            + "</div></div>"
+        )
+        st.markdown(board_html, unsafe_allow_html=True)
 
 remaining_matchups = max(
     0, len(filtered) - st.session_state[card_limit_key]
