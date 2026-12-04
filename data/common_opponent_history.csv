@@ -4,10 +4,19 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-10,A&M-Corpus Christi,Dallas Christian,Home,102.0,58.0
 2026-11-13,A&M-Corpus Christi,Florida St.,Away,60.0,84.0
 2026-11-17,A&M-Corpus Christi,Rice,Away,74.0,81.0
+2026-11-21,A&M-Corpus Christi,Oral Roberts,Away,74.0,78.0
+2026-11-23,A&M-Corpus Christi,Wichita St.,Away,73.0,91.0
+2026-11-30,A&M-Corpus Christi,S'western Adventist,Home,79.0,36.0
+2026-11-27,AUM,UAB,Away,62.0,102.0
 2026-11-02,Abilene Christian,Colorado,Away,59.0,94.0
 2026-11-07,Abilene Christian,Lamar University,Home,83.0,81.0
 2026-11-11,Abilene Christian,SFA,Home,71.0,76.0
 2026-11-16,Abilene Christian,Missouri St.,Away,64.0,73.0
+2026-11-18,Abilene Christian,McMurry,Home,103.0,41.0
+2026-11-21,Abilene Christian,S'western Adventist,Home,87.0,68.0
+2026-11-25,Abilene Christian,South Dakota St.,Away,101.0,95.0
+2026-11-28,Abilene Christian,Dallas,Home,106.0,62.0
+2026-12-01,Abilene Christian,Pepperdine,Home,71.0,62.0
 2026-11-15,Abraham Baldwin,FGCU,Away,31.0,99.0
 2026-11-02,Adams St.,California,Away,86.0,115.0
 2026-11-02,Air Force,Wright St.,Away,71.0,102.0
@@ -15,103 +24,200 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-08,Air Force,Idaho St.,Home,89.0,82.0
 2026-11-11,Air Force,Loyola Chicago,Home,107.0,93.0
 2026-11-15,Air Force,Pacific,Away,69.0,93.0
+2026-11-21,Air Force,UTSA,Away,68.0,90.0
+2026-11-24,Air Force,Army West Point,Home,88.0,79.0
+2026-11-28,Air Force,Brown,Home,83.0,72.0
+2026-12-01,Air Force,Denver,Home,75.0,87.0
 2026-11-02,Akron,Louisiana,Away,75.0,61.0
 2026-11-09,Akron,Muskingum,Home,112.0,64.0
 2026-11-14,Akron,Tulane,Home,65.0,63.0
 2026-11-17,Akron,Bucknell,Away,49.0,53.0
+2026-11-20,Akron,West Va. Tech,Home,116.0,71.0
+2026-11-23,Akron,Wright St.,Away,64.0,66.0
+2026-11-24,Akron,Belmont,Home,87.0,64.0
+2026-11-25,Akron,App State,Away,66.0,76.0
+2026-12-02,Akron,Ball St.,Home,71.0,53.0
 2026-11-03,Alabama,Sam Houston,Home,96.0,74.0
 2026-11-06,Alabama,Arkansas St.,Home,101.0,86.0
 2026-11-09,Alabama,Oakland,Home,109.0,68.0
 2026-11-13,Alabama,Seton Hall,Home,82.0,76.0
 2026-11-17,Alabama,Kennesaw St.,Home,109.0,91.0
+2026-11-24,Alabama,Baylor,Home,63.0,68.0
+2026-11-26,Alabama,Kansas St.,Away,104.0,91.0
+2026-11-27,Alabama,Miami (FL),Home,81.0,87.0
+2026-12-02,Alabama,Miami (FL),Away,68.0,101.0
 2026-11-02,Alabama A&M,Oakwood,Home,90.0,57.0
 2026-11-06,Alabama A&M,MUW,Home,103.0,47.0
 2026-11-09,Alabama A&M,DePaul,Away,47.0,84.0
 2026-11-12,Alabama A&M,West Florida,Home,85.0,83.0
 2026-11-15,Alabama A&M,Cleveland St.,Home,73.0,74.0
+2026-11-20,Alabama A&M,Lipscomb,Home,85.0,69.0
+2026-11-24,Alabama A&M,North Ala.,Away,74.0,77.0
+2026-12-01,Alabama A&M,Chattanooga,Away,85.0,74.0
 2026-11-03,Alabama St.,Texas A&M,Away,66.0,97.0
 2026-11-09,Alabama St.,Georgia Gwinnett,Home,77.0,79.0
 2026-11-11,Alabama St.,Okla. Panhandle,Home,66.0,60.0
 2026-11-15,Alabama St.,San Jose St.,Away,68.0,80.0
 2026-11-17,Alabama St.,UC Davis,Away,75.0,68.0
+2026-11-20,Alabama St.,Fresno St.,Away,68.0,80.0
+2026-11-23,Alabama St.,California,Away,54.0,96.0
+2026-11-29,Alabama St.,Ark.-Monticello,Home,72.0,60.0
 2026-11-07,Albion,Purdue Fort Wayne,Away,65.0,103.0
 2026-11-02,Alcorn,Ole Miss,Away,58.0,99.0
 2026-11-05,Alcorn,Howard,Home,83.0,94.0
 2026-11-10,Alcorn,Murray St.,Away,57.0,94.0
 2026-11-13,Alcorn,Tarleton St.,Away,69.0,73.0
 2026-11-16,Alcorn,Maryland,Away,57.0,117.0
+2026-11-18,Alcorn,Missouri,Away,41.0,102.0
+2026-11-24,Alcorn,Louisiana Tech,Away,41.0,83.0
+2026-11-25,Alcorn,Texas St.,Away,70.0,97.0
+2026-11-28,Alcorn,Georgia Tech,Away,77.0,97.0
+2026-12-01,Alcorn,Iowa St.,Away,50.0,96.0
+2026-11-22,Alice Lloyd,Eastern Ky.,Away,85.0,114.0
 2026-11-08,Allen,Wofford,Away,67.0,100.0
 2026-11-06,Alma,Central Mich.,Away,50.0,93.0
 2026-11-02,American,Cincinnati,Away,53.0,79.0
 2026-11-06,American,Clemson,Away,73.0,82.0
 2026-11-11,American,Drexel,Away,66.0,64.0
 2026-11-15,American,Harvard,Home,70.0,64.0
+2026-11-19,American,Mary Baldwin,Home,82.0,51.0
+2026-11-22,American,Towson,Home,86.0,75.0
+2026-11-27,American,Radford,Home,64.0,62.0
+2026-11-28,American,UMass Lowell,Home,60.0,63.0
+2026-11-29,American,Hampton,Home,78.0,61.0
+2026-12-02,American,Maryland,Away,81.0,89.0
+2026-11-25,American Int'l,Rhode Island,Away,89.0,98.0
 2026-11-07,Andrew (GA),Georgia St.,Away,61.0,111.0
 2026-11-02,App State,Merrimack,Home,63.0,49.0
 2026-11-04,App State,Christendom,Home,108.0,43.0
 2026-11-09,App State,Auburn,Away,53.0,75.0
 2026-11-13,App State,Charlotte,Away,66.0,60.0
+2026-11-20,App State,North Texas,Home,81.0,75.0
+2026-11-23,App State,St. Bonaventure,Home,65.0,71.0
+2026-11-24,App State,Yale,Away,50.0,57.0
+2026-11-25,App State,Akron,Home,76.0,66.0
+2026-11-29,App State,Dartmouth,Home,85.0,84.0
+2026-12-01,App State,CarolinaU,Home,98.0,47.0
 2026-11-10,Apprentice,Hampton,Away,56.0,67.0
 2026-11-02,Arizona,UCLA,Home,75.0,84.0
 2026-11-05,Arizona,Cal Poly,Home,104.0,84.0
 2026-11-10,Arizona,Northern Ariz.,Home,90.0,59.0
 2026-11-13,Arizona,Auburn,Away,80.0,69.0
+2026-11-18,Arizona,UConn,Home,85.0,79.0
+2026-11-23,Arizona,Colorado St.,Home,96.0,83.0
+2026-11-24,Arizona,Providence,Home,84.0,66.0
+2026-11-25,Arizona,Ole Miss,Home,84.0,73.0
+2026-12-01,Arizona,LSU New Orleans,Home,97.0,63.0
 2026-11-02,Arizona St.,ETSU,Home,75.0,65.0
 2026-11-06,Arizona St.,Northern Colo.,Home,90.0,63.0
 2026-11-10,Arizona St.,Hofstra,Home,85.0,63.0
 2026-11-13,Arizona St.,ULM,Home,92.0,62.0
+2026-11-18,Arizona St.,Oakland,Home,68.0,65.0
+2026-11-25,Arizona St.,LSU,Home,92.0,94.0
+2026-11-26,Arizona St.,South Carolina,Away,73.0,80.0
+2026-11-30,Arizona St.,Montana,Home,72.0,57.0
+2026-11-24,Ark. Baptist,Little Rock,Away,47.0,82.0
 2026-11-05,Ark.-Monticello,Louisiana Tech,Away,17.0,76.0
+2026-11-29,Ark.-Monticello,Alabama St.,Away,60.0,72.0
 2026-11-03,Ark.-Pine Bluff,Arkansas,Away,61.0,106.0
 2026-11-06,Ark.-Pine Bluff,Baylor,Away,53.0,109.0
 2026-11-11,Ark.-Pine Bluff,UCLA,Away,37.0,106.0
 2026-11-13,Ark.-Pine Bluff,California Baptist,Away,60.0,74.0
 2026-11-15,Ark.-Pine Bluff,Southern California,Away,46.0,122.0
+2026-11-18,Ark.-Pine Bluff,Arkansas St.,Away,69.0,100.0
+2026-11-25,Ark.-Pine Bluff,South Dakota,Away,50.0,86.0
+2026-11-27,Ark.-Pine Bluff,Missouri,Away,61.0,97.0
 2026-11-03,Arkansas,Ark.-Pine Bluff,Home,106.0,61.0
 2026-11-08,Arkansas,Virginia,Away,72.0,91.0
 2026-11-11,Arkansas,Robert Morris,Home,76.0,53.0
 2026-11-13,Arkansas,Central Ark.,Home,79.0,66.0
 2026-11-17,Arkansas,Indiana,Home,76.0,81.0
+2026-11-20,Arkansas,Mississippi Val.,Home,92.0,48.0
+2026-11-26,Arkansas,Michigan St.,Away,67.0,70.0
+2026-12-01,Arkansas,North Carolina,Away,83.0,82.0
 2026-11-02,Arkansas St.,Toledo,Home,71.0,70.0
 2026-11-06,Arkansas St.,Alabama,Away,86.0,101.0
 2026-11-10,Arkansas St.,UT Martin,Home,65.0,82.0
 2026-11-14,Arkansas St.,Dillard,Home,99.0,65.0
+2026-11-18,Arkansas St.,Ark.-Pine Bluff,Home,100.0,69.0
+2026-11-23,Arkansas St.,Southern Utah,Home,104.0,102.0
+2026-11-24,Arkansas St.,Long Beach St.,Away,106.0,81.0
+2026-11-25,Arkansas St.,FIU,Away,92.0,88.0
+2026-11-29,Arkansas St.,Rice,Home,118.0,115.0
+2026-11-24,Arlington Baptist,East Texas A&M,Away,51.0,79.0
 2026-11-02,Army West Point,Duke,Away,50.0,84.0
 2026-11-05,Army West Point,Mt. St. Mary (NY),Home,118.0,41.0
 2026-11-10,Army West Point,New Haven,Away,55.0,63.0
 2026-11-14,Army West Point,St. Thomas (MN),Home,79.0,77.0
 2026-11-17,Army West Point,Marist,Home,68.0,73.0
+2026-11-21,Army West Point,Binghamton,Away,46.0,67.0
+2026-11-24,Army West Point,Air Force,Away,79.0,88.0
+2026-11-26,Army West Point,UTSA,Away,79.0,61.0
+2026-11-28,Army West Point,Rider,Home,65.0,64.0
+2026-12-02,Army West Point,UMBC,Home,58.0,72.0
 2026-11-04,Auburn,Southeastern La.,Home,92.0,59.0
 2026-11-09,Auburn,App State,Home,75.0,53.0
 2026-11-13,Auburn,Arizona,Home,69.0,80.0
+2026-11-18,Auburn,UNLV,Home,86.0,71.0
 2026-11-18,Auburn,West Virginia,Home,70.0,76.0
+2026-11-19,Auburn,Notre Dame,Home,73.0,78.0
+2026-11-24,Auburn,Lipscomb,Home,101.0,66.0
+2026-12-01,Auburn,Clemson,Away,76.0,51.0
 2026-11-02,Austin Peay,Lane,Home,109.0,65.0
 2026-11-06,Austin Peay,Kennesaw St.,Away,69.0,71.0
 2026-11-10,Austin Peay,Livingstone,Home,82.0,61.0
 2026-11-14,Austin Peay,Wichita St.,Away,60.0,76.0
+2026-11-17,Austin Peay,Life (GA),Home,70.0,57.0
+2026-11-21,Austin Peay,UTRGV,Home,73.0,79.0
+2026-11-28,Austin Peay,Furman,Away,86.0,90.0
+2026-12-02,Austin Peay,Wyoming,Away,67.0,93.0
+2026-11-20,Averett,William & Mary,Away,39.0,85.0
+2026-11-28,Azusa Pacific,Idaho St.,Away,59.0,102.0
 2026-11-02,BYU,Ohio St.,Home,94.0,83.0
 2026-11-06,BYU,Omaha,Home,108.0,67.0
 2026-11-10,BYU,Queens (NC),Home,98.0,82.0
 2026-11-12,BYU,Montana St.,Home,86.0,71.0
+2026-11-18,BYU,Northern Colo.,Home,98.0,54.0
+2026-11-23,BYU,Washington,Home,83.0,77.0
+2026-11-24,BYU,Ole Miss,Home,63.0,73.0
+2026-11-25,BYU,Providence,Away,85.0,82.0
 2026-11-02,Ball St.,Ga. Southern,Away,55.0,67.0
 2026-11-06,Ball St.,Indiana St.,Home,66.0,69.0
 2026-11-09,Ball St.,Brescia,Home,89.0,64.0
 2026-11-13,Ball St.,SMU,Away,65.0,90.0
 2026-11-17,Ball St.,Florida St.,Away,71.0,85.0
+2026-11-23,Ball St.,Spalding,Home,94.0,36.0
+2026-11-28,Ball St.,Southern Ind.,Away,62.0,60.0
+2026-12-02,Ball St.,Akron,Away,53.0,71.0
 2026-11-09,Baptist U. (FL),West Florida,Away,59.0,110.0
 2026-11-02,Baylor,Northwestern St.,Home,87.0,65.0
 2026-11-06,Baylor,Ark.-Pine Bluff,Home,109.0,53.0
 2026-11-10,Baylor,Yale,Home,90.0,61.0
 2026-11-15,Baylor,Texas,Away,72.0,75.0
+2026-11-18,Baylor,Jackson St.,Home,104.0,55.0
+2026-11-24,Baylor,Alabama,Away,68.0,63.0
+2026-11-26,Baylor,Gonzaga,Away,64.0,72.0
+2026-11-27,Baylor,TCU,Home,69.0,88.0
 2026-11-02,Bellarmine,Vanderbilt,Away,47.0,93.0
 2026-11-05,Bellarmine,Indiana,Away,69.0,92.0
 2026-11-07,Bellarmine,Miami (OH),Away,73.0,80.0
 2026-11-11,Bellarmine,Franklin,Home,99.0,82.0
 2026-11-14,Bellarmine,NIU,Home,64.0,72.0
 2026-11-17,Bellarmine,Illinois St.,Away,59.0,76.0
+2026-11-20,Bellarmine,Eastern Ky.,Away,79.0,76.0
+2026-11-24,Bellarmine,Ga. Southern,Home,82.0,67.0
+2026-11-25,Bellarmine,Northern Ky.,Away,66.0,52.0
+2026-11-27,Bellarmine,Butler,Away,56.0,92.0
 2026-11-02,Belmont,Southern Ind.,Home,72.0,54.0
 2026-11-05,Belmont,Centre,Home,75.0,45.0
 2026-11-10,Belmont,Lipscomb,Away,75.0,88.0
 2026-11-14,Belmont,Furman,Home,72.0,62.0
+2026-11-18,Belmont,Union Commonwealth,Home,86.0,44.0
+2026-11-23,Belmont,Yale,Home,68.0,60.0
+2026-11-24,Belmont,Akron,Away,64.0,87.0
+2026-11-25,Belmont,St. Bonaventure,Home,68.0,71.0
+2026-12-01,Belmont,Western Ky.,Away,62.0,74.0
+2026-11-19,Berea,Northern Ky.,Away,41.0,93.0
 2026-11-02,Berry,Samford,Away,58.0,87.0
 2026-11-03,Bethesda (CA),Pacific,Away,47.0,102.0
 2026-11-07,Bethesda (CA),Hawaii,Away,44.0,116.0
@@ -119,48 +225,82 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-07,Bethesda (CA),Southern Utah,Away,49.0,143.0
 2026-11-08,Bethesda (CA),Portland,Home,56.0,130.0
 2026-11-09,Bethesda (CA),UT Arlington,Away,65.0,116.0
+2026-11-25,Bethesda (CA),Utah Tech,Away,54.0,124.0
 2026-11-02,Bethune-Cookman,Furman,Away,70.0,79.0
 2026-11-05,Bethune-Cookman,Texas Tech,Away,58.0,76.0
 2026-11-07,Bethune-Cookman,Grand Canyon,Away,81.0,99.0
 2026-11-11,Bethune-Cookman,San Diego St.,Away,75.0,88.0
 2026-11-15,Bethune-Cookman,Stillman,Home,88.0,64.0
+2026-11-18,Bethune-Cookman,Creighton,Away,65.0,88.0
+2026-11-25,Bethune-Cookman,Richmond,Away,79.0,86.0
+2026-11-28,Bethune-Cookman,San Francisco,Away,74.0,75.0
 2026-11-05,Biblical Stud. (TX),Prairie View,Away,90.0,103.0
 2026-11-09,Biblical Stud. (TX),McNeese,Away,87.0,135.0
 2026-11-10,Biblical Stud. (TX),Texas Southern,Away,78.0,98.0
 2026-11-13,Biblical Stud. (TX),Houston Christian,Away,73.0,108.0
+2026-11-18,Biblical Stud. (TX),UTRGV,Away,40.0,98.0
 2026-11-02,Binghamton,Northwestern,Away,60.0,86.0
 2026-11-05,Binghamton,Saint Peter's,Away,58.0,55.0
 2026-11-08,Binghamton,Rider,Home,75.0,63.0
 2026-11-11,Binghamton,Misericordia,Away,87.0,62.0
 2026-11-14,Binghamton,Duquesne,Away,58.0,71.0
+2026-11-18,Binghamton,Lafayette,Away,65.0,80.0
+2026-11-21,Binghamton,Army West Point,Home,67.0,46.0
+2026-11-24,Binghamton,Lehigh,Away,90.0,83.0
+2026-11-30,Binghamton,FDU,Away,70.0,76.0
 2026-11-02,Biola,San Diego,Away,62.0,79.0
 2026-11-11,Blackburn,Eastern Ill.,Away,44.0,102.0
+2026-11-20,Bloomfield Col.,UMES,Away,77.0,87.0
+2026-11-24,Bloomsburg,Wagner,Away,44.0,96.0
 2026-11-04,Blue Mountain (MS),Tennessee Tech,Away,70.0,117.0
 2026-11-04,Bob Jones,Furman,Away,52.0,121.0
 2026-11-11,Bob Jones,USC Upstate,Away,49.0,104.0
+2026-12-02,Bob Jones,Gardner-Webb,Away,68.0,100.0
 2026-11-04,Boise St.,West Coast Baptist,Home,132.0,53.0
 2026-11-08,Boise St.,Butler,Home,100.0,81.0
 2026-11-11,Boise St.,Oakland,Home,111.0,79.0
 2026-11-15,Boise St.,Nebraska,Away,75.0,102.0
+2026-11-20,Boise St.,Sam Houston,Home,69.0,83.0
+2026-11-24,Boise St.,Idaho St.,Home,88.0,71.0
+2026-11-27,Boise St.,Drake,Home,88.0,71.0
+2026-11-28,Boise St.,North Texas,Home,84.0,71.0
+2026-11-29,Boise St.,North Dakota St.,Home,97.0,73.0
 2026-11-03,Boston College,Wagner,Home,76.0,50.0
 2026-11-06,Boston College,Massachusetts,Home,71.0,55.0
 2026-11-10,Boston College,UMES,Home,82.0,54.0
 2026-11-15,Boston College,New Hampshire,Home,67.0,55.0
+2026-11-18,Boston College,Harvard,Away,74.0,69.0
+2026-11-22,Boston College,NJIT,Home,79.0,59.0
+2026-11-26,Boston College,UCF,Away,75.0,73.0
+2026-11-27,Boston College,Cincinnati,Home,59.0,70.0
+2026-12-01,Boston College,Georgia,Away,61.0,68.0
 2026-11-02,Boston U.,Northeastern,Home,93.0,85.0
 2026-11-06,Boston U.,Brown,Away,72.0,67.0
 2026-11-09,Boston U.,Northwestern,Away,55.0,72.0
 2026-11-12,Boston U.,JWU (Providence),Home,100.0,74.0
 2026-11-15,Boston U.,Dartmouth,Home,90.0,75.0
+2026-11-18,Boston U.,Merrimack,Away,65.0,60.0
+2026-11-21,Boston U.,Columbia,Home,71.0,80.0
+2026-11-24,Boston U.,Harvard,Away,81.0,72.0
+2026-12-01,Boston U.,Fordham,Away,55.0,65.0
 2026-11-02,Bowling Green,Georgia St.,Away,76.0,73.0
 2026-11-09,Bowling Green,Cleveland St.,Home,95.0,79.0
 2026-11-12,Bowling Green,Niagara,Home,88.0,76.0
 2026-11-17,Bowling Green,William & Mary,Away,73.0,77.0
+2026-11-21,Bowling Green,NIU,Home,68.0,86.0
+2026-11-24,Bowling Green,Gardner-Webb,Home,91.0,65.0
+2026-11-27,Bowling Green,Indiana,Away,57.0,93.0
+2026-12-02,Bowling Green,Kent St.,Away,74.0,82.0
 2026-11-07,Boyce,Liberty,Away,54.0,113.0
 2026-11-02,Bradley,Monmouth (IL),Home,85.0,41.0
 2026-11-07,Bradley,Pacific,Home,52.0,63.0
 2026-11-10,Bradley,Davidson,Away,45.0,62.0
 2026-11-12,Bradley,Coppin St.,Away,56.0,54.0
 2026-11-14,Bradley,George Mason,Home,62.0,61.0
+2026-11-18,Bradley,Purdue Fort Wayne,Home,73.0,78.0
+2026-11-21,Bradley,Pacific,Away,62.0,63.0
+2026-11-28,Bradley,Chicago St.,Home,49.0,57.0
+2026-12-01,Bradley,Loras,Home,90.0,40.0
 2026-11-09,Brescia,Ball St.,Away,64.0,89.0
 2026-11-06,Briar Cliff (IA),South Dakota St.,Away,49.0,71.0
 2026-11-02,Bridgewater (VA),William & Mary,Away,66.0,80.0
@@ -169,70 +309,123 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-08,Brown,Lehigh,Away,65.0,55.0
 2026-11-12,Brown,Canisius,Home,81.0,86.0
 2026-11-14,Brown,Siena,Away,74.0,79.0
+2026-11-18,Brown,Holy Cross,Away,74.0,63.0
+2026-11-21,Brown,Vermont,Away,71.0,84.0
+2026-11-25,Brown,JWU (Providence),Home,98.0,52.0
+2026-11-28,Brown,Air Force,Away,72.0,83.0
+2026-12-01,Brown,Rhode Island,Away,63.0,78.0
 2026-11-11,Bry. & Strat. (Alb.),Wagner,Away,51.0,117.0
+2026-11-27,Bry. & Strat. (OH) USCAA,Youngstown St.,Away,66.0,96.0
 2026-11-02,Bryant,Siena,Home,80.0,75.0
 2026-11-05,Bryant,Quinnipiac,Away,56.0,66.0
 2026-11-08,Bryant,Fairfield,Home,59.0,68.0
 2026-11-10,Bryant,Providence,Away,55.0,78.0
 2026-11-13,Bryant,Rutgers,Away,51.0,72.0
 2026-11-17,Bryant,Massachusetts,Away,83.0,79.0
+2026-11-20,Bryant,Worcester St.,Home,75.0,61.0
+2026-11-24,Bryant,Marist,Away,57.0,58.0
+2026-11-29,Bryant,Iona,Home,83.0,72.0
+2026-12-01,Bryant,Vassar,Home,88.0,55.0
 2026-11-02,Bucknell,Maryland,Away,67.0,96.0
 2026-11-07,Bucknell,Old Dominion,Home,62.0,82.0
 2026-11-10,Bucknell,Virginia,Away,61.0,95.0
 2026-11-13,Bucknell,Columbia,Home,59.0,77.0
 2026-11-17,Bucknell,Akron,Home,53.0,49.0
+2026-11-21,Bucknell,Siena,Home,87.0,93.0
+2026-11-24,Bucknell,Cornell,Away,71.0,92.0
+2026-11-27,Bucknell,La Salle,Away,86.0,89.0
+2026-11-28,Bucknell,Penn,Away,68.0,83.0
+2026-12-02,Bucknell,Delaware,Away,54.0,79.0
 2026-11-02,Buffalo,Marshall,Away,65.0,92.0
 2026-11-05,Buffalo,Pittsburgh,Away,61.0,80.0
 2026-11-09,Buffalo,Penn St.-Schuylkill,Home,107.0,65.0
 2026-11-15,Buffalo,Canisius,Home,79.0,55.0
+2026-11-19,Buffalo,St. Bonaventure,Away,69.0,78.0
+2026-11-23,Buffalo,RIT,Home,93.0,47.0
+2026-11-28,Buffalo,Towson,Away,69.0,73.0
+2026-12-02,Buffalo,Western Mich.,Away,64.0,75.0
 2026-11-02,Butler,Lafayette,Home,96.0,60.0
 2026-11-04,Butler,FDU,Home,99.0,65.0
 2026-11-08,Butler,Boise St.,Away,81.0,100.0
 2026-11-13,Butler,Pittsburgh,Home,64.0,76.0
 2026-11-17,Butler,Western Caro.,Home,89.0,64.0
+2026-11-19,Butler,Northeastern,Home,84.0,77.0
+2026-11-22,Butler,Nebraska,Home,74.0,76.0
+2026-11-27,Butler,Bellarmine,Home,92.0,56.0
+2026-12-02,Butler,Presbyterian,Home,74.0,70.0
 2026-11-07,CCNY,FDU,Away,56.0,93.0
 2026-11-05,CSU Bakersfield,Stanton,Home,93.0,54.0
 2026-11-08,CSU Bakersfield,North Dakota St.,Home,91.0,80.0
 2026-11-12,CSU Bakersfield,Western Ill.,Away,91.0,83.0
 2026-11-15,CSU Bakersfield,North Dakota St.,Away,73.0,69.0
+2026-11-20,CSU Bakersfield,Idaho,Away,81.0,84.0
+2026-11-25,CSU Bakersfield,Pepperdine,Away,68.0,70.0
+2026-11-28,CSU Bakersfield,Northern Ariz.,Home,61.0,67.0
 2026-11-04,CSUN,Wichita St.,Away,67.0,79.0
 2026-11-06,CSUN,Kansas St.,Away,78.0,95.0
 2026-11-12,CSUN,Grace (CA),Home,108.0,69.0
 2026-11-17,CSUN,Troy,Away,74.0,84.0
+2026-11-20,CSUN,Delaware,Home,92.0,97.0
+2026-11-25,CSUN,Weber St.,Away,89.0,67.0
+2026-11-25,CWRU,Cleveland St.,Away,46.0,76.0
 2026-11-02,Cal Poly,Cal St. San Marcos,Home,78.0,62.0
 2026-11-05,Cal Poly,Arizona,Away,84.0,104.0
 2026-11-11,Cal Poly,Grand Canyon,Away,71.0,99.0
 2026-11-13,Cal Poly,Idaho,Away,83.0,74.0
 2026-11-15,Cal Poly,Montana St.,Away,52.0,77.0
+2026-11-21,Cal Poly,Northern Ariz.,Home,89.0,88.0
+2026-11-28,Cal Poly Humboldt,Nevada,Away,51.0,87.0
 2026-11-03,Cal St. Fullerton,San Diego St.,Away,78.0,102.0
 2026-11-07,Cal St. Fullerton,South Dakota,Away,87.0,85.0
 2026-11-12,Cal St. Fullerton,Lincoln (CA),Home,101.0,71.0
+2026-11-18,Cal St. Fullerton,UCLA,Away,71.0,75.0
+2026-11-22,Cal St. Fullerton,Portland St.,Away,92.0,75.0
+2026-11-28,Cal St. Fullerton,Weber St.,Home,102.0,92.0
 2026-11-02,Cal St. San Marcos,Cal Poly,Away,62.0,78.0
 2026-11-02,California,Adams St.,Home,115.0,86.0
 2026-11-04,California,Radford,Home,84.0,70.0
 2026-11-08,California,Houston,Away,68.0,86.0
 2026-11-11,California,Southern California,Home,65.0,77.0
 2026-11-14,California,Utah Tech,Home,79.0,73.0
+2026-11-19,California,East Texas A&M,Home,86.0,54.0
+2026-11-23,California,Alabama St.,Home,96.0,54.0
+2026-11-28,California,Minnesota,Away,66.0,54.0
+2026-12-02,California,Utah,Away,78.0,74.0
 2026-11-03,California Baptist,North Florida,Home,63.0,71.0
 2026-11-06,California Baptist,Oregon St.,Away,68.0,96.0
 2026-11-11,California Baptist,Chicago St.,Home,62.0,81.0
 2026-11-13,California Baptist,Ark.-Pine Bluff,Home,74.0,60.0
 2026-11-17,California Baptist,Seattle U,Home,54.0,83.0
+2026-11-21,California Baptist,LMU (CA),Home,73.0,80.0
+2026-11-22,California Baptist,Portland,Home,79.0,71.0
 2026-11-05,Calumet Col.,Air Force,Away,58.0,107.0
 2026-11-16,Calumet Col.,Valparaiso,Away,35.0,106.0
+2026-11-21,Calumet Col.,Purdue Fort Wayne,Away,53.0,99.0
 2026-11-02,Cameron,Tarleton St.,Away,60.0,86.0
 2026-11-02,Campbell,NC State,Away,64.0,83.0
 2026-11-08,Campbell,Western Mich.,Away,71.0,87.0
 2026-11-11,Campbell,ETSU,Away,53.0,68.0
 2026-11-14,Campbell,USC Upstate,Home,93.0,77.0
+2026-11-18,Campbell,Oklahoma,Away,78.0,87.0
+2026-11-20,Campbell,Kansas St.,Away,80.0,70.0
+2026-11-24,Campbell,Coastal Carolina,Away,70.0,66.0
+2026-12-02,Campbell,Longwood,Away,76.0,79.0
 2026-11-11,Campbellsville,Western Ky.,Away,51.0,78.0
 2026-11-02,Canisius,Penn St.,Away,57.0,97.0
 2026-11-07,Canisius,St. Bonaventure,Home,49.0,88.0
 2026-11-09,Canisius,Hiram,Home,117.0,60.0
 2026-11-12,Canisius,Brown,Away,86.0,81.0
 2026-11-15,Canisius,Buffalo,Away,55.0,79.0
+2026-11-20,Canisius,Mercyhurst,Home,63.0,56.0
+2026-11-21,Canisius,UAlbany,Home,91.0,81.0
+2026-11-22,Canisius,Western Ill.,Home,46.0,66.0
+2026-11-29,Canisius,UIC,Away,66.0,83.0
 2026-11-15,Capital,Robert Morris,Away,45.0,94.0
 2026-11-02,Carnegie Mellon,Princeton,Away,46.0,78.0
+2026-11-24,Carolina Christian,Presbyterian,Away,46.0,123.0
+2026-11-23,CarolinaU,N.C. Central,Away,46.0,105.0
+2026-12-01,CarolinaU,App State,Away,47.0,98.0
+2026-11-23,Carroll (MT),Montana,Away,54.0,82.0
 2026-11-11,Centenary (LA),Lamar University,Away,57.0,122.0
 2026-11-04,Central (IA),Drake,Away,48.0,101.0
 2026-11-02,Central Ark.,Oral Roberts,Home,85.0,55.0
@@ -240,37 +433,65 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-10,Central Ark.,Ecclesia,Home,127.0,54.0
 2026-11-13,Central Ark.,Arkansas,Away,66.0,79.0
 2026-11-16,Central Ark.,Oklahoma St.,Away,66.0,99.0
+2026-11-21,Central Ark.,Jacksonville,Away,82.0,67.0
+2026-11-23,Central Ark.,North Florida,Away,80.0,66.0
+2026-11-28,Central Ark.,Southwestern Christ.,Home,120.0,68.0
+2026-12-02,Central Ark.,Houston,Away,38.0,77.0
+2026-11-20,Central Baptist,UIW,Away,71.0,120.0
 2026-11-05,Central Chris. Bible,Lindenwood,Away,46.0,120.0
 2026-11-02,Central Conn. St.,Temple,Away,56.0,68.0
 2026-11-05,Central Conn. St.,Syracuse,Away,49.0,102.0
 2026-11-08,Central Conn. St.,Dartmouth,Away,78.0,71.0
 2026-11-12,Central Conn. St.,Sacred Heart,Away,79.0,75.0
 2026-11-15,Central Conn. St.,Quinnipiac,Home,72.0,67.0
+2026-11-17,Central Conn. St.,VTSU Lyndon,Home,98.0,55.0
+2026-11-28,Central Conn. St.,Navy,Away,49.0,50.0
+2026-11-29,Central Conn. St.,Fairfield,Away,46.0,71.0
 2026-11-02,Central Mich.,ULM,Away,83.0,78.0
 2026-11-06,Central Mich.,Alma,Home,93.0,50.0
 2026-11-10,Central Mich.,Youngstown St.,Home,91.0,78.0
 2026-11-14,Central Mich.,Northern Ky.,Away,68.0,57.0
 2026-11-17,Central Mich.,Dayton,Away,63.0,88.0
+2026-11-20,Central Mich.,Pittsburgh,Away,82.0,104.0
+2026-11-24,Central Mich.,Notre Dame,Away,70.0,88.0
+2026-12-02,Central Mich.,Miami (OH),Away,83.0,93.0
 2026-11-08,Central Penn,Navy,Away,46.0,102.0
+2026-11-30,Central Penn,Coppin St.,Away,27.0,106.0
 2026-11-05,Central St. (OH),Illinois St.,Away,55.0,100.0
 2026-11-07,Central St. (OH),Duquesne,Away,58.0,68.0
 2026-11-05,Centre,Belmont,Away,45.0,75.0
 2026-11-04,Champion Chris.,ULM,Away,55.0,99.0
 2026-11-13,Champion Chris.,UT Martin,Away,57.0,86.0
+2026-11-30,Champion Chris.,McNeese,Away,64.0,86.0
+2026-12-01,Champion Chris.,Southern U.,Away,57.0,109.0
 2026-11-03,Chapman,UC Irvine,Away,66.0,92.0
 2026-11-02,Charleston So.,South Fla.,Away,71.0,98.0
 2026-11-05,Charleston So.,Columbia Int'l,Home,86.0,49.0
 2026-11-10,Charleston So.,Wake Forest,Away,64.0,82.0
 2026-11-14,Charleston So.,West Ga.,Home,92.0,68.0
+2026-11-18,Charleston So.,Wofford,Home,77.0,79.0
+2026-11-21,Charleston So.,Mercer,Away,64.0,69.0
+2026-11-24,Charleston So.,James Madison,Away,58.0,82.0
+2026-11-27,Charleston So.,ETSU,Away,76.0,67.0
+2026-11-28,Charleston So.,Morehead St.,Home,88.0,86.0
 2026-11-02,Charlotte,Indiana St.,Away,78.0,70.0
 2026-11-05,Charlotte,Georgia St.,Home,77.0,67.0
 2026-11-09,Charlotte,Seton Hall,Away,62.0,68.0
 2026-11-13,Charlotte,App State,Home,60.0,66.0
 2026-11-17,Charlotte,Davidson,Away,73.0,66.0
+2026-11-23,Charlotte,FGCU,Away,71.0,58.0
+2026-11-25,Charlotte,UNI,Home,85.0,72.0
+2026-11-29,Charlotte,Western Caro.,Home,84.0,77.0
+2026-12-02,Charlotte,Col. of Charleston,Home,75.0,65.0
 2026-11-02,Chattanooga,Louisville,Away,70.0,84.0
 2026-11-05,Chattanooga,Penn St.,Away,93.0,97.0
 2026-11-09,Chattanooga,Covenant,Home,97.0,67.0
 2026-11-13,Chattanooga,Elon,Away,77.0,70.0
+2026-11-18,Chattanooga,Winthrop,Away,90.0,79.0
+2026-11-21,Chattanooga,Radford,Home,65.0,73.0
+2026-11-24,Chattanooga,Delaware St.,Home,79.0,66.0
+2026-11-28,Chattanooga,Troy,Home,80.0,62.0
+2026-12-01,Chattanooga,Alabama A&M,Home,74.0,85.0
 2026-11-02,Cheyney,Morgan St.,Away,52.0,103.0
 2026-11-07,Cheyney,UMES,Away,55.0,81.0
 2026-11-09,Cheyney,Coppin St.,Away,53.0,90.0
@@ -282,52 +503,97 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,Chicago St.,California Baptist,Away,81.0,62.0
 2026-11-13,Chicago St.,San Diego,Away,67.0,87.0
 2026-11-15,Chicago St.,LMU (CA),Away,49.0,86.0
+2026-11-18,Chicago St.,UIC,Away,52.0,60.0
+2026-11-22,Chicago St.,Marquette,Away,62.0,106.0
+2026-11-28,Chicago St.,Bradley,Away,57.0,49.0
+2026-11-30,Chicago St.,Evansville,Away,81.0,85.0
 2026-11-04,Christendom,App State,Away,43.0,108.0
 2026-11-02,Cincinnati,American,Home,79.0,53.0
 2026-11-05,Cincinnati,Green Bay,Home,81.0,64.0
 2026-11-09,Cincinnati,Minnesota,Home,61.0,63.0
 2026-11-14,Cincinnati,Dayton,Away,95.0,72.0
+2026-11-18,Cincinnati,Youngstown St.,Home,91.0,54.0
+2026-11-22,Cincinnati,UMass Lowell,Home,78.0,68.0
+2026-11-26,Cincinnati,Georgia,Home,83.0,81.0
+2026-11-27,Cincinnati,Boston College,Away,70.0,59.0
+2026-12-02,Cincinnati,Monmouth,Home,75.0,53.0
 2026-11-11,Clarke,NIU,Away,43.0,82.0
+2026-11-27,Clarke,South Dakota,Away,47.0,99.0
 2026-11-02,Clemson,Stetson,Home,85.0,72.0
 2026-11-06,Clemson,American,Home,82.0,73.0
 2026-11-09,Clemson,North Dakota,Home,92.0,77.0
 2026-11-13,Clemson,Georgetown,Home,78.0,85.0
 2026-11-16,Clemson,The Citadel,Home,87.0,51.0
+2026-11-23,Clemson,Ole Miss,Home,62.0,82.0
+2026-11-24,Clemson,Washington,Away,63.0,64.0
+2026-11-26,Clemson,Colorado St.,Away,75.0,77.0
+2026-12-01,Clemson,Auburn,Home,51.0,76.0
 2026-11-03,Cleveland St.,Missouri,Away,50.0,111.0
 2026-11-06,Cleveland St.,Mich.-Dearborn,Home,103.0,79.0
 2026-11-09,Cleveland St.,Bowling Green,Away,79.0,95.0
 2026-11-13,Cleveland St.,West Florida,Home,69.0,67.0
 2026-11-15,Cleveland St.,Alabama A&M,Away,74.0,73.0
 2026-11-17,Cleveland St.,Xavier,Away,67.0,75.0
+2026-11-21,Cleveland St.,Kent St.,Home,62.0,69.0
+2026-11-25,Cleveland St.,CWRU,Home,76.0,46.0
+2026-11-21,Clinton,Furman,Away,69.0,108.0
+2026-11-28,Clinton,Winthrop,Away,68.0,107.0
 2026-11-02,Coast Guard,Sacred Heart,Away,44.0,111.0
 2026-11-02,Coastal Carolina,Eastern Mich.,Home,70.0,71.0
 2026-11-05,Coastal Carolina,Duke,Away,52.0,113.0
 2026-11-09,Coastal Carolina,USC Upstate,Home,65.0,56.0
 2026-11-12,Coastal Carolina,Virginia-Lynchburg,Home,103.0,54.0
 2026-11-15,Coastal Carolina,Wisconsin,Away,81.0,89.0
+2026-11-20,Coastal Carolina,Tennessee,Away,51.0,78.0
+2026-11-24,Coastal Carolina,Campbell,Home,66.0,70.0
+2026-11-28,Coastal Carolina,Western Ill.,Home,60.0,57.0
+2026-12-02,Coastal Carolina,Queens (NC),Away,62.0,86.0
 2026-11-14,Coastal Ga.,Fla. Atlantic,Away,63.0,78.0
 2026-11-02,Col. of Charleston,Southern Wesleyan,Home,111.0,55.0
 2026-11-06,Col. of Charleston,Newberry,Home,112.0,66.0
 2026-11-11,Col. of Charleston,Temple,Away,91.0,81.0
 2026-11-15,Col. of Charleston,South Carolina St.,Home,90.0,66.0
+2026-11-19,Col. of Charleston,Drake,Away,70.0,86.0
+2026-11-24,Col. of Charleston,UTEP,Home,69.0,80.0
+2026-11-25,Col. of Charleston,Kennesaw St.,Home,91.0,77.0
+2026-11-29,Col. of Charleston,Howard,Home,86.0,78.0
+2026-12-02,Col. of Charleston,Charlotte,Away,65.0,75.0
 2026-11-02,Colgate,Washington,Away,74.0,90.0
 2026-11-07,Colgate,Drexel,Away,74.0,77.0
 2026-11-11,Colgate,St. John's (NY),Away,59.0,90.0
 2026-11-15,Colgate,Delaware,Away,58.0,64.0
+2026-11-18,Colgate,Utica,Home,109.0,50.0
+2026-11-21,Colgate,Penn St.-Behrend,Home,87.0,55.0
+2026-11-27,Colgate,Hofstra,Away,75.0,49.0
+2026-11-28,Colgate,Vermont,Home,63.0,58.0
+2026-11-29,Colgate,Merrimack,Away,61.0,54.0
 2026-11-02,Colorado,Abilene Christian,Home,94.0,59.0
 2026-11-07,Colorado,San Diego St.,Away,66.0,77.0
 2026-11-10,Colorado,San Diego,Home,83.0,75.0
 2026-11-14,Colorado,Providence,Away,53.0,67.0
+2026-11-18,Colorado,Portland,Home,74.0,77.0
+2026-11-25,Colorado,Grand Canyon,Home,73.0,79.0
+2026-11-25,Colorado,Stanford,Away,70.0,65.0
+2026-12-01,Colorado,UTEP,Home,88.0,56.0
 2026-11-02,Colorado Col.,Northern Colo.,Away,64.0,117.0
 2026-11-02,Colorado St.,Montana St.,Home,84.0,74.0
 2026-11-06,Colorado St.,Idaho,Home,78.0,67.0
 2026-11-11,Colorado St.,Portland St.,Home,87.0,71.0
 2026-11-14,Colorado St.,Loyola Chicago,Home,58.0,73.0
+2026-11-18,Colorado St.,North Dakota St.,Home,71.0,64.0
+2026-11-23,Colorado St.,Arizona,Away,83.0,96.0
+2026-11-24,Colorado St.,VCU,Home,81.0,84.0
+2026-11-26,Colorado St.,Clemson,Home,77.0,75.0
 2026-11-02,Columbia,Elon,Home,71.0,84.0
 2026-11-05,Columbia,Old Westbury,Home,120.0,58.0
 2026-11-09,Columbia,Stonehill,Home,75.0,55.0
 2026-11-13,Columbia,Bucknell,Away,77.0,59.0
 2026-11-16,Columbia,Northwestern,Away,75.0,53.0
+2026-11-21,Columbia,Boston U.,Away,80.0,71.0
+2026-11-25,Columbia,Saint Peter's,Home,65.0,44.0
+2026-11-28,Columbia,North Florida,Home,89.0,93.0
+2026-12-01,Columbia,St. John's (NY),Away,57.0,92.0
+2026-11-18,Columbia (SC),West Ga.,Away,50.0,85.0
 2026-11-05,Columbia Int'l,Charleston So.,Away,49.0,86.0
 2026-11-04,Concordia Chicago,SIUE,Away,61.0,85.0
 2026-11-03,Coppin St.,Virginia Tech,Away,54.0,88.0
@@ -335,18 +601,32 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-09,Coppin St.,Cheyney,Home,90.0,53.0
 2026-11-12,Coppin St.,Bradley,Home,54.0,56.0
 2026-11-14,Coppin St.,South Fla.,Away,63.0,73.0
+2026-11-18,Coppin St.,La Salle,Away,61.0,88.0
+2026-11-21,Coppin St.,Georgetown,Away,60.0,84.0
+2026-11-24,Coppin St.,Villanova,Away,52.0,70.0
+2026-11-30,Coppin St.,Central Penn,Home,106.0,27.0
 2026-11-13,Corban,Eastern Wash.,Away,68.0,102.0
 2026-11-02,Cornell,Pepperdine,Home,86.0,85.0
 2026-11-05,Cornell,Lehigh,Away,64.0,71.0
 2026-11-08,Cornell,Keuka,Home,99.0,59.0
 2026-11-11,Cornell,St. Bonaventure,Away,64.0,88.0
+2026-11-18,Cornell,Syracuse,Away,82.0,91.0
+2026-11-21,Cornell,Morgan St.,Away,84.0,63.0
+2026-11-24,Cornell,Bucknell,Home,92.0,71.0
+2026-11-28,Cornell,St. Lawrence,Home,82.0,49.0
 2026-11-03,Cornell College,UNI,Away,70.0,106.0
 2026-11-09,Covenant,Chattanooga,Away,67.0,97.0
 2026-11-02,Creighton,Kansas City,Home,76.0,61.0
 2026-11-05,Creighton,Le Moyne,Home,83.0,55.0
 2026-11-10,Creighton,Kansas St.,Away,82.0,89.0
 2026-11-15,Creighton,Iowa,Away,70.0,69.0
+2026-11-18,Creighton,Bethune-Cookman,Home,88.0,65.0
+2026-11-24,Creighton,Michigan,Away,99.0,73.0
+2026-11-26,Creighton,TCU,Home,95.0,87.0
+2026-11-27,Creighton,Gonzaga,Away,97.0,89.0
+2026-11-28,Creighton,Louisville,Home,69.0,96.0
 2026-11-02,Curry,Stonehill,Away,56.0,84.0
+2026-11-28,Dallas,Abilene Christian,Away,62.0,106.0
 2026-11-02,Dallas Christian,Rice,Away,55.0,100.0
 2026-11-10,Dallas Christian,A&M-Corpus Christi,Away,58.0,102.0
 2026-11-16,Dallas Christian,ULM,Away,81.0,118.0
@@ -356,73 +636,134 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,Dartmouth,UAlbany,Away,85.0,76.0
 2026-11-15,Dartmouth,Boston U.,Away,75.0,90.0
 2026-11-17,Dartmouth,Me.-Augusta,Home,117.0,67.0
+2026-11-25,Dartmouth,Holy Cross,Home,65.0,67.0
+2026-11-29,Dartmouth,App State,Away,84.0,85.0
+2026-12-02,Dartmouth,Davidson,Away,59.0,74.0
 2026-11-02,Davidson,Washington St.,Away,76.0,61.0
 2026-11-07,Davidson,Mercer,Home,88.0,76.0
 2026-11-10,Davidson,Bradley,Home,62.0,45.0
 2026-11-14,Davidson,Howard,Home,58.0,64.0
 2026-11-17,Davidson,Charlotte,Home,66.0,73.0
+2026-11-23,Davidson,UNI,Home,79.0,48.0
+2026-11-25,Davidson,Tulane,Home,74.0,47.0
+2026-11-29,Davidson,Fla. Atlantic,Away,78.0,72.0
+2026-12-02,Davidson,Dartmouth,Home,74.0,59.0
 2026-11-02,Dayton,NJIT,Home,89.0,58.0
 2026-11-07,Dayton,NIU,Home,76.0,81.0
 2026-11-10,Dayton,Siena,Home,89.0,99.0
 2026-11-14,Dayton,Cincinnati,Home,72.0,95.0
 2026-11-17,Dayton,Central Mich.,Home,88.0,63.0
+2026-11-20,Dayton,Utah,Away,63.0,46.0
+2026-11-22,Dayton,Northwestern,Away,55.0,79.0
+2026-11-29,Dayton,Memphis,Home,78.0,70.0
+2026-12-02,Dayton,Loyola Maryland,Home,87.0,43.0
 2026-11-02,DePaul,West Ga.,Home,75.0,58.0
 2026-11-05,DePaul,South Fla.,Home,82.0,80.0
 2026-11-09,DePaul,Alabama A&M,Home,84.0,47.0
 2026-11-13,DePaul,Northwestern,Away,67.0,47.0
 2026-11-17,DePaul,UMES,Home,83.0,39.0
+2026-11-24,DePaul,Purdue,Away,65.0,56.0
+2026-11-26,DePaul,Pittsburgh,Away,64.0,71.0
 2026-11-16,DeSales,Penn,Away,53.0,75.0
+2026-11-18,Defiance,Miami (OH),Away,69.0,91.0
 2026-11-02,Delaware,Notre Dame (MD),Home,105.0,44.0
 2026-11-06,Delaware,Wisconsin,Away,64.0,73.0
 2026-11-11,Delaware,James Madison,Home,61.0,71.0
 2026-11-15,Delaware,Colgate,Home,64.0,58.0
 2026-11-17,Delaware,Wilson,Home,93.0,47.0
+2026-11-20,Delaware,CSUN,Away,97.0,92.0
+2026-11-22,Delaware,UCLA,Away,48.0,85.0
+2026-11-28,Delaware,Stony Brook,Away,69.0,74.0
+2026-12-02,Delaware,Bucknell,Home,79.0,54.0
 2026-11-02,Delaware St.,Saint Vincent,Home,86.0,52.0
 2026-11-05,Delaware St.,Navy,Away,60.0,66.0
 2026-11-10,Delaware St.,Georgetown,Away,78.0,83.0
 2026-11-14,Delaware St.,East Carolina,Away,48.0,72.0
 2026-11-17,Delaware St.,Cheyney,Home,90.0,70.0
+2026-11-20,Delaware St.,Niagara,Home,101.0,103.0
+2026-11-24,Delaware St.,Chattanooga,Away,66.0,79.0
+2026-11-28,Delaware St.,N.C. A&T,Away,61.0,72.0
+2026-12-01,Delaware St.,New Haven,Home,72.0,68.0
 2026-11-02,Denver,Wisconsin,Away,68.0,75.0
 2026-11-07,Denver,UC Riverside,Away,60.0,64.0
 2026-11-14,Denver,Wyoming,Home,53.0,76.0
 2026-11-16,Denver,UCCS,Home,101.0,63.0
+2026-11-21,Denver,Eastern Mich.,Away,68.0,70.0
+2026-11-23,Denver,Kansas,Away,67.0,84.0
+2026-11-28,Denver,New Mexico St.,Away,54.0,65.0
+2026-12-01,Denver,Air Force,Away,87.0,75.0
 2026-11-02,Detroit Mercy,Wayne St. (MI),Home,75.0,82.0
 2026-11-06,Detroit Mercy,Marquette,Away,32.0,93.0
 2026-11-10,Detroit Mercy,Xavier,Away,55.0,100.0
 2026-11-14,Detroit Mercy,Toledo,Home,72.0,85.0
+2026-11-18,Detroit Mercy,Eastern Mich.,Away,62.0,99.0
+2026-11-21,Detroit Mercy,Michigan St.,Away,70.0,91.0
+2026-11-24,Detroit Mercy,North Dakota,Home,67.0,77.0
+2026-11-25,Detroit Mercy,Northern Colo.,Home,83.0,93.0
+2026-12-02,Detroit Mercy,Purdue Fort Wayne,Away,65.0,58.0
+2026-11-23,Dickinson St.,Idaho,Away,47.0,88.0
 2026-11-14,Dillard,Arkansas St.,Away,65.0,99.0
 2026-11-15,Doane,South Dakota,Away,57.0,81.0
 2026-11-04,Drake,Central (IA),Home,101.0,48.0
 2026-11-08,Drake,Southern U.,Home,75.0,68.0
 2026-11-13,Drake,South Dakota,Home,81.0,72.0
 2026-11-16,Drake,Tarleton St.,Home,79.0,83.0
+2026-11-19,Drake,Col. of Charleston,Home,86.0,70.0
+2026-11-21,Drake,Missouri St.,Away,65.0,67.0
+2026-11-27,Drake,Boise St.,Away,71.0,88.0
+2026-11-28,Drake,North Dakota St.,Away,82.0,70.0
+2026-11-29,Drake,North Texas,Home,47.0,62.0
 2026-11-03,Drexel,Virginia,Away,60.0,89.0
 2026-11-07,Drexel,Colgate,Home,77.0,74.0
 2026-11-11,Drexel,American,Home,64.0,66.0
 2026-11-14,Drexel,Maine,Away,66.0,64.0
+2026-11-20,Drexel,Saint Joseph's,Home,75.0,64.0
+2026-11-24,Drexel,Penn,Away,74.0,89.0
+2026-11-28,Drexel,Mount St. Mary's,Away,70.0,60.0
+2026-12-01,Drexel,Old Dominion,Away,55.0,65.0
 2026-11-02,Duke,Army West Point,Home,84.0,50.0
 2026-11-05,Duke,Coastal Carolina,Home,113.0,52.0
 2026-11-10,Duke,Michigan St.,Home,73.0,79.0
 2026-11-13,Duke,SIUE,Home,90.0,47.0
 2026-11-17,Duke,Illinois,Home,78.0,99.0
+2026-11-21,Duke,Washington St.,Home,78.0,74.0
+2026-11-25,Duke,UConn,Away,77.0,63.0
+2026-12-01,Duke,Florida,Away,74.0,63.0
 2026-11-03,Duquesne,Purdue Fort Wayne,Home,78.0,71.0
 2026-11-07,Duquesne,Central St. (OH),Home,68.0,58.0
 2026-11-10,Duquesne,Washington St.,Home,72.0,71.0
 2026-11-14,Duquesne,Binghamton,Home,71.0,58.0
+2026-11-18,Duquesne,Howard,Home,74.0,68.0
+2026-11-22,Duquesne,Wyoming,Home,61.0,79.0
+2026-11-24,Duquesne,High Point,Away,70.0,75.0
+2026-11-28,Duquesne,South Carolina St.,Home,79.0,53.0
 2026-11-02,ETSU,Arizona St.,Away,65.0,75.0
 2026-11-06,ETSU,NC State,Away,63.0,77.0
 2026-11-11,ETSU,Campbell,Home,68.0,53.0
 2026-11-17,ETSU,Marshall,Away,55.0,67.0
+2026-11-21,ETSU,Longwood,Home,74.0,68.0
+2026-11-23,ETSU,Kentucky St.,Home,108.0,56.0
+2026-11-27,ETSU,Charleston So.,Home,67.0,76.0
+2026-11-29,ETSU,Morehead St.,Home,81.0,77.0
+2026-12-01,ETSU,Virginia-Lynchburg,Home,108.0,66.0
 2026-11-14,Earlham,Indiana St.,Away,37.0,109.0
 2026-11-02,East Carolina,USC Upstate,Home,83.0,70.0
 2026-11-07,East Carolina,UNCW,Home,75.0,78.0
 2026-11-11,East Carolina,N.C. A&T,Home,72.0,67.0
 2026-11-14,East Carolina,Delaware St.,Home,72.0,48.0
+2026-11-20,East Carolina,Utah Valley,Away,79.0,90.0
+2026-11-21,East Carolina,Southern Ill.,Home,69.0,85.0
+2026-11-23,East Carolina,Indiana St.,Home,76.0,77.0
+2026-11-27,East Carolina,N.C. Wesleyan,Home,92.0,43.0
+2026-12-01,East Carolina,Richmond,Home,79.0,87.0
 2026-11-02,East Texas A&M,Oklahoma,Away,68.0,64.0
 2026-11-05,East Texas A&M,Rice,Away,72.0,71.0
 2026-11-11,East Texas A&M,FDU,Home,76.0,80.0
 2026-11-13,East Texas A&M,Portland,Away,94.0,88.0
 2026-11-16,East Texas A&M,Oregon St.,Away,71.0,109.0
+2026-11-19,East Texas A&M,California,Away,54.0,86.0
+2026-11-24,East Texas A&M,Arlington Baptist,Home,79.0,51.0
+2026-11-28,East Texas A&M,Marshall,Away,59.0,88.0
 2026-11-05,East-West U.,Tennessee St.,Away,61.0,127.0
 2026-11-07,East-West U.,Lindenwood,Away,44.0,115.0
 2026-11-02,Eastern Ill.,Indiana,Away,57.0,91.0
@@ -431,55 +772,100 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,Eastern Ill.,Blackburn,Home,102.0,44.0
 2026-11-15,Eastern Ill.,Purdue Fort Wayne,Home,74.0,86.0
 2026-11-17,Eastern Ill.,Vanderbilt,Away,50.0,96.0
+2026-11-20,Eastern Ill.,Illinois,Away,52.0,114.0
+2026-11-23,Eastern Ill.,Ind.-South Bend,Home,83.0,66.0
+2026-11-28,Eastern Ill.,NIU,Home,68.0,72.0
+2026-12-02,Eastern Ill.,Illinois St.,Home,57.0,74.0
 2026-11-02,Eastern Ky.,Ky. Christian,Home,105.0,54.0
 2026-11-06,Eastern Ky.,Midway,Home,106.0,68.0
 2026-11-10,Eastern Ky.,Georgia Tech,Away,71.0,85.0
 2026-11-13,Eastern Ky.,Kentucky St.,Home,106.0,59.0
 2026-11-16,Eastern Ky.,Kent St.,Away,65.0,49.0
+2026-11-20,Eastern Ky.,Bellarmine,Home,76.0,79.0
+2026-11-22,Eastern Ky.,Alice Lloyd,Home,114.0,85.0
+2026-11-25,Eastern Ky.,Miami (OH),Away,72.0,85.0
+2026-11-28,Eastern Ky.,Tennessee Tech,Home,70.0,95.0
+2026-12-02,Eastern Ky.,UT Martin,Home,67.0,72.0
 2026-11-02,Eastern Mich.,Coastal Carolina,Away,71.0,70.0
 2026-11-06,Eastern Mich.,Xavier,Away,53.0,76.0
 2026-11-11,Eastern Mich.,Great Lake Christian,Home,108.0,44.0
+2026-11-18,Eastern Mich.,Detroit Mercy,Home,99.0,62.0
+2026-11-21,Eastern Mich.,Denver,Home,70.0,68.0
+2026-11-24,Eastern Mich.,Kennesaw St.,Away,60.0,56.0
+2026-11-25,Eastern Mich.,UTEP,Away,54.0,72.0
+2026-12-02,Eastern Mich.,Massachusetts,Home,68.0,64.0
+2026-12-02,Eastern Ore.,Gonzaga,Away,70.0,113.0
 2026-11-02,Eastern Wash.,Stanford,Away,65.0,74.0
 2026-11-06,Eastern Wash.,Oregon,Away,71.0,98.0
 2026-11-09,Eastern Wash.,Oregon St.,Away,84.0,94.0
 2026-11-13,Eastern Wash.,Corban,Home,102.0,68.0
 2026-11-17,Eastern Wash.,Utah,Away,71.0,67.0
+2026-11-23,Eastern Wash.,UNLV,Away,61.0,82.0
+2026-11-25,Eastern Wash.,LMU (CA),Away,72.0,81.0
+2026-11-29,Eastern Wash.,Wyoming,Away,45.0,88.0
 2026-11-10,Ecclesia,Central Ark.,Away,54.0,127.0
 2026-11-15,Ecclesia,UT Martin,Away,44.0,128.0
+2026-11-23,Ecclesia,Grambling,Away,45.0,126.0
+2026-12-01,Ecclesia,Northwestern St.,Away,54.0,126.0
 2026-11-09,Elmira,Le Moyne,Away,39.0,109.0
 2026-11-02,Elon,Columbia,Away,84.0,71.0
 2026-11-06,Elon,UNC Greensboro,Home,74.0,65.0
 2026-11-10,Elon,George Washington,Away,50.0,69.0
 2026-11-13,Elon,Chattanooga,Home,70.0,77.0
+2026-11-18,Elon,South Carolina,Away,72.0,80.0
+2026-11-21,Elon,Morehead St.,Home,84.0,61.0
+2026-11-24,Elon,Furman,Away,60.0,82.0
+2026-11-28,Elon,NC State,Away,72.0,96.0
 2026-11-17,Embry-Riddle (AZ),Northern Ariz.,Away,59.0,72.0
+2026-11-24,Emerson,Quinnipiac,Away,57.0,85.0
 2026-11-15,Emmanuel (MA),Yale,Away,58.0,103.0
 2026-11-04,Erskine,UNC Asheville,Away,74.0,101.0
 2026-11-06,Erskine,The Citadel,Away,57.0,100.0
 2026-11-11,Erskine,Gardner-Webb,Away,66.0,88.0
 2026-11-02,Eureka,SIUE,Away,39.0,91.0
+2026-11-19,Eureka,Illinois St.,Away,48.0,123.0
 2026-11-02,Evansville,Ind.-Kokomo,Home,80.0,70.0
 2026-11-07,Evansville,Southern Ind.,Home,78.0,76.0
 2026-11-10,Evansville,Middle Tenn.,Away,68.0,73.0
 2026-11-14,Evansville,Miami (OH),Home,78.0,86.0
 2026-11-17,Evansville,Le Moyne,Home,79.0,65.0
+2026-11-22,Evansville,Memphis,Away,62.0,82.0
+2026-11-24,Evansville,Missouri,Away,67.0,78.0
+2026-11-30,Evansville,Chicago St.,Home,85.0,81.0
 2026-11-02,FDU,Illinois,Away,45.0,120.0
 2026-11-04,FDU,Butler,Away,65.0,99.0
 2026-11-07,FDU,CCNY,Home,93.0,56.0
 2026-11-11,FDU,East Texas A&M,Away,80.0,76.0
 2026-11-13,FDU,Oklahoma,Away,58.0,74.0
+2026-11-18,FDU,NJIT,Home,78.0,66.0
+2026-11-23,FDU,Iona,Away,49.0,46.0
+2026-11-25,FDU,VTSU Randolph,Home,123.0,48.0
+2026-11-30,FDU,Binghamton,Home,76.0,70.0
 2026-11-02,FGCU,UCF,Away,95.0,96.0
 2026-11-06,FGCU,New College (FL),Home,89.0,67.0
 2026-11-09,FGCU,Georgia,Away,72.0,80.0
 2026-11-13,FGCU,FIU,Home,80.0,89.0
 2026-11-15,FGCU,Abraham Baldwin,Home,99.0,31.0
+2026-11-18,FGCU,Fla. Atlantic,Away,76.0,86.0
+2026-11-23,FGCU,Charlotte,Home,58.0,71.0
+2026-11-25,FGCU,Georgia St.,Home,77.0,72.0
+2026-11-29,FGCU,LSU New Orleans,Away,95.0,86.0
 2026-11-02,FIU,New College (FL),Home,101.0,58.0
 2026-11-06,FIU,West Florida,Home,85.0,75.0
 2026-11-13,FIU,FGCU,Away,89.0,80.0
 2026-11-17,FIU,UAB,Away,82.0,94.0
+2026-11-23,FIU,Long Beach St.,Home,79.0,75.0
+2026-11-24,FIU,Southern Utah,Home,81.0,66.0
+2026-11-25,FIU,Arkansas St.,Home,88.0,92.0
+2026-12-02,FIU,Fla. Atlantic,Home,83.0,97.0
 2026-11-05,Fairfield,Vermont,Home,67.0,79.0
 2026-11-08,Fairfield,Bryant,Away,68.0,59.0
 2026-11-10,Fairfield,Wisconsin,Away,42.0,89.0
 2026-11-14,Fairfield,NJIT,Home,63.0,60.0
+2026-11-18,Fairfield,St. Joseph's (Brkln),Home,93.0,62.0
+2026-11-22,Fairfield,LIU,Away,74.0,71.0
+2026-11-27,Fairfield,Navy,Home,75.0,59.0
+2026-11-29,Fairfield,Central Conn. St.,Home,71.0,46.0
 2026-11-16,Ferrum,George Washington,Away,57.0,94.0
 2026-11-02,Fisk,Middle Tenn.,Away,73.0,117.0
 2026-11-09,Fisk,Tennessee St.,Away,73.0,123.0
@@ -488,94 +874,176 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-06,Fla. Atlantic,Wright St.,Away,71.0,97.0
 2026-11-11,Fla. Atlantic,William & Mary,Home,95.0,90.0
 2026-11-14,Fla. Atlantic,Coastal Ga.,Home,78.0,63.0
+2026-11-18,Fla. Atlantic,FGCU,Home,86.0,76.0
+2026-11-24,Fla. Atlantic,Mercer,Home,95.0,84.0
+2026-11-29,Fla. Atlantic,Davidson,Home,72.0,78.0
+2026-12-02,Fla. Atlantic,FIU,Away,97.0,83.0
 2026-11-16,Fla. Memorial,Stetson,Away,56.0,91.0
 2026-11-02,Florida,Miami (FL),Home,77.0,67.0
 2026-11-05,Florida,Jacksonville,Home,88.0,57.0
 2026-11-10,Florida,Florida St.,Away,81.0,72.0
 2026-11-13,Florida,Merrimack,Home,83.0,54.0
 2026-11-17,Florida,Notre Dame,Home,86.0,78.0
+2026-11-18,Florida,Houston,Home,76.0,86.0
+2026-11-19,Florida,West Virginia,Away,85.0,72.0
+2026-11-24,Florida,Milwaukee,Home,76.0,67.0
+2026-12-01,Florida,Duke,Home,63.0,74.0
 2026-11-02,Florida A&M,Florida St.,Home,69.0,113.0
 2026-11-05,Florida A&M,Fort Valley St.,Home,70.0,75.0
 2026-11-09,Florida A&M,UAB,Away,64.0,92.0
 2026-11-11,Florida A&M,Kansas City,Home,65.0,87.0
 2026-11-16,Florida A&M,UTEP,Away,46.0,79.0
+2026-11-18,Florida A&M,UTSA,Away,78.0,98.0
+2026-11-24,Florida A&M,South Alabama,Away,49.0,74.0
+2026-11-30,Florida A&M,Kennesaw St.,Away,54.0,70.0
 2026-11-02,Florida St.,Florida A&M,Away,113.0,69.0
 2026-11-06,Florida St.,Troy,Home,91.0,68.0
 2026-11-10,Florida St.,Florida,Home,72.0,81.0
 2026-11-13,Florida St.,A&M-Corpus Christi,Home,84.0,60.0
 2026-11-17,Florida St.,Ball St.,Home,85.0,71.0
+2026-11-20,Florida St.,Green Bay,Home,87.0,63.0
+2026-11-24,Florida St.,UNC Asheville,Home,97.0,61.0
+2026-11-29,Florida St.,West Florida,Home,93.0,72.0
+2026-12-01,Florida St.,Tennessee,Away,75.0,87.0
 2026-11-02,Fordham,Kansas,Away,65.0,95.0
 2026-11-05,Fordham,Stonehill,Home,83.0,63.0
 2026-11-10,Fordham,Iona,Home,78.0,72.0
 2026-11-13,Fordham,LIU,Home,80.0,58.0
 2026-11-17,Fordham,Manhattan,Away,80.0,61.0
+2026-11-21,Fordham,Portland,Home,87.0,69.0
+2026-11-22,Fordham,San Diego,Away,58.0,80.0
+2026-11-25,Fordham,Mercy,Home,104.0,56.0
+2026-11-28,Fordham,Harvard,Away,63.0,60.0
+2026-12-01,Fordham,Boston U.,Home,65.0,55.0
+2026-11-17,Fort Lauderdale,North Florida,Away,59.0,98.0
 2026-11-05,Fort Valley St.,Florida A&M,Away,75.0,70.0
 2026-11-04,Framingham St.,Dartmouth,Away,50.0,107.0
 2026-11-11,Franklin,Bellarmine,Away,82.0,99.0
+2026-11-24,Fredonia,Mercyhurst,Away,56.0,95.0
 2026-11-02,Fresno Pacific,Fresno St.,Away,79.0,88.0
 2026-11-02,Fresno St.,Fresno Pacific,Home,88.0,79.0
 2026-11-07,Fresno St.,UC San Diego,Away,65.0,81.0
 2026-11-10,Fresno St.,Georgia St.,Home,95.0,92.0
 2026-11-14,Fresno St.,UC Riverside,Home,89.0,80.0
+2026-11-18,Fresno St.,San Jose St.,Away,86.0,92.0
+2026-11-20,Fresno St.,Alabama St.,Home,80.0,68.0
+2026-11-27,Fresno St.,South Alabama,Away,81.0,61.0
+2026-11-27,Fresno St.,South Alabama,Away,81.0,61.0
+2026-11-29,Fresno St.,South Dakota St.,Home,81.0,79.0
 2026-11-11,Friends,Wichita St.,Away,60.0,113.0
 2026-11-02,Furman,Bethune-Cookman,Home,79.0,70.0
 2026-11-04,Furman,Bob Jones,Home,121.0,52.0
 2026-11-07,Furman,UNI,Home,98.0,83.0
 2026-11-11,Furman,Holy Cross,Away,80.0,67.0
 2026-11-14,Furman,Belmont,Away,62.0,72.0
+2026-11-18,Furman,Radford,Away,78.0,71.0
+2026-11-21,Furman,Clinton,Home,108.0,69.0
+2026-11-24,Furman,Elon,Home,82.0,60.0
+2026-11-28,Furman,Austin Peay,Home,90.0,86.0
+2026-12-01,Furman,Troy,Away,70.0,76.0
 2026-11-02,Ga. Southern,Ball St.,Home,67.0,55.0
 2026-11-06,Ga. Southern,Georgia Tech,Away,83.0,95.0
 2026-11-10,Ga. Southern,Mercer,Home,91.0,97.0
 2026-11-13,Ga. Southern,UCF,Away,70.0,84.0
 2026-11-17,Ga. Southern,Middle Tenn.,Home,78.0,85.0
+2026-11-19,Ga. Southern,Houston Christian,Away,86.0,79.0
+2026-11-23,Ga. Southern,Northern Ky.,Away,84.0,79.0
+2026-11-24,Ga. Southern,Bellarmine,Away,67.0,82.0
+2026-11-28,Ga. Southern,UNC Asheville,Away,84.0,91.0
+2026-12-02,Ga. Southern,USC Upstate,Away,81.0,88.0
+2026-11-29,Ga. Southern-East,Mercer,Away,56.0,95.0
 2026-11-02,Gardner-Webb,UConn,Away,46.0,86.0
 2026-11-05,Gardner-Webb,Texas,Away,50.0,98.0
 2026-11-11,Gardner-Webb,Erskine,Home,88.0,66.0
 2026-11-14,Gardner-Webb,South Carolina,Away,62.0,79.0
+2026-11-18,Gardner-Webb,UNC Greensboro,Home,72.0,78.0
+2026-11-21,Gardner-Webb,VMI,Away,68.0,71.0
+2026-11-24,Gardner-Webb,Bowling Green,Away,65.0,91.0
+2026-11-28,Gardner-Webb,N.C. Central,Home,82.0,69.0
+2026-12-02,Gardner-Webb,Bob Jones,Home,100.0,68.0
 2026-11-02,George Fox,Idaho,Away,56.0,97.0
 2026-11-02,George Mason,UMBC,Home,82.0,54.0
 2026-11-06,George Mason,Coppin St.,Home,68.0,51.0
 2026-11-12,George Mason,Kansas City,Home,76.0,68.0
 2026-11-14,George Mason,Bradley,Away,61.0,62.0
+2026-11-18,George Mason,N.C. Central,Home,83.0,60.0
+2026-11-21,George Mason,South Fla.,Home,73.0,62.0
+2026-11-25,George Mason,Longwood,Home,93.0,58.0
+2026-11-28,George Mason,Marist,Home,75.0,42.0
+2026-12-02,George Mason,High Point,Away,49.0,72.0
 2026-11-02,George Washington,Navy,Home,91.0,39.0
 2026-11-07,George Washington,Hampton,Home,75.0,61.0
 2026-11-10,George Washington,Elon,Home,69.0,50.0
 2026-11-13,George Washington,Harvard,Home,85.0,57.0
 2026-11-16,George Washington,Ferrum,Home,94.0,57.0
+2026-11-20,George Washington,UAB,Home,76.0,81.0
+2026-11-22,George Washington,Western Ky.,Home,78.0,86.0
+2026-11-27,George Washington,UMBC,Home,91.0,51.0
+2026-12-01,George Washington,Southeastern La.,Home,78.0,61.0
 2026-11-02,Georgetown,Loyola Maryland,Home,80.0,58.0
 2026-11-07,Georgetown,Maryland,Home,86.0,74.0
 2026-11-10,Georgetown,Delaware St.,Home,83.0,78.0
 2026-11-13,Georgetown,Clemson,Away,85.0,78.0
+2026-11-18,Georgetown,Navy,Home,84.0,53.0
+2026-11-21,Georgetown,Coppin St.,Home,84.0,60.0
+2026-11-26,Georgetown,Texas,Away,83.0,92.0
+2026-11-27,Georgetown,UCLA,Away,63.0,75.0
+2026-12-02,Georgetown,UMass Lowell,Home,93.0,82.0
 2026-11-02,Georgia,N.C. Central,Home,78.0,62.0
 2026-11-06,Georgia,Presbyterian,Home,91.0,77.0
 2026-11-09,Georgia,FGCU,Home,80.0,72.0
 2026-11-13,Georgia,North Carolina,Away,78.0,70.0
 2026-11-16,Georgia,Jacksonville,Home,107.0,62.0
+2026-11-20,Georgia,Georgia Tech,Away,88.0,82.0
+2026-11-26,Georgia,Cincinnati,Away,81.0,83.0
+2026-11-27,Georgia,UCF,Home,76.0,88.0
+2026-12-01,Georgia,Boston College,Home,68.0,61.0
 2026-11-09,Georgia Gwinnett,Alabama St.,Away,79.0,77.0
 2026-11-02,Georgia St.,Bowling Green,Home,73.0,76.0
 2026-11-05,Georgia St.,Charlotte,Away,67.0,77.0
 2026-11-07,Georgia St.,Andrew (GA),Home,111.0,61.0
 2026-11-10,Georgia St.,Fresno St.,Away,92.0,95.0
 2026-11-15,Georgia St.,Norfolk St.,Home,78.0,53.0
+2026-11-20,Georgia St.,Jacksonville St.,Away,77.0,82.0
+2026-11-23,Georgia St.,Tulane,Home,73.0,63.0
+2026-11-25,Georgia St.,FGCU,Away,72.0,77.0
+2026-12-01,Georgia St.,Mercer,Home,86.0,87.0
 2026-11-03,Georgia Tech,Hampton,Home,75.0,55.0
 2026-11-06,Georgia Tech,Ga. Southern,Home,95.0,83.0
 2026-11-10,Georgia Tech,Eastern Ky.,Home,85.0,71.0
 2026-11-14,Georgia Tech,UNC Asheville,Home,75.0,74.0
 2026-11-17,Georgia Tech,Norfolk St.,Home,93.0,79.0
+2026-11-20,Georgia Tech,Georgia,Home,82.0,88.0
+2026-11-24,Georgia Tech,Samford,Home,81.0,92.0
+2026-11-28,Georgia Tech,Alcorn,Home,97.0,77.0
+2026-12-02,Georgia Tech,Mississippi St.,Away,80.0,90.0
 2026-11-02,Gonzaga,Purdue,Home,78.0,72.0
 2026-11-07,Gonzaga,New Mexico St.,Home,109.0,68.0
 2026-11-14,Gonzaga,LSU,Home,80.0,81.0
 2026-11-17,Gonzaga,Montana St.,Home,74.0,62.0
+2026-11-25,Gonzaga,Kansas St.,Away,101.0,61.0
+2026-11-26,Gonzaga,Baylor,Home,72.0,64.0
+2026-11-27,Gonzaga,Creighton,Home,89.0,97.0
+2026-12-02,Gonzaga,Eastern Ore.,Home,113.0,70.0
 2026-11-04,Grace (CA),Utah Tech,Away,52.0,103.0
 2026-11-05,Grace (CA),Southern Utah,Away,53.0,97.0
 2026-11-12,Grace (CA),CSUN,Away,69.0,108.0
+2026-11-25,Grace Christian (MI),Western Mich.,Away,52.0,104.0
 2026-11-02,Grambling,NIU,Away,89.0,87.0
 2026-11-09,Grambling,Texas,Away,62.0,93.0
 2026-11-16,Grambling,Kentucky,Away,59.0,88.0
+2026-11-19,Grambling,Southern Miss.,Home,100.0,103.0
+2026-11-23,Grambling,Ecclesia,Home,126.0,45.0
+2026-11-25,Grambling,LSU New Orleans,Away,81.0,80.0
+2026-11-29,Grambling,Southern Miss.,Away,70.0,59.0
 2026-11-02,Grand Canyon,Texas Southern,Home,103.0,79.0
 2026-11-07,Grand Canyon,Bethune-Cookman,Home,99.0,81.0
 2026-11-11,Grand Canyon,Cal Poly,Home,99.0,71.0
 2026-11-14,Grand Canyon,ULM,Home,88.0,52.0
+2026-11-24,Grand Canyon,Saint Louis,Home,91.0,88.0
+2026-11-25,Grand Canyon,Colorado,Away,79.0,73.0
+2026-11-29,Grand Canyon,UIW,Home,91.0,71.0
+2026-12-02,Grand Canyon,Oklahoma St.,Away,58.0,77.0
 2026-11-11,Great Lake Christian,Eastern Mich.,Away,44.0,108.0
 2026-11-02,Green Bay,Lawrence,Home,94.0,51.0
 2026-11-05,Green Bay,Cincinnati,Away,64.0,81.0
@@ -583,148 +1051,276 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-10,Green Bay,UNI,Away,76.0,89.0
 2026-11-13,Green Bay,Viterbo,Home,66.0,46.0
 2026-11-17,Green Bay,West Florida,Away,69.0,87.0
+2026-11-20,Green Bay,Florida St.,Away,63.0,87.0
+2026-11-24,Green Bay,Kansas City,Away,77.0,72.0
+2026-11-29,Green Bay,North Dakota,Home,67.0,75.0
 2026-11-03,Hampton,Georgia Tech,Away,55.0,75.0
 2026-11-07,Hampton,George Washington,Away,61.0,75.0
 2026-11-10,Hampton,Apprentice,Home,67.0,56.0
 2026-11-14,Hampton,Navy,Away,56.0,58.0
+2026-11-24,Hampton,Old Dominion,Away,59.0,71.0
+2026-11-27,Hampton,UMass Lowell,Home,55.0,72.0
+2026-11-28,Hampton,Radford,Away,54.0,74.0
+2026-11-29,Hampton,American,Away,61.0,78.0
+2026-11-30,Hartwick,Loyola Maryland,Away,54.0,62.0
 2026-11-02,Harvard,MIT,Home,73.0,45.0
 2026-11-08,Harvard,UChicago,Away,63.0,47.0
 2026-11-10,Harvard,Northeastern,Away,70.0,74.0
 2026-11-13,Harvard,George Washington,Away,57.0,85.0
 2026-11-15,Harvard,American,Away,64.0,70.0
+2026-11-18,Harvard,Boston College,Home,69.0,74.0
+2026-11-20,Harvard,Holy Cross,Away,77.0,65.0
+2026-11-24,Harvard,Boston U.,Home,72.0,81.0
+2026-11-28,Harvard,Fordham,Home,60.0,63.0
+2026-12-02,Haskell,Tulsa,Away,40.0,134.0
 2026-11-03,Hawaii,Seattle U,Home,74.0,73.0
 2026-11-07,Hawaii,Bethesda (CA),Home,116.0,44.0
 2026-11-08,Hawaii,UT Arlington,Home,71.0,62.0
 2026-11-10,Hawaii,Portland,Home,66.0,73.0
+2026-11-18,Hawaii,Washington St.,Away,63.0,79.0
+2026-11-26,Hawaii,UIW,Home,83.0,81.0
+2026-12-01,Hawaii,San Diego,Away,68.0,69.0
 2026-11-02,High Point,Liberty,Home,72.0,57.0
 2026-11-04,High Point,UMES,Home,63.0,49.0
 2026-11-07,High Point,Washington St.,Home,83.0,71.0
 2026-11-12,High Point,Southern Utah,Home,88.0,59.0
 2026-11-15,High Point,Saint Louis,Away,68.0,58.0
+2026-11-19,High Point,Montana St.,Home,85.0,74.0
+2026-11-24,High Point,Duquesne,Home,75.0,70.0
+2026-11-28,High Point,The Citadel,Home,95.0,89.0
+2026-12-02,High Point,George Mason,Home,72.0,49.0
 2026-11-09,Hiram,Canisius,Away,60.0,117.0
 2026-11-02,Hofstra,St. Joseph's (L.I.),Home,97.0,51.0
 2026-11-05,Hofstra,Princeton,Away,58.0,60.0
 2026-11-10,Hofstra,Arizona St.,Away,63.0,85.0
 2026-11-13,Hofstra,Iona,Home,62.0,59.0
 2026-11-17,Hofstra,Murray St.,Away,66.0,82.0
+2026-11-27,Hofstra,Colgate,Home,49.0,75.0
+2026-11-28,Hofstra,Merrimack,Home,54.0,65.0
+2026-11-29,Hofstra,Vermont,Home,82.0,64.0
+2026-12-01,Hofstra,Saint Mary's (CA),Away,71.0,81.0
 2026-11-03,Holy Cross,Rhode Island,Away,59.0,103.0
 2026-11-06,Holy Cross,Villanova,Away,66.0,95.0
 2026-11-11,Holy Cross,Furman,Home,67.0,80.0
 2026-11-15,Holy Cross,UAlbany,Home,60.0,62.0
+2026-11-18,Holy Cross,Brown,Home,63.0,74.0
+2026-11-20,Holy Cross,Harvard,Home,65.0,77.0
+2026-11-25,Holy Cross,Dartmouth,Away,67.0,65.0
+2026-11-29,Holy Cross,New Hampshire,Home,64.0,70.0
+2026-12-02,Holy Cross,Northeastern,Away,54.0,89.0
 2026-11-02,Houston,La Salle,Home,94.0,55.0
 2026-11-08,Houston,California,Home,86.0,68.0
 2026-11-11,Houston,Jacksonville St.,Home,92.0,46.0
 2026-11-17,Houston,Rutgers,Home,85.0,73.0
+2026-11-18,Houston,Florida,Away,86.0,76.0
+2026-11-19,Houston,Kansas,Away,92.0,83.0
+2026-11-27,Houston,Oakland,Home,77.0,46.0
+2026-11-29,Houston,Queens (NC),Home,95.0,60.0
+2026-12-02,Houston,Central Ark.,Home,77.0,38.0
 2026-11-03,Houston Christian,La. Christian,Home,108.0,45.0
 2026-11-07,Houston Christian,Western Ill.,Away,74.0,67.0
 2026-11-10,Houston Christian,South Dakota,Away,87.0,76.0
 2026-11-13,Houston Christian,Biblical Stud. (TX),Home,108.0,73.0
+2026-11-19,Houston Christian,Ga. Southern,Home,79.0,86.0
+2026-11-24,Houston Christian,ULM,Away,84.0,58.0
+2026-11-30,Houston Christian,Western Ill.,Home,80.0,65.0
+2026-12-02,Houston Christian,Louisiana,Away,68.0,63.0
 2026-11-02,Howard,Yale,Away,62.0,72.0
 2026-11-05,Howard,Alcorn,Away,94.0,83.0
 2026-11-09,Howard,Penn,Away,65.0,78.0
 2026-11-12,Howard,Stetson,Home,75.0,62.0
 2026-11-14,Howard,Davidson,Away,64.0,58.0
+2026-11-18,Howard,Duquesne,Away,68.0,74.0
+2026-11-23,Howard,Notre Dame (MD),Home,101.0,73.0
+2026-11-29,Howard,Col. of Charleston,Away,78.0,86.0
 2026-11-05,Howard Payne,Texas St.,Away,66.0,135.0
 2026-11-07,Howard Payne,Sam Houston,Away,59.0,102.0
+2026-11-28,IU Columbus,Indiana St.,Away,41.0,91.0
 2026-11-02,IU Indy,Miami-Middletown,Home,113.0,76.0
 2026-11-07,IU Indy,UT Martin,Home,75.0,74.0
 2026-11-11,IU Indy,Southern Ind.,Home,74.0,70.0
 2026-11-14,IU Indy,Morehead St.,Away,75.0,79.0
+2026-11-18,IU Indy,Penn St.,Away,74.0,81.0
+2026-11-22,IU Indy,UMES,Home,81.0,61.0
+2026-11-23,IU Indy,William & Mary,Home,82.0,87.0
+2026-11-29,IU Indy,Tulsa,Away,62.0,93.0
+2026-12-02,IU Indy,Robert Morris,Home,70.0,67.0
 2026-11-02,Idaho,George Fox,Home,97.0,56.0
 2026-11-06,Idaho,Colorado St.,Away,67.0,78.0
 2026-11-08,Idaho,Lincoln (CA),Home,108.0,69.0
 2026-11-13,Idaho,Cal Poly,Home,74.0,83.0
+2026-11-18,Idaho,Nevada,Away,74.0,91.0
+2026-11-20,Idaho,CSU Bakersfield,Home,84.0,81.0
+2026-11-23,Idaho,Dickinson St.,Home,88.0,47.0
+2026-11-27,Idaho,Washington St.,Away,61.0,69.0
 2026-11-02,Idaho St.,Utah St.,Away,58.0,94.0
 2026-11-06,Idaho St.,Wyoming,Away,62.0,93.0
 2026-11-08,Idaho St.,Air Force,Away,82.0,89.0
 2026-11-15,Idaho St.,Seattle U,Away,70.0,77.0
+2026-11-20,Idaho St.,South Dakota St.,Home,86.0,71.0
+2026-11-24,Idaho St.,Boise St.,Away,71.0,88.0
+2026-11-28,Idaho St.,Azusa Pacific,Home,102.0,59.0
 2026-11-02,Illinois,FDU,Home,120.0,45.0
 2026-11-05,Illinois,Penn,Home,112.0,70.0
 2026-11-10,Illinois,Texas Tech,Away,78.0,84.0
 2026-11-13,Illinois,Sam Houston,Home,108.0,86.0
 2026-11-17,Illinois,Duke,Away,99.0,78.0
+2026-11-20,Illinois,Eastern Ill.,Home,114.0,52.0
+2026-11-23,Illinois,Winthrop,Home,133.0,83.0
+2026-11-27,Illinois,Western Ky.,Home,116.0,76.0
 2026-11-02,Illinois St.,Saint Mary's (CA),Away,85.0,90.0
 2026-11-05,Illinois St.,Central St. (OH),Home,100.0,55.0
 2026-11-09,Illinois St.,Purdue,Away,59.0,76.0
 2026-11-13,Illinois St.,North Dakota St.,Away,81.0,82.0
 2026-11-17,Illinois St.,Bellarmine,Home,76.0,59.0
+2026-11-19,Illinois St.,Eureka,Home,123.0,48.0
+2026-11-23,Illinois St.,Santa Clara,Home,99.0,102.0
+2026-11-24,Illinois St.,Tulsa,Away,79.0,67.0
+2026-12-02,Illinois St.,Eastern Ill.,Away,74.0,57.0
 2026-11-02,Ind.-Kokomo,Evansville,Away,70.0,80.0
+2026-11-23,Ind.-South Bend,Eastern Ill.,Away,66.0,83.0
 2026-11-02,Indiana,Eastern Ill.,Home,91.0,57.0
 2026-11-05,Indiana,Bellarmine,Home,92.0,69.0
 2026-11-09,Indiana,Syracuse,Home,83.0,80.0
 2026-11-12,Indiana,Tennessee Tech,Home,90.0,66.0
 2026-11-17,Indiana,Arkansas,Away,81.0,76.0
+2026-11-20,Indiana,Kentucky,Home,90.0,76.0
+2026-11-24,Indiana,Jacksonville,Home,82.0,64.0
+2026-11-27,Indiana,Bowling Green,Home,93.0,57.0
+2026-12-01,Indiana,Rutgers,Home,77.0,61.0
 2026-11-02,Indiana St.,Charlotte,Home,70.0,78.0
 2026-11-06,Indiana St.,Ball St.,Away,69.0,66.0
 2026-11-11,Indiana St.,Milwaukee,Home,73.0,82.0
 2026-11-14,Indiana St.,Earlham,Home,109.0,37.0
+2026-11-20,Indiana St.,SFA,Away,76.0,86.0
+2026-11-21,Indiana St.,Middle Tenn.,Home,59.0,69.0
+2026-11-23,Indiana St.,East Carolina,Away,77.0,76.0
+2026-11-28,Indiana St.,IU Columbus,Home,91.0,41.0
+2026-12-02,Indiana St.,SIUE,Home,69.0,55.0
 2026-11-02,Iona,Vermont,Home,56.0,55.0
 2026-11-05,Iona,NJIT,Home,72.0,49.0
 2026-11-08,Iona,St. John's (NY),Away,65.0,104.0
 2026-11-10,Iona,Fordham,Away,72.0,78.0
 2026-11-13,Iona,Hofstra,Away,59.0,62.0
 2026-11-16,Iona,UMBC,Away,67.0,75.0
+2026-11-20,Iona,Kansas City,Home,62.0,61.0
+2026-11-23,Iona,FDU,Home,46.0,49.0
+2026-11-29,Iona,Bryant,Away,72.0,83.0
 2026-11-03,Iowa,Lipscomb,Home,76.0,54.0
 2026-11-06,Iowa,Eastern Ill.,Home,91.0,47.0
 2026-11-10,Iowa,Virginia Tech,Home,46.0,47.0
 2026-11-10,Iowa,Virginia Tech,Home,88.0,93.0
 2026-11-15,Iowa,Creighton,Home,69.0,70.0
+2026-11-20,Iowa,Xavier,Away,83.0,65.0
+2026-11-24,Iowa,UMBC,Home,87.0,48.0
+2026-11-28,Iowa,Prairie View,Home,88.0,47.0
+2026-12-01,Iowa,Purdue,Away,67.0,66.0
 2026-11-02,Iowa St.,Memphis,Home,76.0,80.0
 2026-11-06,Iowa St.,Southern Miss.,Home,83.0,57.0
 2026-11-10,Iowa St.,Southern U.,Home,84.0,47.0
 2026-11-15,Iowa St.,Niagara,Home,66.0,45.0
+2026-11-24,Iowa St.,San Diego St.,Home,81.0,68.0
+2026-11-26,Iowa St.,Tennessee,Home,64.0,75.0
+2026-11-27,Iowa St.,St. John's (NY),Away,75.0,80.0
+2026-12-01,Iowa St.,Alcorn,Home,96.0,50.0
 2026-11-12,JWU (Providence),Boston U.,Away,74.0,100.0
+2026-11-25,JWU (Providence),Brown,Away,52.0,98.0
 2026-11-02,Jackson St.,Texas Tech,Away,42.0,76.0
 2026-11-05,Jackson St.,Tulane,Away,87.0,85.0
 2026-11-09,Jackson St.,Mississippi St.,Away,57.0,98.0
 2026-11-11,Jackson St.,Southern Miss.,Away,80.0,84.0
 2026-11-14,Jackson St.,Winthrop,Away,76.0,72.0
+2026-11-18,Jackson St.,Baylor,Away,55.0,104.0
+2026-11-25,Jackson St.,Oklahoma St.,Away,58.0,93.0
+2026-12-02,Jackson St.,Memphis,Away,57.0,83.0
 2026-11-02,Jacksonville,Trinity Jacksonville,Home,105.0,61.0
 2026-11-05,Jacksonville,Florida,Away,57.0,88.0
 2026-11-09,Jacksonville,Kansas City,Home,79.0,61.0
 2026-11-16,Jacksonville,Georgia,Away,62.0,107.0
+2026-11-19,Jacksonville,Little Rock,Home,72.0,78.0
+2026-11-21,Jacksonville,Central Ark.,Home,67.0,82.0
+2026-11-24,Jacksonville,Indiana,Away,64.0,82.0
+2026-11-28,Jacksonville,Trinity Jacksonville,Home,96.0,60.0
+2026-12-01,Jacksonville,UCF,Away,72.0,97.0
 2026-11-02,Jacksonville St.,LaGrange,Home,123.0,59.0
 2026-11-05,Jacksonville St.,South Alabama,Away,80.0,83.0
 2026-11-11,Jacksonville St.,Houston,Away,46.0,92.0
 2026-11-14,Jacksonville St.,UAB,Home,71.0,68.0
 2026-11-17,Jacksonville St.,Louisiana Tech,Away,63.0,68.0
+2026-11-20,Jacksonville St.,Georgia St.,Home,82.0,77.0
+2026-11-25,Jacksonville St.,Pacific,Away,83.0,76.0
+2026-11-26,Jacksonville St.,UC Davis,Home,63.0,68.0
+2026-11-27,Jacksonville St.,Omaha,Home,69.0,78.0
+2026-12-01,Jacksonville St.,Little Rock,Home,73.0,59.0
 2026-11-02,James Madison,Miami (OH),Home,77.0,86.0
 2026-11-06,James Madison,Kentucky,Away,80.0,89.0
 2026-11-11,James Madison,Delaware,Away,71.0,61.0
 2026-11-15,James Madison,Mercyhurst,Home,80.0,71.0
+2026-11-18,James Madison,Towson,Away,70.0,52.0
+2026-11-21,James Madison,Virginia-Lynchburg,Home,136.0,45.0
+2026-11-24,James Madison,Charleston So.,Home,82.0,58.0
+2026-11-29,James Madison,William & Mary,Home,90.0,86.0
 2026-11-02,Jessup,Sacramento St.,Away,74.0,90.0
+2026-11-21,Justice U.,Northern Colo.,Away,66.0,89.0
 2026-11-05,Kalamazoo,Western Mich.,Away,52.0,99.0
 2026-11-02,Kansas,Fordham,Home,95.0,65.0
 2026-11-06,Kansas,Middle Tenn.,Home,89.0,45.0
 2026-11-10,Kansas,Kentucky,Away,89.0,69.0
 2026-11-17,Kansas,UNLV,Home,102.0,77.0
+2026-11-18,Kansas,West Virginia,Away,86.0,82.0
+2026-11-19,Kansas,Houston,Home,83.0,92.0
+2026-11-23,Kansas,Denver,Home,84.0,67.0
+2026-11-27,Kansas,Villanova,Home,65.0,50.0
+2026-12-01,Kansas,UNI,Home,80.0,57.0
 2026-11-02,Kansas City,Creighton,Away,61.0,76.0
 2026-11-06,Kansas City,Southern Ill.,Home,100.0,93.0
 2026-11-09,Kansas City,Jacksonville,Away,61.0,79.0
 2026-11-11,Kansas City,Florida A&M,Away,87.0,65.0
 2026-11-12,Kansas City,George Mason,Away,68.0,76.0
+2026-11-17,Kansas City,Newman,Home,68.0,64.0
+2026-11-20,Kansas City,Iona,Away,61.0,62.0
+2026-11-24,Kansas City,Green Bay,Home,72.0,77.0
+2026-11-28,Kansas City,Southeast Mo. St.,Home,91.0,83.0
+2026-11-30,Kansas City,Peru St.,Home,102.0,57.0
 2026-11-03,Kansas St.,South Dakota St.,Home,66.0,68.0
 2026-11-06,Kansas St.,CSUN,Home,95.0,78.0
 2026-11-10,Kansas St.,Creighton,Home,89.0,82.0
 2026-11-16,Kansas St.,Montana,Home,86.0,45.0
+2026-11-20,Kansas St.,Campbell,Home,70.0,80.0
+2026-11-25,Kansas St.,Gonzaga,Home,61.0,101.0
+2026-11-26,Kansas St.,Alabama,Home,91.0,104.0
+2026-11-27,Kansas St.,Michigan,Home,69.0,98.0
 2026-11-02,Kennesaw St.,Midway,Home,116.0,57.0
 2026-11-06,Kennesaw St.,Austin Peay,Home,71.0,69.0
 2026-11-10,Kennesaw St.,Winthrop,Home,88.0,79.0
 2026-11-12,Kennesaw St.,LaGrange,Home,107.0,54.0
 2026-11-17,Kennesaw St.,Alabama,Away,91.0,109.0
+2026-11-20,Kennesaw St.,Southeastern La.,Home,96.0,59.0
+2026-11-24,Kennesaw St.,Eastern Mich.,Home,56.0,60.0
+2026-11-25,Kennesaw St.,Col. of Charleston,Away,77.0,91.0
+2026-11-30,Kennesaw St.,Florida A&M,Home,70.0,54.0
 2026-11-02,Kent St.,Louisiana Tech,Away,75.0,85.0
 2026-11-06,Kent St.,Roberts Wesleyan,Home,102.0,50.0
 2026-11-11,Kent St.,UNCW,Away,73.0,91.0
 2026-11-16,Kent St.,Eastern Ky.,Home,49.0,65.0
+2026-11-21,Kent St.,Cleveland St.,Away,69.0,62.0
+2026-11-24,Kent St.,Wyoming,Away,78.0,75.0
+2026-11-29,Kent St.,Malone,Home,93.0,51.0
+2026-12-02,Kent St.,Bowling Green,Home,82.0,74.0
 2026-11-03,Kentucky,Manhattan,Home,85.0,57.0
 2026-11-06,Kentucky,James Madison,Home,89.0,80.0
 2026-11-10,Kentucky,Kansas,Home,69.0,89.0
 2026-11-13,Kentucky,Northern Ariz.,Home,78.0,77.0
 2026-11-16,Kentucky,Grambling,Home,88.0,59.0
+2026-11-20,Kentucky,Indiana,Away,76.0,90.0
+2026-11-27,Kentucky,Wichita St.,Home,71.0,73.0
+2026-12-02,Kentucky,Virginia,Away,76.0,73.0
 2026-11-13,Kentucky St.,Eastern Ky.,Away,59.0,106.0
+2026-11-23,Kentucky St.,ETSU,Away,56.0,108.0
 2026-11-08,Keuka,Cornell,Away,59.0,99.0
 2026-11-05,King's (PA),Lafayette,Away,67.0,104.0
 2026-11-02,Ky. Christian,Eastern Ky.,Away,54.0,105.0
+2026-11-28,Ky. Christian,UT Martin,Away,65.0,108.0
 2026-11-05,Ky. Wesleyan,Western Ky.,Away,48.0,82.0
 2026-11-02,LIU,Fla. Atlantic,Away,60.0,74.0
 2026-11-05,LIU,Seton Hall,Away,60.0,67.0
@@ -732,26 +1328,48 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-09,LIU,Towson,Away,46.0,66.0
 2026-11-13,LIU,Fordham,Away,58.0,80.0
 2026-11-16,LIU,St. Thomas (MN),Home,70.0,79.0
+2026-11-18,LIU,UNCW,Home,115.0,114.0
+2026-11-22,LIU,Fairfield,Home,71.0,74.0
 2026-11-04,LMU (CA),Queens (NC),Home,95.0,96.0
 2026-11-06,LMU (CA),Lincoln (CA),Home,102.0,50.0
 2026-11-10,LMU (CA),Troy,Away,69.0,74.0
 2026-11-12,LMU (CA),South Alabama,Away,72.0,79.0
 2026-11-15,LMU (CA),Chicago St.,Home,86.0,49.0
+2026-11-21,LMU (CA),California Baptist,Away,80.0,73.0
+2026-11-22,LMU (CA),UC Irvine,Away,72.0,68.0
+2026-11-25,LMU (CA),Eastern Wash.,Home,81.0,72.0
+2026-11-28,LMU (CA),UC San Diego,Away,77.0,84.0
 2026-11-03,LSU,LSU New Orleans,Home,100.0,57.0
 2026-11-06,LSU,Texas Southern,Home,92.0,51.0
 2026-11-09,LSU,Louisiana Tech,Home,90.0,50.0
 2026-11-14,LSU,Gonzaga,Away,81.0,80.0
+2026-11-18,LSU,ULM,Home,79.0,67.0
+2026-11-21,LSU,Queens (NC),Home,106.0,75.0
+2026-11-25,LSU,Arizona St.,Away,94.0,92.0
+2026-11-26,LSU,SMU,Away,95.0,86.0
+2026-12-01,LSU,Wake Forest,Home,84.0,80.0
 2026-11-03,LSU New Orleans,LSU,Away,57.0,100.0
 2026-11-07,LSU New Orleans,Loyola (LA),Home,90.0,65.0
 2026-11-14,LSU New Orleans,Southern-N.O.,Home,98.0,82.0
+2026-11-18,LSU New Orleans,Texas Tech,Away,41.0,86.0
+2026-11-21,LSU New Orleans,Texas Southern,Away,75.0,70.0
+2026-11-25,LSU New Orleans,Grambling,Home,80.0,81.0
+2026-11-29,LSU New Orleans,FGCU,Home,86.0,95.0
+2026-12-01,LSU New Orleans,Arizona,Away,63.0,97.0
 2026-11-02,La Salle,Houston,Away,55.0,94.0
 2026-11-07,La Salle,LIU,Home,88.0,80.0
 2026-11-10,La Salle,Villanova,Away,59.0,80.0
 2026-11-15,La Salle,Temple,Home,71.0,84.0
+2026-11-18,La Salle,Coppin St.,Home,88.0,61.0
+2026-11-21,La Salle,Penn,Home,73.0,83.0
+2026-11-23,La Salle,Penn St. Brandywine,Home,90.0,42.0
+2026-11-27,La Salle,Bucknell,Home,89.0,86.0
+2026-12-01,La Salle,Wofford,Home,93.0,86.0
 2026-11-05,La Sierra,Pepperdine,Away,66.0,106.0
 2026-11-02,La Verne,UC Riverside,Away,47.0,110.0
 2026-11-03,La. Christian,Houston Christian,Away,45.0,108.0
 2026-11-17,La. Christian,Southern U.,Away,58.0,100.0
+2026-11-24,La. Christian,Louisiana,Away,24.0,91.0
 2026-11-02,LaGrange,Jacksonville St.,Away,59.0,123.0
 2026-11-12,LaGrange,Kennesaw St.,Away,54.0,107.0
 2026-11-02,Lafayette,Butler,Away,60.0,96.0
@@ -759,33 +1377,59 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-07,Lafayette,Saint Joseph's,Away,57.0,67.0
 2026-11-10,Lafayette,Penn St.-Lehigh Val.,Home,89.0,46.0
 2026-11-14,Lafayette,St. Bonaventure,Away,58.0,81.0
+2026-11-18,Lafayette,Binghamton,Home,80.0,65.0
+2026-11-21,Lafayette,Syracuse,Away,81.0,84.0
+2026-11-27,Lafayette,Niagara,Home,82.0,54.0
+2026-11-28,Lafayette,Maine,Home,73.0,82.0
+2026-11-29,Lafayette,Le Moyne,Home,75.0,64.0
 2026-11-02,Lamar University,Schreiner,Home,124.0,62.0
 2026-11-07,Lamar University,Abilene Christian,Away,81.0,83.0
 2026-11-11,Lamar University,Centenary (LA),Home,122.0,57.0
 2026-11-17,Lamar University,Omaha,Away,104.0,74.0
+2026-11-22,Lamar University,Rice,Away,81.0,85.0
+2026-11-24,Lamar University,Robert Morris,Home,87.0,62.0
+2026-12-02,Lamar University,ULM,Home,95.0,78.0
+2026-11-22,Lancaster Bible,UMBC,Away,55.0,89.0
 2026-11-02,Lane,Austin Peay,Away,65.0,109.0
+2026-11-27,Lane,Little Rock,Away,58.0,88.0
 2026-11-02,Lawrence,Green Bay,Away,51.0,94.0
 2026-11-02,Le Moyne,Nebraska,Away,64.0,106.0
 2026-11-05,Le Moyne,Creighton,Away,55.0,83.0
 2026-11-09,Le Moyne,Elmira,Home,109.0,39.0
 2026-11-14,Le Moyne,Manhattan,Home,76.0,62.0
 2026-11-17,Le Moyne,Evansville,Away,65.0,79.0
+2026-11-20,Le Moyne,Missouri,Away,64.0,91.0
+2026-11-23,Le Moyne,Mansfield,Home,68.0,58.0
+2026-11-27,Le Moyne,Maine,Home,86.0,90.0
+2026-11-28,Le Moyne,Niagara,Away,83.0,75.0
+2026-11-29,Le Moyne,Lafayette,Away,64.0,75.0
 2026-11-11,Lees-McRae,UNC Greensboro,Away,84.0,91.0
 2026-11-02,Lehigh,Saint Louis,Away,67.0,92.0
 2026-11-05,Lehigh,Cornell,Home,71.0,64.0
 2026-11-08,Lehigh,Brown,Home,55.0,65.0
 2026-11-13,Lehigh,Marist,Home,65.0,60.0
 2026-11-17,Lehigh,Mount St. Mary's,Away,99.0,65.0
+2026-11-20,Lehigh,Neumann,Home,79.0,38.0
+2026-11-24,Lehigh,Binghamton,Home,83.0,90.0
+2026-11-27,Lehigh,UC Santa Barbara,Away,43.0,75.0
+2026-11-28,Lehigh,Pepperdine,Away,82.0,88.0
 2026-11-03,Lewis & Clark,Portland St.,Away,59.0,111.0
 2026-11-02,Liberty,High Point,Away,57.0,72.0
 2026-11-07,Liberty,Boyce,Home,113.0,54.0
 2026-11-13,Liberty,N.C. Central,Home,74.0,66.0
 2026-11-17,Liberty,Southern Ill.,Away,87.0,78.0
+2026-11-20,Liberty,Rhode Island,Home,71.0,68.0
+2026-11-22,Liberty,Richmond,Home,88.0,92.0
+2026-11-25,Liberty,Princeton,Home,72.0,79.0
+2026-11-27,Liberty,St. Thomas (MN),Home,76.0,67.0
+2026-11-28,Liberty,UNCW,Away,80.0,83.0
+2026-11-17,Life (GA),Austin Peay,Away,57.0,70.0
 2026-11-06,Lincoln (CA),LMU (CA),Away,50.0,102.0
 2026-11-08,Lincoln (CA),Idaho,Away,69.0,108.0
 2026-11-11,Lincoln (CA),UC Irvine,Away,40.0,90.0
 2026-11-12,Lincoln (CA),Cal St. Fullerton,Away,71.0,101.0
 2026-11-14,Lincoln (CA),Weber St.,Away,57.0,80.0
+2026-11-28,Lincoln (CA),UC Riverside,Away,45.0,95.0
 2026-11-03,Lincoln (MO),Missouri St.,Away,60.0,88.0
 2026-11-02,Lindenwood,TCU,Away,59.0,98.0
 2026-11-05,Lindenwood,Central Chris. Bible,Home,120.0,46.0
@@ -793,48 +1437,94 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,Lindenwood,Nebraska,Away,60.0,94.0
 2026-11-13,Lindenwood,Omaha,Away,56.0,67.0
 2026-11-17,Lindenwood,UNI,Away,74.0,81.0
+2026-11-24,Lindenwood,New Haven,Home,60.0,63.0
+2026-11-25,Lindenwood,Stony Brook,Away,63.0,69.0
+2026-11-30,Lindenwood,Missouri St.,Away,84.0,61.0
+2026-11-18,Lindsey Wilson,Southern Ind.,Away,81.0,87.0
 2026-11-02,Lipscomb,Southeast Mo. St.,Away,79.0,86.0
 2026-11-03,Lipscomb,Iowa,Away,54.0,76.0
 2026-11-07,Lipscomb,SIUE,Home,78.0,77.0
 2026-11-10,Lipscomb,Belmont,Home,88.0,75.0
 2026-11-14,Lipscomb,Western Caro.,Away,75.0,68.0
 2026-11-17,Lipscomb,Purdue,Away,78.0,95.0
+2026-11-20,Lipscomb,Alabama A&M,Away,69.0,85.0
+2026-11-22,Lipscomb,Milligan,Home,92.0,67.0
+2026-11-24,Lipscomb,Auburn,Away,66.0,101.0
+2026-11-29,Lipscomb,Ohio St.,Away,71.0,93.0
+2026-12-02,Lipscomb,UNC Asheville,Home,60.0,75.0
 2026-11-02,Little Rock,VCU,Away,72.0,82.0
 2026-11-07,Little Rock,Southeastern La.,Home,79.0,83.0
 2026-11-10,Little Rock,New Mexico,Away,69.0,94.0
 2026-11-14,Little Rock,Northwestern St.,Home,70.0,70.0
+2026-11-19,Little Rock,Jacksonville,Away,78.0,72.0
+2026-11-21,Little Rock,North Florida,Away,87.0,99.0
+2026-11-24,Little Rock,Ark. Baptist,Home,82.0,47.0
+2026-11-27,Little Rock,Lane,Home,88.0,58.0
+2026-12-01,Little Rock,Jacksonville St.,Away,59.0,73.0
 2026-11-10,Livingstone,Austin Peay,Away,61.0,82.0
 2026-11-02,Long Beach St.,Utah,Away,63.0,66.0
 2026-11-07,Long Beach St.,Montana St.,Away,70.0,83.0
 2026-11-11,Long Beach St.,Pacific,Home,62.0,59.0
 2026-11-16,Long Beach St.,UCLA,Away,66.0,105.0
+2026-11-23,Long Beach St.,FIU,Away,75.0,79.0
+2026-11-24,Long Beach St.,Arkansas St.,Home,81.0,106.0
+2026-11-25,Long Beach St.,Southern Utah,Away,65.0,64.0
 2026-11-02,Longwood,Pfeiffer,Home,123.0,67.0
 2026-11-04,Longwood,Saint Joseph's,Away,73.0,82.0
 2026-11-07,Longwood,N.C. Central,Home,80.0,75.0
 2026-11-10,Longwood,St. Mary's (MD),Home,101.0,45.0
 2026-11-14,Longwood,Old Dominion,Away,74.0,80.0
+2026-11-18,Longwood,VMI,Home,82.0,76.0
+2026-11-21,Longwood,ETSU,Away,68.0,74.0
+2026-11-25,Longwood,George Mason,Away,58.0,93.0
+2026-11-29,Longwood,UMES,Home,86.0,68.0
+2026-12-02,Longwood,Campbell,Home,79.0,76.0
+2026-12-01,Loras,Bradley,Away,40.0,90.0
 2026-11-02,Louisiana,Akron,Home,61.0,75.0
 2026-11-06,Louisiana,A&M-Corpus Christi,Home,60.0,67.0
 2026-11-09,Louisiana,Southern-N.O.,Home,56.0,39.0
+2026-11-18,Louisiana,San Francisco,Away,56.0,77.0
+2026-11-22,Louisiana,Southern California,Away,56.0,82.0
+2026-11-24,Louisiana,La. Christian,Home,91.0,24.0
+2026-11-28,Louisiana,McNeese,Home,49.0,54.0
+2026-12-02,Louisiana,Houston Christian,Home,63.0,68.0
 2026-11-02,Louisiana Tech,Kent St.,Home,85.0,75.0
 2026-11-05,Louisiana Tech,Ark.-Monticello,Home,76.0,17.0
 2026-11-09,Louisiana Tech,LSU,Away,50.0,90.0
 2026-11-14,Louisiana Tech,Nicholls,Away,68.0,71.0
 2026-11-17,Louisiana Tech,Jacksonville St.,Home,68.0,63.0
+2026-11-19,Louisiana Tech,Tulane,Home,74.0,67.0
+2026-11-24,Louisiana Tech,Alcorn,Home,83.0,41.0
+2026-11-27,Louisiana Tech,Texas St.,Home,70.0,78.0
 2026-11-02,Louisville,Chattanooga,Home,84.0,70.0
 2026-11-07,Louisville,Morehead St.,Home,107.0,57.0
 2026-11-15,Louisville,Memphis,Away,78.0,98.0
+2026-11-19,Louisville,Stetson,Home,83.0,69.0
+2026-11-24,Louisville,Texas Tech,Home,72.0,64.0
+2026-11-26,Louisville,St. John's (NY),Away,93.0,90.0
+2026-11-27,Louisville,Tennessee,Home,84.0,64.0
+2026-11-28,Louisville,Creighton,Away,96.0,69.0
+2026-12-01,Louisville,Texas,Home,64.0,77.0
 2026-11-07,Loyola (LA),LSU New Orleans,Away,65.0,90.0
 2026-11-02,Loyola Chicago,The Citadel,Home,77.0,52.0
 2026-11-05,Loyola Chicago,West Ga.,Home,76.0,53.0
 2026-11-11,Loyola Chicago,Air Force,Away,93.0,107.0
 2026-11-14,Loyola Chicago,Colorado St.,Away,73.0,58.0
+2026-11-18,Loyola Chicago,Wichita St.,Home,75.0,79.0
+2026-11-23,Loyola Chicago,San Jose St.,Away,72.0,63.0
+2026-11-23,Loyola Chicago,Seattle U,Away,63.0,76.0
+2026-11-29,Loyola Chicago,Massachusetts,Away,62.0,66.0
 2026-11-02,Loyola Maryland,Georgetown,Away,58.0,80.0
 2026-11-06,Loyola Maryland,Mount St. Mary's,Away,57.0,68.0
 2026-11-09,Loyola Maryland,Washington Col.,Home,106.0,64.0
 2026-11-12,Loyola Maryland,Towson,Away,60.0,90.0
 2026-11-14,Loyola Maryland,Morgan St.,Home,61.0,63.0
+2026-11-20,Loyola Maryland,Virginia,Away,61.0,103.0
+2026-11-24,Loyola Maryland,Rider,Home,71.0,54.0
+2026-11-30,Loyola Maryland,Hartwick,Home,62.0,54.0
+2026-12-02,Loyola Maryland,Dayton,Away,43.0,87.0
 2026-11-02,Lyon,SFA,Away,61.0,120.0
+2026-11-18,MCLA,New Haven,Away,50.0,96.0
 2026-11-02,MIT,Harvard,Away,45.0,73.0
 2026-11-06,MUW,Alabama A&M,Away,47.0,103.0
 2026-11-11,Macalester,St. Thomas (MN),Away,82.0,119.0
@@ -843,68 +1533,137 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-08,Maine,Manhattan,Home,62.0,68.0
 2026-11-10,Maine,Rhode Island,Away,65.0,71.0
 2026-11-14,Maine,Drexel,Home,64.0,66.0
+2026-11-19,Maine,Quinnipiac,Away,69.0,67.0
+2026-11-21,Maine,Massachusetts,Away,44.0,76.0
+2026-11-27,Maine,Le Moyne,Away,90.0,86.0
+2026-11-28,Maine,Lafayette,Away,82.0,73.0
+2026-11-29,Maine,Niagara,Home,80.0,89.0
+2026-12-01,Maine,Me.-Augusta,Home,97.0,60.0
+2026-11-18,Malone,Wright St.,Away,60.0,77.0
+2026-11-29,Malone,Kent St.,Away,51.0,93.0
 2026-11-03,Manhattan,Kentucky,Away,57.0,85.0
 2026-11-05,Manhattan,UAlbany,Home,68.0,72.0
 2026-11-08,Manhattan,Maine,Away,68.0,62.0
 2026-11-14,Manhattan,Le Moyne,Away,62.0,76.0
 2026-11-17,Manhattan,Fordham,Home,61.0,80.0
+2026-11-20,Manhattan,Miami (FL),Away,54.0,106.0
+2026-11-25,Manhattan,NJIT,Away,81.0,70.0
+2026-11-28,Manhattan,Morgan St.,Away,86.0,60.0
+2026-12-02,Manhattan,Saint Peter's,Home,72.0,79.0
+2026-11-23,Mansfield,Le Moyne,Away,58.0,68.0
 2026-11-02,Marist,Dartmouth,Home,62.0,69.0
 2026-11-05,Marist,UMBC,Home,88.0,80.0
 2026-11-08,Marist,UMass Lowell,Away,61.0,63.0
 2026-11-13,Marist,Lehigh,Away,60.0,65.0
 2026-11-17,Marist,Army West Point,Away,73.0,68.0
+2026-11-24,Marist,Bryant,Home,58.0,57.0
+2026-11-28,Marist,George Mason,Away,42.0,75.0
 2026-11-02,Marquette,Mercyhurst,Home,78.0,43.0
 2026-11-06,Marquette,Detroit Mercy,Home,93.0,32.0
 2026-11-11,Marquette,Michigan,Away,70.0,84.0
 2026-11-15,Marquette,Missouri,Away,64.0,69.0
+2026-11-18,Marquette,NIU,Home,79.0,65.0
+2026-11-22,Marquette,Chicago St.,Home,106.0,62.0
+2026-11-25,Marquette,Virginia,Home,54.0,60.0
+2026-11-27,Marquette,Texas A&M,Away,76.0,78.0
+2026-12-01,Marquette,Wagner,Home,73.0,47.0
 2026-11-02,Marshall,Buffalo,Home,92.0,65.0
 2026-11-07,Marshall,Toledo,Home,76.0,81.0
 2026-11-09,Marshall,Ohio St.,Away,74.0,84.0
 2026-11-14,Marshall,Youngstown St.,Away,71.0,74.0
 2026-11-17,Marshall,ETSU,Home,67.0,55.0
+2026-11-20,Marshall,North Carolina,Away,72.0,88.0
+2026-11-25,Marshall,Prairie View,Home,64.0,58.0
+2026-11-28,Marshall,East Texas A&M,Home,88.0,59.0
+2026-12-02,Marshall,UNCW,Home,75.0,86.0
 2026-11-13,Mary Baldwin,VMI,Away,53.0,71.0
+2026-11-19,Mary Baldwin,American,Away,51.0,82.0
 2026-11-02,Maryland,Bucknell,Home,96.0,67.0
 2026-11-07,Maryland,Georgetown,Away,74.0,86.0
 2026-11-13,Maryland,Virginia,Home,83.0,87.0
 2026-11-16,Maryland,Alcorn,Home,117.0,57.0
+2026-11-20,Maryland,Wagner,Home,62.0,45.0
+2026-11-24,Maryland,Tennessee,Home,64.0,72.0
+2026-11-26,Maryland,San Diego St.,Away,71.0,75.0
+2026-11-27,Maryland,Oregon,Away,73.0,88.0
+2026-12-02,Maryland,American,Home,89.0,81.0
 2026-11-02,Maryville (MO),Southern Ill.,Away,40.0,82.0
 2026-11-02,Massachusetts,Troy,Away,71.0,60.0
 2026-11-06,Massachusetts,Boston College,Away,55.0,71.0
 2026-11-11,Massachusetts,UMass Lowell,Home,72.0,62.0
 2026-11-17,Massachusetts,Bryant,Home,79.0,83.0
+2026-11-21,Massachusetts,Maine,Home,76.0,44.0
+2026-11-29,Massachusetts,Loyola Chicago,Home,66.0,62.0
+2026-12-02,Massachusetts,Eastern Mich.,Away,64.0,68.0
 2026-11-16,Mayville St.,South Dakota St.,Away,67.0,107.0
+2026-11-19,Mayville St.,North Dakota,Away,66.0,91.0
 2026-11-09,McDaniel,UMBC,Away,61.0,91.0
+2026-11-18,McMurry,Abilene Christian,Away,41.0,103.0
 2026-11-02,McNeese,UAB,Away,99.0,78.0
 2026-11-05,McNeese,North Texas,Away,67.0,77.0
 2026-11-09,McNeese,Biblical Stud. (TX),Home,135.0,87.0
+2026-11-22,McNeese,Texas St.,Away,69.0,95.0
+2026-11-28,McNeese,Louisiana,Away,54.0,49.0
+2026-11-30,McNeese,Champion Chris.,Home,86.0,64.0
 2026-11-17,Me.-Augusta,Dartmouth,Away,67.0,117.0
+2026-12-01,Me.-Augusta,Maine,Away,60.0,97.0
 2026-11-02,Memphis,Iowa St.,Away,80.0,76.0
 2026-11-07,Memphis,VCU,Home,89.0,88.0
 2026-11-10,Memphis,Vanderbilt,Away,81.0,105.0
 2026-11-15,Memphis,Louisville,Home,98.0,78.0
+2026-11-22,Memphis,Evansville,Home,82.0,62.0
+2026-11-25,Memphis,Penn St.,Away,83.0,70.0
+2026-11-27,Memphis,Wake Forest,Away,88.0,85.0
+2026-11-29,Memphis,Dayton,Away,70.0,78.0
+2026-12-02,Memphis,Jackson St.,Home,83.0,57.0
 2026-11-05,Menlo,UC Davis,Away,52.0,65.0
+2026-11-22,Menlo,Saint Mary's (CA),Away,78.0,94.0
 2026-11-02,Mercer,Reinhardt,Home,90.0,53.0
 2026-11-05,Mercer,Virginia Tech,Away,67.0,96.0
 2026-11-07,Mercer,Davidson,Away,76.0,88.0
 2026-11-10,Mercer,Ga. Southern,Away,97.0,91.0
 2026-11-12,Mercer,West Virginia,Away,61.0,75.0
+2026-11-18,Mercer,Presbyterian,Away,84.0,88.0
+2026-11-21,Mercer,Charleston So.,Home,69.0,64.0
+2026-11-24,Mercer,Fla. Atlantic,Away,84.0,95.0
+2026-11-29,Mercer,Ga. Southern-East,Home,95.0,56.0
+2026-12-01,Mercer,Georgia St.,Away,87.0,86.0
+2026-11-25,Mercy,Fordham,Away,56.0,104.0
 2026-11-02,Mercyhurst,Marquette,Away,43.0,78.0
 2026-11-05,Mercyhurst,Notre Dame,Away,56.0,83.0
 2026-11-07,Mercyhurst,Penn St.-Shenango,Home,89.0,50.0
 2026-11-12,Mercyhurst,Penn St.,Away,57.0,72.0
 2026-11-15,Mercyhurst,James Madison,Away,71.0,80.0
+2026-11-20,Mercyhurst,Canisius,Away,56.0,63.0
+2026-11-21,Mercyhurst,Western Ill.,Home,68.0,65.0
+2026-11-22,Mercyhurst,UAlbany,Away,78.0,75.0
+2026-11-24,Mercyhurst,Fredonia,Home,95.0,56.0
+2026-12-01,Mercyhurst,West Virginia,Away,46.0,87.0
 2026-11-02,Merrimack,App State,Away,49.0,63.0
 2026-11-05,Merrimack,UMass Lowell,Home,61.0,71.0
 2026-11-08,Merrimack,UAlbany,Away,73.0,60.0
 2026-11-13,Merrimack,Florida,Away,54.0,83.0
+2026-11-18,Merrimack,Boston U.,Home,60.0,65.0
+2026-11-27,Merrimack,Vermont,Away,75.0,57.0
+2026-11-28,Merrimack,Hofstra,Away,65.0,54.0
+2026-11-29,Merrimack,Colgate,Home,54.0,61.0
 2026-11-02,Miami (FL),Florida,Away,67.0,77.0
 2026-11-06,Miami (FL),Wagner,Home,83.0,57.0
 2026-11-09,Miami (FL),North Florida,Home,89.0,51.0
 2026-11-13,Miami (FL),North Ala.,Home,94.0,52.0
 2026-11-17,Miami (FL),Rider,Home,95.0,48.0
+2026-11-20,Miami (FL),Manhattan,Home,106.0,54.0
+2026-11-24,Miami (FL),TCU,Away,71.0,84.0
+2026-11-26,Miami (FL),Michigan,Away,97.0,70.0
+2026-11-27,Miami (FL),Alabama,Away,87.0,81.0
+2026-12-02,Miami (FL),Alabama,Home,101.0,68.0
 2026-11-02,Miami (OH),James Madison,Away,86.0,77.0
 2026-11-07,Miami (OH),Bellarmine,Home,80.0,73.0
 2026-11-14,Miami (OH),Evansville,Away,86.0,78.0
+2026-11-18,Miami (OH),Defiance,Home,91.0,69.0
+2026-11-22,Miami (OH),UIC,Away,71.0,60.0
+2026-11-25,Miami (OH),Eastern Ky.,Home,85.0,72.0
+2026-12-02,Miami (OH),Central Mich.,Home,93.0,83.0
 2026-11-16,Miami-Hamilton,Morehead St.,Away,69.0,104.0
 2026-11-02,Miami-Middletown,IU Indy,Away,76.0,113.0
 2026-11-06,Mich.-Dearborn,Cleveland St.,Away,79.0,103.0
@@ -912,83 +1671,141 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-06,Michigan,UConn,Away,77.0,85.0
 2026-11-11,Michigan,Marquette,Home,84.0,70.0
 2026-11-15,Michigan,William & Mary,Home,123.0,79.0
+2026-11-21,Michigan,Villanova,Away,73.0,79.0
+2026-11-24,Michigan,Creighton,Home,73.0,99.0
+2026-11-26,Michigan,Miami (FL),Home,70.0,97.0
+2026-11-27,Michigan,Kansas St.,Away,98.0,69.0
+2026-12-01,Michigan,Mississippi Val.,Home,90.0,67.0
 2026-11-02,Michigan St.,Quinnipiac,Home,96.0,59.0
 2026-11-05,Michigan St.,Toledo,Home,91.0,61.0
 2026-11-10,Michigan St.,Duke,Away,79.0,73.0
 2026-11-13,Michigan St.,UNI,Home,106.0,72.0
 2026-11-17,Michigan St.,Tennessee,Away,46.0,61.0
+2026-11-21,Michigan St.,Detroit Mercy,Home,91.0,70.0
+2026-11-26,Michigan St.,Arkansas,Home,70.0,67.0
+2026-12-02,Michigan St.,Minnesota,Home,81.0,67.0
 2026-11-02,Mid-Amer. Christian,Omaha,Away,65.0,73.0
 2026-11-02,Middle Tenn.,Fisk,Home,117.0,73.0
 2026-11-06,Middle Tenn.,Kansas,Away,45.0,89.0
 2026-11-10,Middle Tenn.,Evansville,Home,73.0,68.0
 2026-11-13,Middle Tenn.,Southeast Mo. St.,Home,88.0,75.0
 2026-11-17,Middle Tenn.,Ga. Southern,Away,85.0,78.0
+2026-11-20,Middle Tenn.,Temple,Home,76.0,85.0
+2026-11-21,Middle Tenn.,Indiana St.,Away,69.0,59.0
+2026-11-23,Middle Tenn.,Southern Ill.,Away,77.0,76.0
+2026-11-28,Middle Tenn.,Toccoa Falls,Home,91.0,56.0
+2026-12-01,Middle Tenn.,Tennessee Tech,Home,73.0,81.0
 2026-11-02,Midway,Kennesaw St.,Away,57.0,116.0
 2026-11-06,Midway,Eastern Ky.,Away,68.0,106.0
 2026-11-16,Midway,Southeast Mo. St.,Away,45.0,115.0
 2026-11-03,Milligan,UNC Greensboro,Away,43.0,96.0
+2026-11-22,Milligan,Lipscomb,Away,67.0,92.0
 2026-11-10,Millsaps,Northwestern St.,Away,49.0,77.0
 2026-11-02,Milwaukee,Southern California,Away,63.0,95.0
 2026-11-04,Milwaukee,Santa Clara,Away,72.0,95.0
 2026-11-08,Milwaukee,Ripon,Home,99.0,48.0
 2026-11-11,Milwaukee,Indiana St.,Away,82.0,73.0
 2026-11-13,Milwaukee,TCU,Away,64.0,76.0
+2026-11-21,Milwaukee,St. Thomas (MN),Home,70.0,98.0
+2026-11-24,Milwaukee,Florida,Away,67.0,76.0
+2026-11-29,Milwaukee,Oregon St.,Away,76.0,85.0
 2026-11-02,Minn.-Crookston,North Dakota St.,Away,59.0,90.0
 2026-11-02,Minnesota,North Dakota,Home,85.0,50.0
 2026-11-06,Minnesota,St. Thomas (MN),Home,76.0,62.0
 2026-11-09,Minnesota,Cincinnati,Away,63.0,61.0
 2026-11-12,Minnesota,Southern U.,Home,91.0,61.0
 2026-11-16,Minnesota,Western Ill.,Home,99.0,63.0
+2026-11-20,Minnesota,Oklahoma St.,Home,85.0,70.0
+2026-11-22,Minnesota,Utah,Home,77.0,62.0
+2026-11-28,Minnesota,California,Home,54.0,66.0
+2026-12-02,Minnesota,Michigan St.,Away,67.0,81.0
 2026-11-11,Misericordia,Binghamton,Home,62.0,87.0
 2026-11-02,Mississippi St.,Tennessee Tech,Home,106.0,88.0
 2026-11-05,Mississippi St.,Northwestern St.,Home,82.0,44.0
 2026-11-09,Mississippi St.,Jackson St.,Home,98.0,57.0
 2026-11-13,Mississippi St.,Xavier,Away,63.0,81.0
 2026-11-17,Mississippi St.,UCF,Away,86.0,83.0
+2026-11-20,Mississippi St.,Tulsa,Home,72.0,61.0
+2026-11-25,Mississippi St.,Wake Forest,Home,71.0,78.0
+2026-11-27,Mississippi St.,Penn St.,Home,63.0,68.0
+2026-12-02,Mississippi St.,Georgia Tech,Home,90.0,80.0
 2026-11-06,Mississippi Val.,Oklahoma,Away,57.0,84.0
 2026-11-09,Mississippi Val.,Washington,Away,64.0,77.0
 2026-11-11,Mississippi Val.,Oregon,Away,66.0,100.0
 2026-11-13,Mississippi Val.,Oregon St.,Away,65.0,81.0
+2026-11-20,Mississippi Val.,Arkansas,Away,48.0,92.0
+2026-11-25,Mississippi Val.,New Mexico,Away,77.0,100.0
+2026-12-01,Mississippi Val.,Michigan,Away,67.0,90.0
 2026-11-03,Missouri,Cleveland St.,Home,111.0,50.0
 2026-11-06,Missouri,Saint Louis,Home,84.0,90.0
 2026-11-09,Missouri,SIUE,Home,96.0,58.0
 2026-11-15,Missouri,Marquette,Home,69.0,64.0
+2026-11-18,Missouri,Alcorn,Home,102.0,41.0
+2026-11-20,Missouri,Le Moyne,Home,91.0,64.0
+2026-11-24,Missouri,Evansville,Home,78.0,67.0
+2026-11-27,Missouri,Ark.-Pine Bluff,Home,97.0,61.0
+2026-12-01,Missouri,Pittsburgh,Home,61.0,74.0
 2026-11-03,Missouri St.,Lincoln (MO),Home,88.0,60.0
 2026-11-06,Missouri St.,Truman St.,Home,79.0,62.0
 2026-11-10,Missouri St.,Newman,Home,89.0,62.0
 2026-11-16,Missouri St.,Abilene Christian,Home,73.0,64.0
+2026-11-21,Missouri St.,Drake,Home,67.0,65.0
+2026-11-27,Missouri St.,Oral Roberts,Away,66.0,72.0
+2026-11-30,Missouri St.,Lindenwood,Home,61.0,84.0
+2026-11-29,Mitchell,New Haven,Away,49.0,84.0
 2026-11-02,Monmouth,St. John's (NY),Away,63.0,78.0
 2026-11-07,Monmouth,Rhode Island,Away,66.0,84.0
 2026-11-12,Monmouth,Quinnipiac,Away,74.0,70.0
 2026-11-17,Monmouth,Wake Forest,Away,76.0,81.0
+2026-11-20,Monmouth,Princeton,Away,64.0,75.0
+2026-11-23,Monmouth,North Carolina,Away,45.0,85.0
+2026-11-28,Monmouth,Saint Joseph's,Home,68.0,79.0
+2026-12-02,Monmouth,Cincinnati,Away,53.0,75.0
 2026-11-02,Monmouth (IL),Bradley,Away,41.0,85.0
 2026-11-02,Montana,Oregon,Away,69.0,87.0
 2026-11-04,Montana,Salish-Kootenai,Home,105.0,40.0
 2026-11-10,Montana,San Francisco,Away,58.0,63.0
 2026-11-14,Montana,North Dakota,Away,80.0,71.0
 2026-11-16,Montana,Kansas St.,Away,45.0,86.0
+2026-11-23,Montana,Carroll (MT),Home,82.0,54.0
+2026-11-30,Montana,Arizona St.,Away,57.0,72.0
 2026-11-02,Montana St.,Colorado St.,Away,74.0,84.0
 2026-11-07,Montana St.,Long Beach St.,Home,83.0,70.0
 2026-11-12,Montana St.,BYU,Away,71.0,86.0
 2026-11-15,Montana St.,Cal Poly,Home,77.0,52.0
 2026-11-17,Montana St.,Gonzaga,Away,62.0,74.0
+2026-11-19,Montana St.,High Point,Away,74.0,85.0
+2026-11-25,Montana St.,Northwest Indian,Home,110.0,43.0
+2026-11-30,Montana St.,South Dakota,Away,84.0,72.0
 2026-11-14,Montreat,UNCW,Away,41.0,100.0
+2026-11-25,Montreat,Western Caro.,Away,42.0,100.0
 2026-11-02,Morehead St.,Western Ky.,Away,58.0,83.0
 2026-11-05,Morehead St.,Virginia-Lynchburg,Home,114.0,60.0
 2026-11-07,Morehead St.,Louisville,Away,57.0,107.0
 2026-11-14,Morehead St.,IU Indy,Home,79.0,75.0
 2026-11-16,Morehead St.,Miami-Hamilton,Home,104.0,69.0
+2026-11-18,Morehead St.,Ohio,Away,77.0,91.0
+2026-11-21,Morehead St.,Elon,Away,61.0,84.0
+2026-11-28,Morehead St.,Charleston So.,Away,86.0,88.0
+2026-11-29,Morehead St.,ETSU,Away,77.0,81.0
 2026-11-02,Morgan St.,Cheyney,Home,103.0,52.0
 2026-11-04,Morgan St.,Virginia-Lynchburg,Home,95.0,58.0
 2026-11-07,Morgan St.,Niagara,Away,73.0,67.0
 2026-11-12,Morgan St.,UMBC,Away,70.0,85.0
 2026-11-14,Morgan St.,Loyola Maryland,Away,63.0,61.0
+2026-11-18,Morgan St.,N.C. A&T,Away,70.0,82.0
+2026-11-21,Morgan St.,Cornell,Home,63.0,84.0
+2026-11-24,Morgan St.,Mount St. Mary's,Home,74.0,75.0
+2026-11-28,Morgan St.,Manhattan,Home,60.0,86.0
 2026-11-02,Morris,South Carolina St.,Away,55.0,94.0
 2026-11-02,Mount Olive,UNCW,Away,65.0,101.0
 2026-11-02,Mount St. Mary's,Xavier,Away,52.0,97.0
 2026-11-06,Mount St. Mary's,Loyola Maryland,Home,68.0,57.0
 2026-11-13,Mount St. Mary's,Virginia Tech,Away,62.0,82.0
 2026-11-17,Mount St. Mary's,Lehigh,Home,65.0,99.0
+2026-11-20,Mount St. Mary's,Western Mich.,Home,67.0,73.0
+2026-11-24,Mount St. Mary's,Morgan St.,Away,75.0,74.0
+2026-11-28,Mount St. Mary's,Drexel,Home,60.0,70.0
 2026-11-02,Mt. Marty,South Dakota,Away,57.0,95.0
 2026-11-05,Mt. St. Mary (NY),Army West Point,Away,41.0,118.0
 2026-11-02,Murray St.,Tennessee St.,Home,94.0,64.0
@@ -996,283 +1813,536 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-10,Murray St.,Alcorn,Home,94.0,57.0
 2026-11-13,Murray St.,Texas Southern,Home,99.0,78.0
 2026-11-17,Murray St.,Hofstra,Home,82.0,66.0
+2026-11-19,Murray St.,NC State,Away,83.0,93.0
+2026-11-20,Murray St.,Wisconsin,Home,70.0,53.0
+2026-11-30,Murray St.,Washington St.,Home,76.0,72.0
 2026-11-09,Muskingum,Akron,Away,64.0,112.0
 2026-11-07,N.C. A&T,Ohio,Away,70.0,80.0
 2026-11-11,N.C. A&T,East Carolina,Away,67.0,72.0
 2026-11-14,N.C. A&T,Cheyney,Home,104.0,76.0
+2026-11-18,N.C. A&T,Morgan St.,Home,82.0,70.0
+2026-11-23,N.C. A&T,South Carolina St.,Away,62.0,60.0
+2026-11-28,N.C. A&T,Delaware St.,Home,72.0,61.0
+2026-12-01,N.C. A&T,Washington Adventist,Home,90.0,67.0
 2026-11-02,N.C. Central,Georgia,Away,62.0,78.0
 2026-11-07,N.C. Central,Longwood,Away,75.0,80.0
 2026-11-11,N.C. Central,VMI,Away,51.0,65.0
 2026-11-13,N.C. Central,Liberty,Away,66.0,74.0
 2026-11-16,N.C. Central,Virginia-Lynchburg,Home,117.0,71.0
+2026-11-18,N.C. Central,George Mason,Away,60.0,83.0
+2026-11-23,N.C. Central,CarolinaU,Home,105.0,46.0
+2026-11-28,N.C. Central,Gardner-Webb,Away,69.0,82.0
+2026-12-01,N.C. Central,Toccoa Falls,Home,85.0,39.0
+2026-11-27,N.C. Wesleyan,East Carolina,Away,43.0,92.0
 2026-11-02,NC State,Campbell,Home,83.0,64.0
 2026-11-06,NC State,ETSU,Home,77.0,63.0
 2026-11-10,NC State,Presbyterian,Home,94.0,60.0
 2026-11-13,NC State,Troy,Home,81.0,62.0
+2026-11-19,NC State,Murray St.,Home,93.0,83.0
+2026-11-20,NC State,Seton Hall,Home,81.0,87.0
+2026-11-25,NC State,Norfolk St.,Home,80.0,49.0
+2026-11-28,NC State,Elon,Home,96.0,72.0
+2026-12-01,NC State,South Carolina,Home,68.0,72.0
 2026-11-02,NIU,Grambling,Home,87.0,89.0
 2026-11-05,NIU,Tulsa,Away,75.0,94.0
 2026-11-07,NIU,Dayton,Away,81.0,76.0
 2026-11-11,NIU,Clarke,Home,82.0,43.0
 2026-11-14,NIU,Bellarmine,Away,72.0,64.0
+2026-11-18,NIU,Marquette,Away,65.0,79.0
+2026-11-21,NIU,Bowling Green,Away,86.0,68.0
+2026-11-25,NIU,SIUE,Away,68.0,65.0
+2026-11-28,NIU,Eastern Ill.,Away,72.0,68.0
 2026-11-02,NJIT,Dayton,Away,58.0,89.0
 2026-11-05,NJIT,Iona,Away,49.0,72.0
 2026-11-08,NJIT,Saint Peter's,Home,54.0,52.0
 2026-11-10,NJIT,Rutgers,Away,64.0,101.0
 2026-11-11,NJIT,VCU,Away,49.0,87.0
 2026-11-14,NJIT,Fairfield,Away,60.0,63.0
+2026-11-18,NJIT,FDU,Away,66.0,78.0
+2026-11-22,NJIT,Boston College,Away,59.0,79.0
+2026-11-25,NJIT,Manhattan,Home,70.0,81.0
+2026-11-29,NJIT,Sacred Heart,Away,103.0,108.0
+2026-12-02,NJIT,Navy,Home,74.0,58.0
 2026-11-02,Navy,George Washington,Away,39.0,91.0
 2026-11-05,Navy,Delaware St.,Home,66.0,60.0
 2026-11-08,Navy,Central Penn,Home,102.0,46.0
 2026-11-11,Navy,Penn,Home,81.0,76.0
 2026-11-14,Navy,Hampton,Home,58.0,56.0
+2026-11-18,Navy,Georgetown,Away,53.0,84.0
+2026-11-21,Navy,Rider,Away,66.0,69.0
+2026-11-24,Navy,Penn St.-Berks,Home,97.0,46.0
+2026-11-27,Navy,Fairfield,Away,59.0,75.0
+2026-11-28,Navy,Central Conn. St.,Home,50.0,49.0
+2026-12-02,Navy,NJIT,Away,58.0,74.0
 2026-11-02,Nebraska,Le Moyne,Home,106.0,64.0
 2026-11-07,Nebraska,Providence,Home,67.0,58.0
 2026-11-11,Nebraska,Lindenwood,Home,94.0,60.0
 2026-11-15,Nebraska,Boise St.,Home,102.0,75.0
+2026-11-18,Nebraska,South Dakota,Home,73.0,47.0
+2026-11-22,Nebraska,Butler,Away,76.0,74.0
+2026-11-25,Nebraska,Southern U.,Home,101.0,72.0
+2026-12-02,Nebraska,Ohio St.,Home,75.0,85.0
+2026-11-20,Neumann,Lehigh,Away,38.0,79.0
 2026-11-02,Nevada,Robert Morris,Home,86.0,49.0
 2026-11-08,Nevada,Saint Mary's (CA),Home,96.0,95.0
 2026-11-11,Nevada,UC Santa Barbara,Away,63.0,76.0
 2026-11-14,Nevada,Utah Valley,Home,71.0,73.0
+2026-11-18,Nevada,Idaho,Home,91.0,74.0
+2026-11-23,Nevada,San Francisco,Home,71.0,62.0
+2026-11-24,Nevada,Santa Clara,Home,85.0,66.0
+2026-11-28,Nevada,Cal Poly Humboldt,Home,87.0,51.0
+2026-12-02,Nevada,Pacific,Home,79.0,64.0
 2026-11-02,New College (FL),FIU,Away,58.0,101.0
 2026-11-06,New College (FL),FGCU,Away,67.0,89.0
+2026-11-28,New College (FL),Stetson,Away,48.0,94.0
 2026-11-02,New Hampshire,Brown,Away,59.0,55.0
 2026-11-05,New Hampshire,Rider,Away,66.0,55.0
 2026-11-08,New Hampshire,Sacred Heart,Home,76.0,81.0
 2026-11-11,New Hampshire,Thomas (ME),Home,114.0,55.0
 2026-11-15,New Hampshire,Boston College,Away,55.0,67.0
+2026-11-18,New Hampshire,Stonehill,Away,90.0,70.0
+2026-11-21,New Hampshire,New Haven,Away,47.0,50.0
+2026-11-24,New Hampshire,Seton Hall,Away,27.0,73.0
+2026-11-29,New Hampshire,Holy Cross,Away,70.0,64.0
 2026-11-02,New Haven,Syracuse,Away,58.0,74.0
 2026-11-06,New Haven,Rutgers,Away,54.0,81.0
 2026-11-10,New Haven,Army West Point,Home,63.0,55.0
 2026-11-15,New Haven,Penn St.,Away,52.0,86.0
+2026-11-18,New Haven,MCLA,Home,96.0,50.0
+2026-11-21,New Haven,New Hampshire,Home,50.0,47.0
+2026-11-24,New Haven,Lindenwood,Away,63.0,60.0
+2026-11-29,New Haven,Mitchell,Home,84.0,49.0
+2026-12-01,New Haven,Delaware St.,Away,68.0,72.0
 2026-11-02,New Mexico,Utah Tech,Home,100.0,60.0
 2026-11-07,New Mexico,Northern Ariz.,Home,94.0,65.0
 2026-11-10,New Mexico,Little Rock,Home,94.0,69.0
 2026-11-14,New Mexico,Santa Clara,Away,85.0,90.0
+2026-11-21,New Mexico,Wichita St.,Away,60.0,85.0
+2026-11-25,New Mexico,Mississippi Val.,Home,100.0,77.0
+2026-11-29,New Mexico,Utah St.,Home,77.0,71.0
 2026-11-03,New Mexico St.,Western N.M.,Home,73.0,66.0
 2026-11-07,New Mexico St.,Gonzaga,Away,68.0,109.0
 2026-11-12,New Mexico St.,UTEP,Away,58.0,60.0
 2026-11-15,New Mexico St.,San Diego St.,Away,61.0,73.0
+2026-11-19,New Mexico St.,UTEP,Home,69.0,84.0
+2026-11-22,New Mexico St.,Robert Morris,Away,79.0,84.0
+2026-11-24,New Mexico St.,Ohio,Home,68.0,69.0
+2026-11-28,New Mexico St.,Denver,Home,65.0,54.0
 2026-11-06,Newberry,Col. of Charleston,Away,66.0,112.0
 2026-11-10,Newman,Missouri St.,Away,62.0,89.0
+2026-11-17,Newman,Kansas City,Away,64.0,68.0
 2026-11-02,Niagara,West Virginia,Away,46.0,91.0
 2026-11-07,Niagara,Morgan St.,Home,67.0,73.0
 2026-11-12,Niagara,Bowling Green,Away,76.0,88.0
 2026-11-15,Niagara,Iowa St.,Away,45.0,66.0
+2026-11-20,Niagara,Delaware St.,Away,103.0,101.0
+2026-11-27,Niagara,Lafayette,Away,54.0,82.0
+2026-11-28,Niagara,Le Moyne,Home,75.0,83.0
+2026-11-29,Niagara,Maine,Away,89.0,80.0
 2026-11-02,Nicholls,North American,Home,110.0,56.0
 2026-11-06,Nicholls,UAB,Away,63.0,70.0
 2026-11-10,Nicholls,Tulane,Away,63.0,77.0
 2026-11-14,Nicholls,Louisiana Tech,Home,71.0,68.0
 2026-11-17,Nicholls,Ole Miss,Away,41.0,76.0
+2026-11-21,Nicholls,Southern Miss.,Away,69.0,80.0
+2026-11-22,Nicholls,Troy,Home,77.0,78.0
+2026-11-29,Nicholls,Texas St.,Away,61.0,82.0
 2026-11-02,Norfolk St.,Regent,Home,68.0,45.0
 2026-11-04,Norfolk St.,Randolph,Home,78.0,71.0
 2026-11-08,Norfolk St.,William & Mary,Away,73.0,104.0
 2026-11-11,Norfolk St.,Old Dominion,Home,60.0,71.0
 2026-11-15,Norfolk St.,Georgia St.,Away,53.0,78.0
 2026-11-17,Norfolk St.,Georgia Tech,Away,79.0,93.0
+2026-11-21,Norfolk St.,UNCW,Home,80.0,89.0
+2026-11-25,Norfolk St.,NC State,Away,49.0,80.0
+2026-11-29,Norfolk St.,Washington,Away,59.0,68.0
+2026-12-01,Norfolk St.,Seattle U,Away,38.0,89.0
 2026-11-02,North Ala.,UC Davis,Away,79.0,75.0
 2026-11-05,North Ala.,Union (TN),Home,76.0,66.0
 2026-11-09,North Ala.,Oklahoma,Away,72.0,81.0
 2026-11-13,North Ala.,Miami (FL),Away,52.0,94.0
 2026-11-16,North Ala.,Fisk,Home,87.0,49.0
+2026-11-19,North Ala.,Tusculum,Home,74.0,67.0
+2026-11-24,North Ala.,Alabama A&M,Home,77.0,74.0
 2026-11-02,North American,Nicholls,Away,56.0,110.0
 2026-11-02,North Carolina,Western Caro.,Home,80.0,72.0
 2026-11-06,North Carolina,Wofford,Home,109.0,70.0
 2026-11-10,North Carolina,Wyoming,Home,76.0,63.0
 2026-11-13,North Carolina,Georgia,Home,70.0,78.0
+2026-11-20,North Carolina,Marshall,Home,88.0,72.0
+2026-11-23,North Carolina,Monmouth,Home,85.0,45.0
+2026-11-27,North Carolina,West Virginia,Home,59.0,72.0
+2026-12-01,North Carolina,Arkansas,Home,82.0,83.0
 2026-11-02,North Dakota,Minnesota,Away,50.0,85.0
 2026-11-07,North Dakota,Winthrop,Away,93.0,90.0
 2026-11-09,North Dakota,Clemson,Away,77.0,92.0
 2026-11-14,North Dakota,Montana,Home,71.0,80.0
 2026-11-17,North Dakota,SIUE,Home,83.0,78.0
+2026-11-19,North Dakota,Mayville St.,Home,91.0,66.0
+2026-11-24,North Dakota,Detroit Mercy,Away,77.0,67.0
+2026-11-25,North Dakota,Southeastern La.,Home,72.0,73.0
+2026-11-29,North Dakota,Green Bay,Away,75.0,67.0
+2026-12-01,North Dakota,Waldorf,Home,106.0,73.0
 2026-11-02,North Dakota St.,Minn.-Crookston,Home,90.0,59.0
 2026-11-04,North Dakota St.,Saint Mary's (CA),Away,64.0,105.0
 2026-11-06,North Dakota St.,San Francisco,Away,70.0,79.0
 2026-11-08,North Dakota St.,CSU Bakersfield,Away,80.0,91.0
 2026-11-13,North Dakota St.,Illinois St.,Home,82.0,81.0
 2026-11-15,North Dakota St.,CSU Bakersfield,Home,69.0,73.0
+2026-11-18,North Dakota St.,Colorado St.,Away,64.0,71.0
+2026-11-23,North Dakota St.,Wis.-Stout,Home,84.0,49.0
+2026-11-27,North Dakota St.,North Texas,Away,73.0,75.0
+2026-11-28,North Dakota St.,Drake,Home,70.0,82.0
+2026-11-29,North Dakota St.,Boise St.,Away,73.0,97.0
 2026-11-03,North Florida,California Baptist,Away,71.0,63.0
 2026-11-06,North Florida,UCLA,Away,63.0,114.0
 2026-11-09,North Florida,Miami (FL),Away,51.0,89.0
 2026-11-14,North Florida,The Citadel,Home,74.0,77.0
+2026-11-17,North Florida,Fort Lauderdale,Home,98.0,59.0
+2026-11-21,North Florida,Little Rock,Home,99.0,87.0
+2026-11-23,North Florida,Central Ark.,Home,66.0,80.0
+2026-11-25,North Florida,Warner,Home,100.0,68.0
+2026-11-28,North Florida,Columbia,Away,93.0,89.0
+2026-11-19,North Park,SIUE,Away,45.0,64.0
 2026-11-02,North Texas,Southwestern Christ.,Home,122.0,50.0
 2026-11-05,North Texas,McNeese,Home,77.0,67.0
 2026-11-11,North Texas,Santa Clara,Home,71.0,76.0
 2026-11-14,North Texas,South Alabama,Home,66.0,65.0
+2026-11-20,North Texas,App State,Away,75.0,81.0
+2026-11-27,North Texas,North Dakota St.,Home,75.0,73.0
+2026-11-28,North Texas,Boise St.,Away,71.0,84.0
+2026-11-29,North Texas,Drake,Away,62.0,47.0
 2026-11-02,Northeastern,Boston U.,Away,85.0,93.0
 2026-11-06,Northeastern,Virginia,Away,72.0,97.0
 2026-11-10,Northeastern,Harvard,Home,74.0,70.0
 2026-11-13,Northeastern,Yale,Home,84.0,73.0
+2026-11-19,Northeastern,Butler,Away,77.0,84.0
+2026-11-21,Northeastern,Stonehill,Away,82.0,95.0
+2026-11-25,Northeastern,Wisconsin,Away,54.0,91.0
+2026-11-27,Northeastern,Northwestern,Away,61.0,65.0
+2026-12-02,Northeastern,Holy Cross,Home,89.0,54.0
 2026-11-03,Northern Ariz.,UNLV,Away,77.0,89.0
 2026-11-07,Northern Ariz.,New Mexico,Away,65.0,94.0
 2026-11-10,Northern Ariz.,Arizona,Away,59.0,90.0
 2026-11-13,Northern Ariz.,Kentucky,Away,77.0,78.0
 2026-11-17,Northern Ariz.,Embry-Riddle (AZ),Home,72.0,59.0
+2026-11-21,Northern Ariz.,Cal Poly,Away,88.0,89.0
+2026-11-28,Northern Ariz.,CSU Bakersfield,Away,67.0,61.0
 2026-11-02,Northern Colo.,Colorado Col.,Home,117.0,64.0
 2026-11-06,Northern Colo.,Arizona St.,Away,63.0,90.0
 2026-11-10,Northern Colo.,Northern N.M.,Home,102.0,52.0
 2026-11-14,Northern Colo.,South Dakota St.,Away,46.0,71.0
+2026-11-18,Northern Colo.,BYU,Away,54.0,98.0
+2026-11-21,Northern Colo.,Justice U.,Home,89.0,66.0
+2026-11-24,Northern Colo.,Southeastern La.,Home,60.0,70.0
+2026-11-25,Northern Colo.,Detroit Mercy,Away,93.0,83.0
+2026-11-28,Northern Colo.,San Diego,Away,66.0,78.0
 2026-11-02,Northern Ky.,UTEP,Away,84.0,76.0
 2026-11-04,Northern Ky.,South Dakota,Away,102.0,94.0
 2026-11-06,Northern Ky.,Texas A&M,Away,67.0,104.0
 2026-11-10,Northern Ky.,Saint Louis,Away,63.0,125.0
 2026-11-14,Northern Ky.,Central Mich.,Home,57.0,68.0
+2026-11-19,Northern Ky.,Berea,Home,93.0,41.0
+2026-11-23,Northern Ky.,Ga. Southern,Home,79.0,84.0
+2026-11-25,Northern Ky.,Bellarmine,Home,52.0,66.0
+2026-12-02,Northern Ky.,Oakland,Away,84.0,75.0
 2026-11-10,Northern N.M.,Northern Colo.,Away,52.0,102.0
 2026-11-14,Northwest (WA),Washington St.,Away,87.0,123.0
+2026-11-19,Northwest Indian,Portland St.,Away,41.0,132.0
+2026-11-25,Northwest Indian,Montana St.,Away,43.0,110.0
 2026-11-02,Northwestern,Binghamton,Home,86.0,60.0
 2026-11-06,Northwestern,Stony Brook,Home,78.0,65.0
 2026-11-09,Northwestern,Boston U.,Home,72.0,55.0
 2026-11-13,Northwestern,DePaul,Home,47.0,67.0
 2026-11-16,Northwestern,Columbia,Home,53.0,75.0
+2026-11-20,Northwestern,Virginia Tech,Away,70.0,87.0
+2026-11-22,Northwestern,Dayton,Home,79.0,55.0
+2026-11-27,Northwestern,Northeastern,Home,65.0,61.0
+2026-12-01,Northwestern,Wisconsin,Home,73.0,82.0
 2026-11-07,Northwestern Okla.,Oral Roberts,Away,39.0,94.0
 2026-11-02,Northwestern St.,Baylor,Away,65.0,87.0
 2026-11-05,Northwestern St.,Mississippi St.,Away,44.0,82.0
 2026-11-07,Northwestern St.,Murray St.,Away,71.0,93.0
 2026-11-10,Northwestern St.,Millsaps,Home,77.0,49.0
 2026-11-14,Northwestern St.,Little Rock,Away,70.0,70.0
+2026-11-20,Northwestern St.,UT Arlington,Home,62.0,69.0
+2026-11-25,Northwestern St.,West Florida,Home,71.0,57.0
+2026-12-01,Northwestern St.,Ecclesia,Home,126.0,54.0
 2026-11-01,Notre Dame,Villanova,Away,74.0,72.0
 2026-11-05,Notre Dame,Mercyhurst,Home,83.0,56.0
 2026-11-09,Notre Dame,Eastern Ill.,Home,94.0,70.0
 2026-11-11,Notre Dame,South Carolina St.,Home,99.0,59.0
 2026-11-17,Notre Dame,Florida,Away,78.0,86.0
+2026-11-18,Notre Dame,Rutgers,Home,110.0,100.0
+2026-11-19,Notre Dame,Auburn,Away,78.0,73.0
+2026-11-24,Notre Dame,Central Mich.,Home,88.0,70.0
+2026-11-28,Notre Dame,Stonehill,Home,70.0,51.0
+2026-12-02,Notre Dame,Vanderbilt,Home,67.0,82.0
 2026-11-02,Notre Dame (MD),Delaware,Away,44.0,105.0
+2026-11-23,Notre Dame (MD),Howard,Away,73.0,101.0
 2026-11-02,Oakland,Michigan,Away,68.0,84.0
 2026-11-06,Oakland,Stanford,Away,63.0,81.0
 2026-11-07,Oakland,UC Santa Barbara,Away,67.0,90.0
 2026-11-09,Oakland,Alabama,Away,68.0,109.0
 2026-11-11,Oakland,Boise St.,Away,79.0,111.0
 2026-11-14,Oakland,UNI,Home,80.0,76.0
+2026-11-18,Oakland,Arizona St.,Away,65.0,68.0
+2026-11-20,Oakland,Purdue,Away,49.0,95.0
+2026-11-27,Oakland,Houston,Away,46.0,77.0
+2026-12-02,Oakland,Northern Ky.,Home,75.0,84.0
 2026-11-02,Oakwood,Alabama A&M,Away,57.0,90.0
 2026-11-02,Ohio,South Alabama,Away,86.0,77.0
 2026-11-07,Ohio,N.C. A&T,Home,80.0,70.0
 2026-11-13,Ohio,Purdue,Away,62.0,80.0
+2026-11-18,Ohio,Morehead St.,Home,91.0,77.0
+2026-11-24,Ohio,New Mexico St.,Away,69.0,68.0
+2026-11-25,Ohio,Rice,Home,74.0,82.0
+2026-12-02,Ohio,Toledo,Home,82.0,85.0
 2026-11-02,Ohio St.,BYU,Away,83.0,94.0
 2026-11-06,Ohio St.,Youngstown St.,Home,89.0,65.0
 2026-11-09,Ohio St.,Marshall,Home,84.0,74.0
 2026-11-13,Ohio St.,UConn,Away,68.0,84.0
 2026-11-16,Ohio St.,Prairie View,Home,86.0,59.0
+2026-11-19,Ohio St.,UMBC,Home,101.0,62.0
+2026-11-24,Ohio St.,Vanderbilt,Home,66.0,72.0
+2026-11-29,Ohio St.,Lipscomb,Home,93.0,71.0
+2026-12-02,Ohio St.,Nebraska,Away,85.0,75.0
 2026-11-11,Okla. Panhandle,Alabama St.,Away,60.0,66.0
 2026-11-02,Oklahoma,East Texas A&M,Home,64.0,68.0
 2026-11-06,Oklahoma,Mississippi Val.,Home,84.0,57.0
 2026-11-09,Oklahoma,North Ala.,Home,81.0,72.0
 2026-11-13,Oklahoma,FDU,Home,74.0,58.0
+2026-11-18,Oklahoma,Campbell,Home,87.0,78.0
+2026-11-24,Oklahoma,Pittsburgh,Away,68.0,79.0
+2026-11-26,Oklahoma,Purdue,Away,70.0,63.0
+2026-12-01,Oklahoma,Syracuse,Home,62.0,66.0
 2026-11-14,Oklahoma City,Oral Roberts,Away,39.0,82.0
 2026-11-02,Oklahoma St.,UIW,Home,91.0,60.0
 2026-11-06,Oklahoma St.,Queens (NC),Home,118.0,68.0
 2026-11-12,Oklahoma St.,Texas A&M,Away,69.0,88.0
 2026-11-16,Oklahoma St.,Central Ark.,Home,99.0,66.0
+2026-11-20,Oklahoma St.,Minnesota,Away,70.0,85.0
+2026-11-22,Oklahoma St.,Virginia Tech,Home,106.0,80.0
+2026-11-25,Oklahoma St.,Jackson St.,Home,93.0,58.0
+2026-11-29,Oklahoma St.,Tennessee St.,Home,85.0,69.0
+2026-12-02,Oklahoma St.,Grand Canyon,Home,77.0,58.0
 2026-11-02,Old Dominion,Western Mich.,Home,61.0,49.0
 2026-11-04,Old Dominion,Regent,Home,91.0,47.0
 2026-11-07,Old Dominion,Bucknell,Away,82.0,62.0
 2026-11-11,Old Dominion,Norfolk St.,Away,71.0,60.0
 2026-11-14,Old Dominion,Longwood,Home,80.0,74.0
 2026-11-17,Old Dominion,Virginia,Away,65.0,85.0
+2026-11-24,Old Dominion,Hampton,Home,71.0,59.0
+2026-11-27,Old Dominion,Virginia Tech,Away,61.0,70.0
+2026-12-01,Old Dominion,Drexel,Home,65.0,55.0
 2026-11-02,Old Westbury,Stony Brook,Away,47.0,97.0
 2026-11-05,Old Westbury,Columbia,Away,58.0,120.0
 2026-11-02,Ole Miss,Alcorn,Home,99.0,58.0
 2026-11-06,Ole Miss,Central Ark.,Home,92.0,60.0
 2026-11-10,Ole Miss,Southeastern La.,Home,91.0,51.0
 2026-11-17,Ole Miss,Nicholls,Home,76.0,41.0
+2026-11-23,Ole Miss,Clemson,Away,82.0,62.0
+2026-11-24,Ole Miss,BYU,Away,73.0,63.0
+2026-11-25,Ole Miss,Arizona,Away,73.0,84.0
+2026-12-01,Ole Miss,Virginia Tech,Away,72.0,66.0
 2026-11-02,Omaha,Mid-Amer. Christian,Home,73.0,65.0
 2026-11-06,Omaha,BYU,Away,67.0,108.0
 2026-11-07,Omaha,Utah St.,Away,56.0,90.0
 2026-11-10,Omaha,York (NE),Home,78.0,66.0
 2026-11-13,Omaha,Lindenwood,Home,67.0,56.0
 2026-11-17,Omaha,Lamar University,Home,74.0,104.0
+2026-11-25,Omaha,UC Davis,Away,78.0,80.0
+2026-11-26,Omaha,Pacific,Home,62.0,71.0
+2026-11-27,Omaha,Jacksonville St.,Away,78.0,69.0
 2026-11-02,Oral Roberts,Central Ark.,Away,55.0,85.0
 2026-11-07,Oral Roberts,Northwestern Okla.,Home,94.0,39.0
 2026-11-11,Oral Roberts,Tulsa,Away,71.0,80.0
 2026-11-14,Oral Roberts,Oklahoma City,Home,82.0,39.0
 2026-11-17,Oral Roberts,SMU,Away,72.0,76.0
+2026-11-21,Oral Roberts,A&M-Corpus Christi,Home,78.0,74.0
+2026-11-24,Oral Roberts,UT Arlington,Away,84.0,80.0
+2026-11-27,Oral Roberts,Missouri St.,Home,72.0,66.0
 2026-11-02,Oregon,Montana,Home,87.0,69.0
 2026-11-06,Oregon,Eastern Wash.,Home,98.0,71.0
 2026-11-11,Oregon,Mississippi Val.,Home,100.0,66.0
+2026-11-19,Oregon,Oregon St.,Home,71.0,82.0
+2026-11-24,Oregon,St. John's (NY),Away,79.0,90.0
+2026-11-26,Oregon,Texas Tech,Home,59.0,62.0
+2026-11-27,Oregon,Maryland,Home,88.0,73.0
+2026-12-01,Oregon,UCLA,Away,73.0,88.0
 2026-11-02,Oregon St.,Weber St.,Home,102.0,61.0
 2026-11-06,Oregon St.,California Baptist,Home,96.0,68.0
 2026-11-09,Oregon St.,Eastern Wash.,Home,94.0,84.0
 2026-11-13,Oregon St.,Mississippi Val.,Home,81.0,65.0
 2026-11-16,Oregon St.,East Texas A&M,Home,109.0,71.0
+2026-11-19,Oregon St.,Oregon,Away,82.0,71.0
+2026-11-23,Oregon St.,Tulsa,Away,69.0,66.0
+2026-11-24,Oregon St.,San Francisco,Home,87.0,73.0
+2026-11-29,Oregon St.,Milwaukee,Home,85.0,76.0
 2026-11-02,Ottawa (KS),Tulsa,Away,50.0,98.0
 2026-11-03,Pacific,Bethesda (CA),Home,102.0,47.0
 2026-11-07,Pacific,Bradley,Away,63.0,52.0
 2026-11-11,Pacific,Long Beach St.,Away,59.0,62.0
 2026-11-15,Pacific,Air Force,Home,93.0,69.0
+2026-11-17,Pacific,Pacific Union,Home,96.0,41.0
+2026-11-21,Pacific,Bradley,Home,63.0,62.0
+2026-11-25,Pacific,Jacksonville St.,Home,76.0,83.0
+2026-11-26,Pacific,Omaha,Away,71.0,62.0
+2026-11-27,Pacific,UC Davis,Away,78.0,61.0
+2026-12-02,Pacific,Nevada,Away,64.0,79.0
+2026-11-17,Pacific Union,Pacific,Away,41.0,96.0
+2026-11-20,Paine,West Ga.,Away,56.0,105.0
 2026-11-02,Paul Quinn,Prairie View,Away,65.0,86.0
+2026-11-28,Paul Quinn,Sam Houston,Away,61.0,73.0
 2026-11-05,Penn,Illinois,Away,70.0,112.0
 2026-11-09,Penn,Howard,Home,78.0,65.0
 2026-11-11,Penn,Navy,Away,76.0,81.0
 2026-11-14,Penn,Saint Joseph's,Away,77.0,83.0
 2026-11-16,Penn,DeSales,Home,75.0,53.0
+2026-11-21,Penn,La Salle,Away,83.0,73.0
+2026-11-24,Penn,Drexel,Home,89.0,74.0
+2026-11-27,Penn,Towson,Home,61.0,72.0
+2026-11-28,Penn,Bucknell,Home,83.0,68.0
 2026-11-02,Penn St.,Canisius,Home,97.0,57.0
 2026-11-05,Penn St.,Chattanooga,Home,97.0,93.0
 2026-11-08,Penn St.,Pittsburgh,Home,76.0,82.0
 2026-11-12,Penn St.,Mercyhurst,Home,72.0,57.0
 2026-11-15,Penn St.,New Haven,Home,86.0,52.0
+2026-11-18,Penn St.,IU Indy,Home,81.0,74.0
+2026-11-25,Penn St.,Memphis,Home,70.0,83.0
+2026-11-27,Penn St.,Mississippi St.,Away,68.0,63.0
+2026-12-01,Penn St.,UAlbany,Home,97.0,64.0
+2026-11-23,Penn St. Brandywine,La Salle,Away,42.0,90.0
+2026-11-25,Penn St.-Abington,Saint Joseph's,Away,48.0,104.0
+2026-11-21,Penn St.-Behrend,Colgate,Away,55.0,87.0
+2026-11-24,Penn St.-Berks,Navy,Away,46.0,97.0
 2026-11-10,Penn St.-Lehigh Val.,Lafayette,Away,46.0,89.0
 2026-11-09,Penn St.-Schuylkill,Buffalo,Away,65.0,107.0
 2026-11-07,Penn St.-Shenango,Mercyhurst,Away,50.0,89.0
+2026-12-02,Penn St.-York,Towson,Away,65.0,93.0
 2026-11-02,Pepperdine,Cornell,Away,85.0,86.0
 2026-11-05,Pepperdine,La Sierra,Home,106.0,66.0
 2026-11-07,Pepperdine,Bethesda (CA),Home,116.0,43.0
 2026-11-11,Pepperdine,Sam Houston,Away,77.0,85.0
+2026-11-19,Pepperdine,UC Santa Barbara,Home,80.0,88.0
+2026-11-20,Pepperdine,West Coast Baptist,Home,140.0,54.0
+2026-11-23,Pepperdine,UNC Greensboro,Home,89.0,62.0
+2026-11-25,Pepperdine,CSU Bakersfield,Home,70.0,68.0
+2026-11-28,Pepperdine,Lehigh,Home,88.0,82.0
+2026-12-01,Pepperdine,Abilene Christian,Away,62.0,71.0
+2026-11-30,Peru St.,Kansas City,Away,57.0,102.0
 2026-11-02,Pfeiffer,Longwood,Away,67.0,123.0
+2026-12-02,Piedmont,Western Caro.,Away,49.0,117.0
 2026-11-02,Pittsburgh,Rider,Home,95.0,57.0
 2026-11-05,Pittsburgh,Buffalo,Home,80.0,61.0
 2026-11-08,Pittsburgh,Penn St.,Away,82.0,76.0
 2026-11-13,Pittsburgh,Butler,Away,76.0,64.0
 2026-11-17,Pittsburgh,Villanova,Home,81.0,61.0
+2026-11-20,Pittsburgh,Central Mich.,Home,104.0,82.0
+2026-11-24,Pittsburgh,Oklahoma,Home,79.0,68.0
+2026-11-26,Pittsburgh,DePaul,Home,71.0,64.0
+2026-12-01,Pittsburgh,Missouri,Away,74.0,61.0
 2026-11-14,Plattsburgh St.,Vermont,Away,59.0,104.0
+2026-11-29,Point U.,Samford,Away,63.0,108.0
 2026-11-02,Portland,Willamette,Home,133.0,89.0
 2026-11-06,Portland,UT Arlington,Home,85.0,89.0
 2026-11-08,Portland,Bethesda (CA),Away,130.0,56.0
 2026-11-10,Portland,Hawaii,Away,73.0,66.0
 2026-11-13,Portland,East Texas A&M,Home,88.0,94.0
+2026-11-18,Portland,Colorado,Away,77.0,74.0
+2026-11-21,Portland,Fordham,Away,69.0,87.0
+2026-11-22,Portland,California Baptist,Away,71.0,79.0
+2026-11-29,Portland,Stanford,Away,60.0,81.0
+2026-12-01,Portland,UC Davis,Away,66.0,60.0
 2026-11-03,Portland St.,Lewis & Clark,Home,111.0,59.0
 2026-11-07,Portland St.,Seattle U,Away,60.0,79.0
 2026-11-11,Portland St.,Colorado St.,Away,71.0,87.0
 2026-11-14,Portland St.,San Francisco,Away,84.0,68.0
 2026-11-16,Portland St.,Saint Mary's (CA),Away,78.0,94.0
+2026-11-19,Portland St.,Northwest Indian,Home,132.0,41.0
+2026-11-22,Portland St.,Cal St. Fullerton,Home,75.0,92.0
+2026-11-25,Portland St.,UC Riverside,Away,72.0,65.0
+2026-11-28,Portland St.,Southern Ill.,Away,85.0,80.0
 2026-11-02,Prairie View,Paul Quinn,Home,86.0,65.0
 2026-11-05,Prairie View,Biblical Stud. (TX),Home,103.0,90.0
 2026-11-07,Prairie View,UTRGV,Away,63.0,68.0
 2026-11-10,Prairie View,SMU,Away,63.0,98.0
 2026-11-13,Prairie View,Vanderbilt,Away,62.0,89.0
 2026-11-16,Prairie View,Ohio St.,Away,59.0,86.0
+2026-11-25,Prairie View,Marshall,Away,58.0,64.0
+2026-11-28,Prairie View,Iowa,Away,47.0,88.0
 2026-11-02,Presbyterian,St. Thomas (MN),Home,78.0,87.0
 2026-11-06,Presbyterian,Georgia,Away,77.0,91.0
 2026-11-10,Presbyterian,NC State,Away,60.0,94.0
+2026-11-18,Presbyterian,Mercer,Home,88.0,84.0
+2026-11-21,Presbyterian,Tennessee Tech,Away,69.0,97.0
+2026-11-24,Presbyterian,Carolina Christian,Home,123.0,46.0
+2026-11-28,Presbyterian,Sacramento St.,Home,74.0,72.0
+2026-12-02,Presbyterian,Butler,Away,70.0,74.0
 2026-11-02,Princeton,Carnegie Mellon,Home,78.0,46.0
 2026-11-05,Princeton,Hofstra,Home,60.0,58.0
 2026-11-08,Princeton,Siena,Away,68.0,82.0
 2026-11-11,Princeton,Stony Brook,Home,69.0,59.0
 2026-11-15,Princeton,Rhode Island,Away,72.0,79.0
+2026-11-20,Princeton,Monmouth,Home,75.0,64.0
+2026-11-25,Princeton,Liberty,Away,79.0,72.0
+2026-11-27,Princeton,UNCW,Away,66.0,68.0
+2026-11-28,Princeton,St. Thomas (MN),Home,77.0,76.0
 2026-11-02,Providence,Maine,Home,83.0,56.0
 2026-11-07,Providence,Nebraska,Away,58.0,67.0
 2026-11-10,Providence,Bryant,Home,78.0,55.0
 2026-11-14,Providence,Colorado,Home,67.0,53.0
 2026-11-17,Providence,Sacred Heart,Home,86.0,67.0
+2026-11-23,Providence,VCU,Home,72.0,66.0
+2026-11-24,Providence,Arizona,Away,66.0,84.0
+2026-11-25,Providence,BYU,Home,82.0,85.0
+2026-12-01,Providence,Stonehill,Home,61.0,52.0
 2026-11-02,Purdue,Gonzaga,Away,72.0,78.0
 2026-11-06,Purdue,Valparaiso,Home,80.0,83.0
 2026-11-09,Purdue,Illinois St.,Home,76.0,59.0
 2026-11-13,Purdue,Ohio,Home,80.0,62.0
 2026-11-17,Purdue,Lipscomb,Home,95.0,78.0
+2026-11-20,Purdue,Oakland,Home,95.0,49.0
+2026-11-24,Purdue,DePaul,Home,56.0,65.0
+2026-11-26,Purdue,Oklahoma,Home,63.0,70.0
+2026-12-01,Purdue,Iowa,Home,66.0,67.0
 2026-11-03,Purdue Fort Wayne,Duquesne,Away,71.0,78.0
 2026-11-07,Purdue Fort Wayne,Albion,Home,103.0,65.0
 2026-11-12,Purdue Fort Wayne,Western Mich.,Home,59.0,81.0
 2026-11-15,Purdue Fort Wayne,Eastern Ill.,Away,86.0,74.0
+2026-11-18,Purdue Fort Wayne,Bradley,Away,78.0,73.0
+2026-11-21,Purdue Fort Wayne,Calumet Col.,Home,99.0,53.0
+2026-11-24,Purdue Fort Wayne,Southeast Mo. St.,Away,80.0,75.0
+2026-11-28,Purdue Fort Wayne,Wofford,Home,92.0,87.0
+2026-12-02,Purdue Fort Wayne,Detroit Mercy,Home,58.0,65.0
 2026-11-02,Queens (NC),Winthrop,Home,103.0,98.0
 2026-11-04,Queens (NC),LMU (CA),Away,96.0,95.0
 2026-11-06,Queens (NC),Oklahoma St.,Away,68.0,118.0
 2026-11-10,Queens (NC),BYU,Away,82.0,98.0
 2026-11-14,Queens (NC),Wofford,Home,97.0,90.0
+2026-11-21,Queens (NC),LSU,Away,75.0,106.0
+2026-11-24,Queens (NC),Wofford,Away,77.0,86.0
+2026-11-29,Queens (NC),Houston,Away,60.0,95.0
+2026-12-02,Queens (NC),Coastal Carolina,Home,86.0,62.0
 2026-11-02,Quinnipiac,Michigan St.,Away,59.0,96.0
 2026-11-05,Quinnipiac,Bryant,Home,66.0,56.0
 2026-11-08,Quinnipiac,Vermont,Away,79.0,76.0
 2026-11-12,Quinnipiac,Monmouth,Home,70.0,74.0
 2026-11-15,Quinnipiac,Central Conn. St.,Away,67.0,72.0
+2026-11-19,Quinnipiac,Maine,Home,67.0,69.0
+2026-11-24,Quinnipiac,Emerson,Home,85.0,57.0
+2026-11-29,Quinnipiac,Yale,Away,56.0,63.0
+2026-11-23,RIT,Buffalo,Away,47.0,93.0
 2026-11-02,Radford,San Francisco,Away,62.0,76.0
 2026-11-04,Radford,California,Away,70.0,84.0
 2026-11-09,Radford,Tennessee,Away,47.0,70.0
 2026-11-14,Radford,Shenandoah,Home,102.0,63.0
+2026-11-18,Radford,Furman,Home,71.0,78.0
+2026-11-21,Radford,Chattanooga,Away,73.0,65.0
+2026-11-27,Radford,American,Away,62.0,64.0
+2026-11-28,Radford,Hampton,Home,74.0,54.0
+2026-11-29,Radford,UMass Lowell,Away,76.0,69.0
+2026-12-02,Randall,Tarleton St.,Away,49.0,93.0
 2026-11-04,Randolph,Norfolk St.,Away,71.0,78.0
 2026-11-02,Regent,Norfolk St.,Away,45.0,68.0
 2026-11-04,Regent,Old Dominion,Away,47.0,91.0
@@ -1283,77 +2353,136 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-10,Rhode Island,Maine,Home,71.0,65.0
 2026-11-12,Rhode Island,UMES,Home,67.0,47.0
 2026-11-15,Rhode Island,Princeton,Home,79.0,72.0
+2026-11-20,Rhode Island,Liberty,Away,68.0,71.0
+2026-11-22,Rhode Island,UAB,Away,79.0,64.0
+2026-11-25,Rhode Island,American Int'l,Home,98.0,89.0
+2026-12-01,Rhode Island,Brown,Home,78.0,63.0
 2026-11-02,Rhode Island Col.,UAlbany,Away,67.0,74.0
 2026-11-02,Rice,Dallas Christian,Home,100.0,55.0
 2026-11-05,Rice,East Texas A&M,Home,71.0,72.0
 2026-11-09,Rice,Stanford,Away,73.0,91.0
 2026-11-14,Rice,SFA,Away,81.0,78.0
 2026-11-17,Rice,A&M-Corpus Christi,Home,81.0,74.0
+2026-11-22,Rice,Lamar University,Home,85.0,81.0
+2026-11-24,Rice,UIC,Home,68.0,67.0
+2026-11-25,Rice,Ohio,Away,82.0,74.0
+2026-11-29,Rice,Arkansas St.,Away,115.0,118.0
 2026-11-02,Richmond,UNC Asheville,Home,100.0,77.0
 2026-11-05,Richmond,Southern Va.,Home,107.0,46.0
 2026-11-08,Richmond,Temple,Away,79.0,53.0
 2026-11-12,Richmond,Southern Ill.,Away,70.0,80.0
 2026-11-16,Richmond,Virginia Tech,Away,68.0,85.0
+2026-11-20,Richmond,Western Ky.,Home,68.0,82.0
+2026-11-22,Richmond,Liberty,Away,92.0,88.0
+2026-11-25,Richmond,Bethune-Cookman,Home,86.0,79.0
+2026-11-28,Richmond,VMI,Home,89.0,87.0
+2026-12-01,Richmond,East Carolina,Away,87.0,79.0
 2026-11-02,Rider,Pittsburgh,Away,57.0,95.0
 2026-11-05,Rider,New Hampshire,Home,55.0,66.0
 2026-11-08,Rider,Binghamton,Away,63.0,75.0
 2026-11-11,Rider,Wm. Paterson,Home,83.0,53.0
 2026-11-14,Rider,Villanova,Away,62.0,99.0
 2026-11-17,Rider,Miami (FL),Away,48.0,95.0
+2026-11-21,Rider,Navy,Home,69.0,66.0
+2026-11-24,Rider,Loyola Maryland,Away,54.0,71.0
+2026-11-28,Rider,Army West Point,Away,64.0,65.0
+2026-11-30,Rider,UConn,Away,49.0,103.0
 2026-11-08,Ripon,Milwaukee,Away,48.0,99.0
 2026-11-02,Rivier,UMass Lowell,Away,57.0,121.0
 2026-11-02,Robert Morris,Nevada,Away,49.0,86.0
 2026-11-06,Robert Morris,UIC,Away,56.0,79.0
 2026-11-11,Robert Morris,Arkansas,Away,53.0,76.0
 2026-11-15,Robert Morris,Capital,Home,94.0,45.0
+2026-11-19,Robert Morris,Toledo,Away,76.0,83.0
+2026-11-22,Robert Morris,New Mexico St.,Home,84.0,79.0
+2026-11-24,Robert Morris,Lamar University,Away,62.0,87.0
+2026-11-28,Robert Morris,UNI,Away,60.0,71.0
+2026-12-02,Robert Morris,IU Indy,Away,67.0,70.0
 2026-11-06,Roberts Wesleyan,Kent St.,Away,50.0,102.0
 2026-11-06,Rutgers,New Haven,Home,81.0,54.0
 2026-11-10,Rutgers,NJIT,Home,101.0,64.0
 2026-11-13,Rutgers,Bryant,Home,72.0,51.0
 2026-11-17,Rutgers,Houston,Away,73.0,85.0
+2026-11-18,Rutgers,Notre Dame,Away,100.0,110.0
+2026-11-19,Rutgers,UNLV,Away,89.0,70.0
+2026-11-24,Rutgers,Sacred Heart,Home,106.0,73.0
+2026-12-01,Rutgers,Indiana,Away,61.0,77.0
+2026-11-21,S'western Adventist,Abilene Christian,Away,68.0,87.0
+2026-11-30,S'western Adventist,A&M-Corpus Christi,Away,36.0,79.0
 2026-11-02,SFA,Lyon,Home,120.0,61.0
 2026-11-06,SFA,Texas Lutheran,Home,89.0,32.0
 2026-11-11,SFA,Abilene Christian,Away,76.0,71.0
 2026-11-14,SFA,Rice,Home,78.0,81.0
+2026-11-20,SFA,Indiana St.,Home,86.0,76.0
+2026-11-22,SFA,Temple,Home,72.0,70.0
+2026-11-23,SFA,Utah Valley,Away,77.0,72.0
+2026-12-01,SFA,SMU,Away,92.0,98.0
 2026-11-02,SIUE,Eureka,Home,91.0,39.0
 2026-11-04,SIUE,Concordia Chicago,Home,85.0,61.0
 2026-11-07,SIUE,Lipscomb,Away,77.0,78.0
 2026-11-09,SIUE,Missouri,Away,58.0,96.0
 2026-11-13,SIUE,Duke,Away,47.0,90.0
 2026-11-17,SIUE,North Dakota,Away,78.0,83.0
+2026-11-19,SIUE,North Park,Home,64.0,45.0
+2026-11-25,SIUE,NIU,Home,65.0,68.0
+2026-11-29,SIUE,UTSA,Home,81.0,65.0
+2026-12-02,SIUE,Indiana St.,Away,55.0,69.0
 2026-11-02,SMU,Southern U.,Home,85.0,72.0
 2026-11-05,SMU,VMI,Home,95.0,70.0
 2026-11-10,SMU,Prairie View,Home,98.0,63.0
 2026-11-13,SMU,Ball St.,Home,90.0,65.0
 2026-11-17,SMU,Oral Roberts,Home,76.0,72.0
+2026-11-20,SMU,South Alabama,Home,101.0,55.0
+2026-11-25,SMU,Utah St.,Home,59.0,93.0
+2026-11-26,SMU,LSU,Home,86.0,95.0
+2026-12-01,SMU,SFA,Home,98.0,92.0
 2026-11-17,SUNY Potsdam,Stony Brook,Away,47.0,104.0
 2026-11-02,Sacramento St.,Jessup,Home,90.0,74.0
 2026-11-07,Sacramento St.,Santa Clara,Away,77.0,83.0
 2026-11-14,Sacramento St.,UC Davis,Home,56.0,75.0
+2026-11-19,Sacramento St.,Stanford,Away,65.0,78.0
+2026-11-28,Sacramento St.,Presbyterian,Away,72.0,74.0
 2026-11-02,Sacred Heart,Coast Guard,Home,111.0,44.0
 2026-11-05,Sacred Heart,Maine,Home,72.0,74.0
 2026-11-08,Sacred Heart,New Hampshire,Away,81.0,76.0
 2026-11-12,Sacred Heart,Central Conn. St.,Home,75.0,79.0
 2026-11-17,Sacred Heart,Providence,Away,67.0,86.0
+2026-11-24,Sacred Heart,Rutgers,Away,73.0,106.0
+2026-11-29,Sacred Heart,NJIT,Home,108.0,103.0
 2026-11-04,Saint Joseph's,Longwood,Home,82.0,73.0
 2026-11-07,Saint Joseph's,Lafayette,Home,67.0,57.0
 2026-11-11,Saint Joseph's,South Fla.,Home,83.0,80.0
 2026-11-14,Saint Joseph's,Penn,Home,83.0,77.0
 2026-11-17,Saint Joseph's,Wagner,Home,84.0,65.0
+2026-11-20,Saint Joseph's,Drexel,Away,64.0,75.0
+2026-11-25,Saint Joseph's,Penn St.-Abington,Home,104.0,48.0
+2026-11-28,Saint Joseph's,Monmouth,Away,79.0,68.0
 2026-11-02,Saint Louis,Lehigh,Home,92.0,67.0
 2026-11-06,Saint Louis,Missouri,Away,90.0,84.0
 2026-11-10,Saint Louis,Northern Ky.,Home,125.0,63.0
 2026-11-15,Saint Louis,High Point,Home,58.0,68.0
+2026-11-20,Saint Louis,Saint Mary's (CA),Away,78.0,95.0
+2026-11-24,Saint Louis,Grand Canyon,Away,88.0,91.0
+2026-11-26,Saint Louis,Stanford,Home,66.0,64.0
+2026-11-29,Saint Louis,South Fla.,Away,84.0,87.0
 2026-11-02,Saint Mary's (CA),Illinois St.,Home,90.0,85.0
 2026-11-04,Saint Mary's (CA),North Dakota St.,Home,105.0,64.0
 2026-11-08,Saint Mary's (CA),Nevada,Away,95.0,96.0
 2026-11-13,Saint Mary's (CA),UIC,Home,84.0,61.0
 2026-11-16,Saint Mary's (CA),Portland St.,Home,94.0,78.0
+2026-11-20,Saint Mary's (CA),Saint Louis,Home,95.0,78.0
+2026-11-22,Saint Mary's (CA),Menlo,Home,94.0,78.0
+2026-11-26,Saint Mary's (CA),UCLA,Home,85.0,70.0
+2026-11-27,Saint Mary's (CA),Texas,Home,73.0,76.0
+2026-12-01,Saint Mary's (CA),Hofstra,Home,81.0,71.0
 2026-11-02,Saint Peter's,Seton Hall,Away,42.0,66.0
 2026-11-05,Saint Peter's,Binghamton,Home,55.0,58.0
 2026-11-08,Saint Peter's,NJIT,Away,52.0,54.0
 2026-11-11,Saint Peter's,South Carolina,Away,41.0,77.0
 2026-11-17,Saint Peter's,UMass Lowell,Away,51.0,66.0
+2026-11-21,Saint Peter's,Stony Brook,Home,52.0,67.0
+2026-11-25,Saint Peter's,Columbia,Away,44.0,65.0
+2026-12-02,Saint Peter's,Manhattan,Away,79.0,72.0
 2026-11-02,Saint Vincent,Delaware St.,Away,52.0,86.0
 2026-11-04,Salish-Kootenai,Montana,Away,40.0,105.0
 2026-11-03,Sam Houston,Alabama,Away,74.0,96.0
@@ -1361,46 +2490,88 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,Sam Houston,Pepperdine,Home,85.0,77.0
 2026-11-13,Sam Houston,Illinois,Away,86.0,108.0
 2026-11-17,Sam Houston,Wyoming,Away,79.0,81.0
+2026-11-20,Sam Houston,Boise St.,Away,83.0,69.0
+2026-11-24,Sam Houston,Washington St.,Away,73.0,80.0
+2026-11-28,Sam Houston,Paul Quinn,Home,73.0,61.0
 2026-11-02,Samford,Berry,Home,87.0,58.0
 2026-11-07,Samford,UNLV,Away,79.0,88.0
 2026-11-13,Samford,Wright St.,Home,66.0,90.0
+2026-11-18,Samford,USC Upstate,Away,74.0,64.0
+2026-11-22,Samford,UNC Asheville,Home,80.0,77.0
+2026-11-24,Samford,Georgia Tech,Away,92.0,81.0
+2026-11-29,Samford,Point U.,Home,108.0,63.0
+2026-12-02,Samford,UAB,Away,85.0,83.0
 2026-11-02,San Diego,Biola,Home,79.0,62.0
 2026-11-06,San Diego,Tarleton St.,Home,96.0,90.0
 2026-11-10,San Diego,Colorado,Away,75.0,83.0
 2026-11-13,San Diego,Chicago St.,Home,87.0,67.0
+2026-11-18,San Diego,UC Riverside,Home,71.0,62.0
+2026-11-21,San Diego,UC Irvine,Away,67.0,64.0
+2026-11-22,San Diego,Fordham,Home,80.0,58.0
+2026-11-28,San Diego,Northern Colo.,Home,78.0,66.0
+2026-12-01,San Diego,Hawaii,Home,69.0,68.0
 2026-11-03,San Diego St.,Cal St. Fullerton,Home,102.0,78.0
 2026-11-07,San Diego St.,Colorado,Home,77.0,66.0
 2026-11-11,San Diego St.,Bethune-Cookman,Home,88.0,75.0
 2026-11-15,San Diego St.,New Mexico St.,Home,73.0,61.0
+2026-11-18,San Diego St.,Texas Southern,Home,97.0,51.0
+2026-11-24,San Diego St.,Iowa St.,Away,68.0,81.0
+2026-11-26,San Diego St.,Maryland,Home,75.0,71.0
+2026-11-27,San Diego St.,Texas Tech,Away,75.0,78.0
 2026-11-02,San Fran. St.,UC Santa Barbara,Away,55.0,85.0
 2026-11-02,San Francisco,Radford,Home,76.0,62.0
 2026-11-06,San Francisco,North Dakota St.,Home,79.0,70.0
 2026-11-10,San Francisco,Montana,Home,63.0,58.0
 2026-11-14,San Francisco,Portland St.,Home,68.0,84.0
+2026-11-18,San Francisco,Louisiana,Home,77.0,56.0
+2026-11-23,San Francisco,Nevada,Away,62.0,71.0
+2026-11-24,San Francisco,Oregon St.,Away,73.0,87.0
+2026-11-28,San Francisco,Bethune-Cookman,Home,75.0,74.0
 2026-11-02,San Jose St.,UTSA,Home,95.0,74.0
 2026-11-07,San Jose St.,UC Irvine,Away,79.0,91.0
 2026-11-12,San Jose St.,UC Riverside,Home,75.0,80.0
 2026-11-15,San Jose St.,Alabama St.,Home,80.0,68.0
+2026-11-18,San Jose St.,Fresno St.,Home,92.0,86.0
+2026-11-23,San Jose St.,Loyola Chicago,Home,63.0,72.0
+2026-11-24,San Jose St.,UC San Diego,Away,88.0,79.0
+2026-11-28,San Jose St.,Utah Valley,Away,81.0,66.0
 2026-11-02,Santa Clara,Towson,Home,89.0,70.0
 2026-11-04,Santa Clara,Milwaukee,Home,95.0,72.0
 2026-11-07,Santa Clara,Sacramento St.,Home,83.0,77.0
 2026-11-11,Santa Clara,North Texas,Away,76.0,71.0
 2026-11-14,Santa Clara,New Mexico,Home,90.0,85.0
+2026-11-19,Santa Clara,VCU,Home,77.0,83.0
+2026-11-23,Santa Clara,Illinois St.,Away,102.0,99.0
+2026-11-24,Santa Clara,Nevada,Away,66.0,85.0
+2026-11-28,Santa Clara,Utah Tech,Home,79.0,52.0
 2026-11-02,Schreiner,Lamar University,Away,62.0,124.0
 2026-11-03,Seattle U,Hawaii,Away,73.0,74.0
 2026-11-07,Seattle U,Portland St.,Home,79.0,60.0
 2026-11-11,Seattle U,UTSA,Home,59.0,86.0
 2026-11-15,Seattle U,Idaho St.,Home,77.0,70.0
 2026-11-17,Seattle U,California Baptist,Away,83.0,54.0
+2026-11-22,Seattle U,UC San Diego,Home,90.0,64.0
+2026-11-23,Seattle U,Loyola Chicago,Home,76.0,63.0
+2026-11-28,Seattle U,UC Irvine,Home,80.0,83.0
+2026-12-01,Seattle U,Norfolk St.,Home,89.0,38.0
 2026-11-02,Seton Hall,Saint Peter's,Home,66.0,42.0
 2026-11-05,Seton Hall,LIU,Home,67.0,60.0
 2026-11-09,Seton Hall,Charlotte,Home,68.0,62.0
 2026-11-13,Seton Hall,Alabama,Away,76.0,82.0
+2026-11-19,Seton Hall,Wisconsin,Away,74.0,69.0
+2026-11-20,Seton Hall,NC State,Away,87.0,81.0
+2026-11-24,Seton Hall,New Hampshire,Home,73.0,27.0
+2026-11-28,Seton Hall,Siena,Home,92.0,89.0
 2026-11-14,Shenandoah,Radford,Away,63.0,102.0
 2026-11-02,Siena,Bryant,Away,75.0,80.0
 2026-11-08,Siena,Princeton,Home,82.0,68.0
 2026-11-10,Siena,Dayton,Away,99.0,89.0
 2026-11-14,Siena,Brown,Home,79.0,74.0
+2026-11-18,Siena,St. John's (NY),Away,72.0,119.0
+2026-11-21,Siena,Bucknell,Away,93.0,87.0
+2026-11-24,Siena,Vermont,Home,98.0,88.0
+2026-11-28,Siena,Seton Hall,Away,89.0,92.0
+2026-11-17,Simon Fraser,Washington,Away,59.0,96.0
 2026-11-09,Simpson,Western Ill.,Away,48.0,90.0
 2026-11-02,South Alabama,Ohio,Home,77.0,86.0
 2026-11-05,South Alabama,Jacksonville St.,Home,83.0,80.0
@@ -1408,84 +2579,160 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-12,South Alabama,LMU (CA),Home,79.0,72.0
 2026-11-14,South Alabama,North Texas,Away,65.0,66.0
 2026-11-17,South Alabama,Spring Hill,Home,122.0,69.0
+2026-11-20,South Alabama,SMU,Away,55.0,101.0
+2026-11-22,South Alabama,West Florida,Home,79.0,66.0
+2026-11-24,South Alabama,Florida A&M,Home,74.0,49.0
+2026-11-27,South Alabama,Fresno St.,Home,61.0,81.0
+2026-11-27,South Alabama,Fresno St.,Home,61.0,81.0
+2026-11-28,South Alabama,South Dakota St.,Away,82.0,72.0
 2026-11-03,South Carolina,Stetson,Home,81.0,55.0
 2026-11-08,South Carolina,Southeast Mo. St.,Home,78.0,68.0
 2026-11-11,South Carolina,Saint Peter's,Home,77.0,41.0
 2026-11-14,South Carolina,Gardner-Webb,Home,79.0,62.0
+2026-11-18,South Carolina,Elon,Home,80.0,72.0
+2026-11-25,South Carolina,Southern California,Away,69.0,71.0
+2026-11-26,South Carolina,Arizona St.,Home,80.0,73.0
+2026-12-01,South Carolina,NC State,Away,72.0,68.0
 2026-11-02,South Carolina St.,Morris,Home,94.0,55.0
 2026-11-06,South Carolina St.,USC Upstate,Away,78.0,70.0
 2026-11-09,South Carolina St.,Chicago St.,Away,82.0,67.0
 2026-11-11,South Carolina St.,Notre Dame,Away,59.0,99.0
 2026-11-15,South Carolina St.,Col. of Charleston,Away,66.0,90.0
+2026-11-20,South Carolina St.,The Citadel,Away,63.0,79.0
+2026-11-23,South Carolina St.,N.C. A&T,Home,60.0,62.0
+2026-11-28,South Carolina St.,Duquesne,Away,53.0,79.0
 2026-11-02,South Dakota,Mt. Marty,Home,95.0,57.0
 2026-11-04,South Dakota,Northern Ky.,Home,94.0,102.0
 2026-11-07,South Dakota,Cal St. Fullerton,Home,85.0,87.0
 2026-11-10,South Dakota,Houston Christian,Home,76.0,87.0
 2026-11-13,South Dakota,Drake,Away,72.0,81.0
 2026-11-15,South Dakota,Doane,Home,81.0,57.0
+2026-11-18,South Dakota,Nebraska,Away,47.0,73.0
+2026-11-22,South Dakota,Utah Tech,Home,74.0,73.0
+2026-11-25,South Dakota,Ark.-Pine Bluff,Home,86.0,50.0
+2026-11-27,South Dakota,Clarke,Home,99.0,47.0
+2026-11-30,South Dakota,Montana St.,Home,72.0,84.0
 2026-11-03,South Dakota St.,Kansas St.,Away,68.0,66.0
 2026-11-06,South Dakota St.,Briar Cliff (IA),Home,71.0,49.0
 2026-11-11,South Dakota St.,Valparaiso,Home,81.0,69.0
 2026-11-14,South Dakota St.,Northern Colo.,Home,71.0,46.0
 2026-11-16,South Dakota St.,Mayville St.,Home,107.0,67.0
+2026-11-20,South Dakota St.,Idaho St.,Away,71.0,86.0
+2026-11-25,South Dakota St.,Abilene Christian,Home,95.0,101.0
+2026-11-28,South Dakota St.,South Alabama,Home,72.0,82.0
+2026-11-29,South Dakota St.,Fresno St.,Away,79.0,81.0
 2026-11-02,South Fla.,Charleston So.,Home,98.0,71.0
 2026-11-05,South Fla.,DePaul,Away,80.0,82.0
 2026-11-11,South Fla.,Saint Joseph's,Away,80.0,83.0
 2026-11-14,South Fla.,Coppin St.,Home,73.0,63.0
+2026-11-17,South Fla.,Tennessee St.,Home,98.0,71.0
+2026-11-21,South Fla.,George Mason,Away,62.0,73.0
+2026-11-24,South Fla.,Stetson,Home,100.0,67.0
+2026-11-29,South Fla.,Saint Louis,Home,87.0,84.0
+2026-12-02,South Fla.,West Florida,Home,94.0,60.0
 2026-11-02,Southeast Mo. St.,Lipscomb,Home,86.0,79.0
 2026-11-04,Southeast Mo. St.,Webster,Home,90.0,65.0
 2026-11-08,Southeast Mo. St.,South Carolina,Away,68.0,78.0
 2026-11-13,Southeast Mo. St.,Middle Tenn.,Away,75.0,88.0
 2026-11-16,Southeast Mo. St.,Midway,Home,115.0,45.0
+2026-11-19,Southeast Mo. St.,St. Thomas (MN),Away,61.0,93.0
+2026-11-24,Southeast Mo. St.,Purdue Fort Wayne,Home,75.0,80.0
+2026-11-28,Southeast Mo. St.,Kansas City,Away,83.0,91.0
+2026-11-30,Southeast Mo. St.,Wichita St.,Away,70.0,97.0
 2026-11-02,Southeastern Bapt.,West Florida,Away,42.0,127.0
 2026-11-04,Southeastern La.,Auburn,Away,59.0,92.0
 2026-11-07,Southeastern La.,Little Rock,Away,83.0,79.0
 2026-11-10,Southeastern La.,Ole Miss,Away,51.0,91.0
 2026-11-16,Southeastern La.,Texas A&M,Away,69.0,101.0
+2026-11-20,Southeastern La.,Kennesaw St.,Away,59.0,96.0
+2026-11-24,Southeastern La.,Northern Colo.,Away,70.0,60.0
+2026-11-25,Southeastern La.,North Dakota,Away,73.0,72.0
+2026-12-01,Southeastern La.,George Washington,Away,61.0,78.0
 2026-11-02,Southern California,Milwaukee,Home,95.0,63.0
 2026-11-08,Southern California,Wichita St.,Home,93.0,86.0
 2026-11-11,Southern California,California,Away,77.0,65.0
 2026-11-15,Southern California,Ark.-Pine Bluff,Home,122.0,46.0
+2026-11-19,Southern California,Tarleton St.,Home,96.0,51.0
+2026-11-22,Southern California,Louisiana,Home,82.0,56.0
+2026-11-25,Southern California,South Carolina,Home,71.0,69.0
+2026-11-26,Southern California,Utah St.,Away,74.0,78.0
+2026-12-02,Southern California,Washington,Home,77.0,72.0
 2026-11-02,Southern Ill.,Maryville (MO),Home,82.0,40.0
 2026-11-06,Southern Ill.,Kansas City,Away,93.0,100.0
 2026-11-12,Southern Ill.,Richmond,Home,80.0,70.0
 2026-11-17,Southern Ill.,Liberty,Home,78.0,87.0
+2026-11-20,Southern Ill.,UT Martin,Home,73.0,76.0
+2026-11-21,Southern Ill.,East Carolina,Away,85.0,69.0
+2026-11-23,Southern Ill.,Middle Tenn.,Home,76.0,77.0
+2026-11-28,Southern Ill.,Portland St.,Home,80.0,85.0
 2026-11-02,Southern Ind.,Belmont,Away,54.0,72.0
 2026-11-04,Southern Ind.,St. Mary-Woods,Home,112.0,42.0
 2026-11-07,Southern Ind.,Evansville,Away,76.0,78.0
 2026-11-11,Southern Ind.,IU Indy,Away,70.0,74.0
 2026-11-15,Southern Ind.,Western Mich.,Home,59.0,80.0
+2026-11-18,Southern Ind.,Lindsey Wilson,Home,87.0,81.0
+2026-11-22,Southern Ind.,Texas,Away,61.0,97.0
+2026-11-24,Southern Ind.,VMI,Away,83.0,87.0
+2026-11-28,Southern Ind.,Ball St.,Home,60.0,62.0
+2026-12-01,Southern Ind.,West Ga.,Away,68.0,84.0
 2026-11-02,Southern Miss.,Tougaloo,Home,82.0,35.0
 2026-11-06,Southern Miss.,Iowa St.,Away,57.0,83.0
 2026-11-11,Southern Miss.,Jackson St.,Home,84.0,80.0
 2026-11-13,Southern Miss.,Texas St.,Away,65.0,85.0
+2026-11-17,Southern Miss.,UT Arlington,Home,72.0,83.0
+2026-11-19,Southern Miss.,Grambling,Away,103.0,100.0
+2026-11-21,Southern Miss.,Nicholls,Home,80.0,69.0
+2026-11-22,Southern Miss.,Valparaiso,Home,99.0,89.0
+2026-11-29,Southern Miss.,Grambling,Home,59.0,70.0
+2026-12-02,Southern Miss.,Tulane,Home,84.0,94.0
 2026-11-02,Southern U.,SMU,Away,72.0,85.0
 2026-11-06,Southern U.,TCU,Away,54.0,106.0
 2026-11-08,Southern U.,Drake,Away,68.0,75.0
 2026-11-10,Southern U.,Iowa St.,Away,47.0,84.0
 2026-11-12,Southern U.,Minnesota,Away,61.0,91.0
 2026-11-17,Southern U.,La. Christian,Home,100.0,58.0
+2026-11-25,Southern U.,Nebraska,Away,72.0,101.0
+2026-11-27,Southern U.,Vanderbilt,Away,56.0,111.0
+2026-12-01,Southern U.,Champion Chris.,Home,109.0,57.0
 2026-11-02,Southern Utah,West Coast Baptist,Home,134.0,69.0
 2026-11-05,Southern Utah,Grace (CA),Home,97.0,53.0
 2026-11-07,Southern Utah,Bethesda (CA),Home,143.0,49.0
 2026-11-12,Southern Utah,High Point,Away,59.0,88.0
 2026-11-14,Southern Utah,Wake Forest,Away,51.0,89.0
+2026-11-19,Southern Utah,Texas,Away,68.0,92.0
+2026-11-23,Southern Utah,Arkansas St.,Away,102.0,104.0
+2026-11-24,Southern Utah,FIU,Away,66.0,81.0
+2026-11-25,Southern Utah,Long Beach St.,Home,64.0,65.0
 2026-11-05,Southern Va.,Richmond,Away,46.0,107.0
 2026-11-02,Southern Wesleyan,Col. of Charleston,Away,55.0,111.0
+2026-11-27,Southern Wesleyan,USC Upstate,Away,78.0,87.0
 2026-11-09,Southern-N.O.,Louisiana,Away,39.0,56.0
 2026-11-14,Southern-N.O.,LSU New Orleans,Away,82.0,98.0
 2026-11-02,Southwestern Christ.,North Texas,Away,50.0,122.0
+2026-11-28,Southwestern Christ.,Central Ark.,Away,68.0,120.0
+2026-11-23,Spalding,Ball St.,Away,36.0,94.0
 2026-11-17,Spring Hill,South Alabama,Away,69.0,122.0
 2026-11-02,St. Bonaventure,Youngstown St.,Home,71.0,79.0
 2026-11-07,St. Bonaventure,Canisius,Away,88.0,49.0
 2026-11-11,St. Bonaventure,Cornell,Home,88.0,64.0
 2026-11-14,St. Bonaventure,Lafayette,Home,81.0,58.0
+2026-11-19,St. Bonaventure,Buffalo,Home,78.0,69.0
+2026-11-23,St. Bonaventure,App State,Away,71.0,65.0
+2026-11-24,St. Bonaventure,Wright St.,Home,72.0,70.0
+2026-11-25,St. Bonaventure,Belmont,Away,71.0,68.0
 2026-11-02,St. Francis (IL),UIC,Away,47.0,96.0
 2026-11-02,St. John's (NY),Monmouth,Home,78.0,63.0
 2026-11-08,St. John's (NY),Iona,Home,104.0,65.0
 2026-11-11,St. John's (NY),Colgate,Home,90.0,59.0
 2026-11-15,St. John's (NY),Syracuse,Home,79.0,62.0
+2026-11-18,St. John's (NY),Siena,Home,119.0,72.0
+2026-11-24,St. John's (NY),Oregon,Home,90.0,79.0
+2026-11-26,St. John's (NY),Louisville,Home,90.0,93.0
+2026-11-27,St. John's (NY),Iowa St.,Home,80.0,75.0
+2026-12-01,St. John's (NY),Columbia,Home,92.0,57.0
+2026-11-18,St. Joseph's (Brkln),Fairfield,Away,62.0,93.0
 2026-11-02,St. Joseph's (L.I.),Hofstra,Away,51.0,97.0
+2026-11-28,St. Lawrence,Cornell,Away,49.0,82.0
 2026-11-10,St. Mary's (MD),Longwood,Away,45.0,101.0
 2026-11-04,St. Mary-Woods,Southern Ind.,Away,42.0,112.0
 2026-11-02,St. Thomas (MN),Presbyterian,Away,87.0,78.0
@@ -1494,168 +2741,317 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,St. Thomas (MN),Macalester,Home,119.0,82.0
 2026-11-14,St. Thomas (MN),Army West Point,Away,77.0,79.0
 2026-11-16,St. Thomas (MN),LIU,Away,79.0,70.0
+2026-11-19,St. Thomas (MN),Southeast Mo. St.,Home,93.0,61.0
+2026-11-21,St. Thomas (MN),Milwaukee,Away,98.0,70.0
+2026-11-25,St. Thomas (MN),UNCW,Away,77.0,86.0
+2026-11-27,St. Thomas (MN),Liberty,Away,67.0,76.0
+2026-11-28,St. Thomas (MN),Princeton,Away,76.0,77.0
 2026-11-02,Stanford,Eastern Wash.,Home,74.0,65.0
 2026-11-06,Stanford,Oakland,Home,81.0,63.0
 2026-11-09,Stanford,Rice,Home,91.0,73.0
 2026-11-13,Stanford,UNLV,Away,68.0,76.0
 2026-11-17,Stanford,UC Irvine,Home,65.0,61.0
+2026-11-19,Stanford,Sacramento St.,Home,78.0,65.0
+2026-11-25,Stanford,Colorado,Home,65.0,70.0
+2026-11-26,Stanford,Saint Louis,Away,64.0,66.0
+2026-11-29,Stanford,Portland,Home,81.0,60.0
+2026-12-02,Stanford,Texas A&M,Away,72.0,75.0
 2026-11-05,Stanton,CSU Bakersfield,Away,54.0,93.0
 2026-11-02,Stetson,Clemson,Away,72.0,85.0
 2026-11-03,Stetson,South Carolina,Away,55.0,81.0
 2026-11-06,Stetson,West Virginia,Away,53.0,91.0
 2026-11-12,Stetson,Howard,Away,62.0,75.0
 2026-11-16,Stetson,Fla. Memorial,Home,91.0,56.0
+2026-11-19,Stetson,Louisville,Away,69.0,83.0
+2026-11-24,Stetson,South Fla.,Away,67.0,100.0
+2026-11-28,Stetson,New College (FL),Home,94.0,48.0
+2026-12-02,Stetson,Trinity Jacksonville,Home,105.0,53.0
 2026-11-15,Stillman,Bethune-Cookman,Away,64.0,88.0
 2026-11-02,Stonehill,Curry,Home,84.0,56.0
 2026-11-05,Stonehill,Fordham,Away,63.0,83.0
 2026-11-09,Stonehill,Columbia,Away,55.0,75.0
 2026-11-14,Stonehill,Texas Tech,Away,37.0,88.0
+2026-11-18,Stonehill,New Hampshire,Home,70.0,90.0
+2026-11-21,Stonehill,Northeastern,Home,95.0,82.0
+2026-11-24,Stonehill,VTSU Randolph,Home,112.0,64.0
+2026-11-28,Stonehill,Notre Dame,Away,51.0,70.0
+2026-12-01,Stonehill,Providence,Away,52.0,61.0
 2026-11-02,Stony Brook,Old Westbury,Home,97.0,47.0
 2026-11-06,Stony Brook,Northwestern,Away,65.0,78.0
 2026-11-11,Stony Brook,Princeton,Away,59.0,69.0
 2026-11-17,Stony Brook,SUNY Potsdam,Home,104.0,47.0
+2026-11-21,Stony Brook,Saint Peter's,Away,67.0,52.0
+2026-11-25,Stony Brook,Lindenwood,Home,69.0,63.0
+2026-11-28,Stony Brook,Delaware,Home,74.0,69.0
+2026-12-02,Stony Brook,UMES,Home,62.0,47.0
 2026-11-02,Syracuse,New Haven,Home,74.0,58.0
 2026-11-05,Syracuse,Central Conn. St.,Home,102.0,49.0
 2026-11-09,Syracuse,Indiana,Away,80.0,83.0
 2026-11-15,Syracuse,St. John's (NY),Away,62.0,79.0
+2026-11-18,Syracuse,Cornell,Home,91.0,82.0
+2026-11-21,Syracuse,Lafayette,Home,84.0,81.0
+2026-11-25,Syracuse,UAlbany,Home,74.0,53.0
+2026-12-01,Syracuse,Oklahoma,Away,66.0,62.0
 2026-11-02,TCU,Lindenwood,Home,98.0,59.0
 2026-11-06,TCU,Southern U.,Home,106.0,54.0
 2026-11-10,TCU,ULM,Home,100.0,92.0
 2026-11-13,TCU,Milwaukee,Home,76.0,64.0
+2026-11-19,TCU,Texas A&M,Home,92.0,97.0
+2026-11-24,TCU,Miami (FL),Home,84.0,71.0
+2026-11-26,TCU,Creighton,Away,87.0,95.0
+2026-11-27,TCU,Baylor,Away,88.0,69.0
 2026-11-02,Tarleton St.,Cameron,Home,86.0,60.0
 2026-11-06,Tarleton St.,San Diego,Away,90.0,96.0
 2026-11-10,Tarleton St.,UT Dallas,Home,76.0,57.0
 2026-11-13,Tarleton St.,Alcorn,Home,73.0,69.0
 2026-11-16,Tarleton St.,Drake,Away,83.0,79.0
+2026-11-19,Tarleton St.,Southern California,Away,51.0,96.0
+2026-11-24,Tarleton St.,Weber St.,Away,87.0,89.0
+2026-11-29,Tarleton St.,Texas Southern,Away,76.0,55.0
+2026-12-02,Tarleton St.,Randall,Home,93.0,49.0
 2026-11-02,Temple,Central Conn. St.,Home,68.0,56.0
 2026-11-08,Temple,Richmond,Home,53.0,79.0
 2026-11-11,Temple,Col. of Charleston,Home,81.0,91.0
 2026-11-15,Temple,La Salle,Away,84.0,71.0
+2026-11-20,Temple,Middle Tenn.,Away,85.0,76.0
+2026-11-22,Temple,SFA,Away,70.0,72.0
+2026-11-23,Temple,UT Martin,Away,81.0,90.0
+2026-12-01,Temple,Villanova,Home,76.0,82.0
 2026-11-03,Tennessee,Wofford,Home,90.0,59.0
 2026-11-09,Tennessee,Radford,Home,70.0,47.0
 2026-11-13,Tennessee,Tennessee St.,Home,83.0,78.0
 2026-11-17,Tennessee,Michigan St.,Home,61.0,46.0
+2026-11-20,Tennessee,Coastal Carolina,Home,78.0,51.0
+2026-11-24,Tennessee,Maryland,Away,72.0,64.0
+2026-11-26,Tennessee,Iowa St.,Away,75.0,64.0
+2026-11-27,Tennessee,Louisville,Away,64.0,84.0
+2026-12-01,Tennessee,Florida St.,Home,87.0,75.0
 2026-11-02,Tennessee St.,Murray St.,Away,64.0,94.0
 2026-11-05,Tennessee St.,East-West U.,Home,127.0,61.0
 2026-11-09,Tennessee St.,Fisk,Home,123.0,73.0
 2026-11-13,Tennessee St.,Tennessee,Away,78.0,83.0
+2026-11-17,Tennessee St.,South Fla.,Away,71.0,98.0
+2026-11-29,Tennessee St.,Oklahoma St.,Away,69.0,85.0
 2026-11-02,Tennessee Tech,Mississippi St.,Away,88.0,106.0
 2026-11-04,Tennessee Tech,Blue Mountain (MS),Home,117.0,70.0
 2026-11-08,Tennessee Tech,Western Ky.,Home,97.0,94.0
 2026-11-12,Tennessee Tech,Indiana,Away,66.0,90.0
 2026-11-15,Tennessee Tech,Wright St.-Lake,Home,101.0,34.0
+2026-11-18,Tennessee Tech,UNC Asheville,Away,98.0,77.0
+2026-11-21,Tennessee Tech,Presbyterian,Home,97.0,69.0
+2026-11-24,Tennessee Tech,West Ga.,Home,124.0,85.0
+2026-11-28,Tennessee Tech,Eastern Ky.,Away,95.0,70.0
+2026-12-01,Tennessee Tech,Middle Tenn.,Away,81.0,73.0
 2026-11-02,Tex. A&M-Kingsville,UTRGV,Away,51.0,81.0
 2026-11-02,Texas,Chicago St.,Home,109.0,59.0
 2026-11-05,Texas,Gardner-Webb,Home,98.0,50.0
 2026-11-09,Texas,Grambling,Home,93.0,62.0
 2026-11-15,Texas,Baylor,Home,75.0,72.0
+2026-11-19,Texas,Southern Utah,Home,92.0,68.0
+2026-11-22,Texas,Southern Ind.,Home,97.0,61.0
+2026-11-26,Texas,Georgetown,Home,92.0,83.0
+2026-11-27,Texas,Saint Mary's (CA),Away,76.0,73.0
+2026-12-01,Texas,Louisville,Away,77.0,64.0
 2026-11-03,Texas A&M,Alabama St.,Home,97.0,66.0
 2026-11-06,Texas A&M,Northern Ky.,Home,104.0,67.0
 2026-11-09,Texas A&M,ULM,Home,108.0,67.0
 2026-11-12,Texas A&M,Oklahoma St.,Home,88.0,69.0
 2026-11-16,Texas A&M,Southeastern La.,Home,101.0,69.0
+2026-11-19,Texas A&M,TCU,Away,97.0,92.0
+2026-11-25,Texas A&M,Xavier,Away,83.0,88.0
+2026-11-27,Texas A&M,Marquette,Home,78.0,76.0
+2026-12-02,Texas A&M,Stanford,Home,75.0,72.0
 2026-11-06,Texas Lutheran,SFA,Away,32.0,89.0
 2026-11-02,Texas Southern,Grand Canyon,Away,79.0,103.0
 2026-11-06,Texas Southern,LSU,Away,51.0,92.0
 2026-11-10,Texas Southern,Biblical Stud. (TX),Home,98.0,78.0
 2026-11-13,Texas Southern,Murray St.,Away,78.0,99.0
 2026-11-16,Texas Southern,UC San Diego,Away,92.0,97.0
+2026-11-18,Texas Southern,San Diego St.,Away,51.0,97.0
+2026-11-21,Texas Southern,LSU New Orleans,Home,70.0,75.0
+2026-11-29,Texas Southern,Tarleton St.,Home,55.0,76.0
+2026-12-02,Texas Southern,Xavier,Away,68.0,96.0
 2026-11-02,Texas St.,A&M-Corpus Christi,Home,67.0,55.0
 2026-11-05,Texas St.,Howard Payne,Home,135.0,66.0
 2026-11-10,Texas St.,UTRGV,Away,72.0,65.0
 2026-11-13,Texas St.,Southern Miss.,Home,85.0,65.0
 2026-11-15,Texas St.,UTSA,Away,87.0,67.0
+2026-11-18,Texas St.,UIW,Home,84.0,51.0
+2026-11-22,Texas St.,McNeese,Home,95.0,69.0
+2026-11-25,Texas St.,Alcorn,Home,97.0,70.0
+2026-11-27,Texas St.,Louisiana Tech,Away,78.0,70.0
+2026-11-29,Texas St.,Nicholls,Home,82.0,61.0
 2026-11-02,Texas Tech,Jackson St.,Home,76.0,42.0
 2026-11-05,Texas Tech,Bethune-Cookman,Home,76.0,58.0
 2026-11-10,Texas Tech,Illinois,Home,84.0,78.0
 2026-11-14,Texas Tech,Stonehill,Home,88.0,37.0
+2026-11-18,Texas Tech,LSU New Orleans,Home,86.0,41.0
+2026-11-24,Texas Tech,Louisville,Away,64.0,72.0
+2026-11-26,Texas Tech,Oregon,Away,62.0,59.0
+2026-11-27,Texas Tech,San Diego St.,Home,78.0,75.0
 2026-11-02,The Citadel,Loyola Chicago,Away,52.0,77.0
 2026-11-06,The Citadel,Erskine,Home,100.0,57.0
 2026-11-10,The Citadel,Virginia-Lynchburg,Home,131.0,50.0
 2026-11-14,The Citadel,North Florida,Away,77.0,74.0
 2026-11-16,The Citadel,Clemson,Away,51.0,87.0
+2026-11-20,The Citadel,South Carolina St.,Home,79.0,63.0
+2026-11-25,The Citadel,USC Upstate,Home,72.0,54.0
+2026-11-28,The Citadel,High Point,Away,89.0,95.0
 2026-11-11,Thomas (ME),New Hampshire,Away,55.0,114.0
+2026-11-28,Toccoa Falls,Middle Tenn.,Away,56.0,91.0
+2026-12-01,Toccoa Falls,N.C. Central,Away,39.0,85.0
 2026-11-02,Toledo,Arkansas St.,Away,70.0,71.0
 2026-11-05,Toledo,Michigan St.,Away,61.0,91.0
 2026-11-07,Toledo,Marshall,Away,81.0,76.0
 2026-11-10,Toledo,Wright St.,Home,68.0,76.0
 2026-11-14,Toledo,Detroit Mercy,Away,85.0,72.0
+2026-11-19,Toledo,Robert Morris,Home,83.0,76.0
+2026-11-28,Toledo,Valparaiso,Away,64.0,74.0
+2026-12-02,Toledo,Ohio,Away,85.0,82.0
 2026-11-02,Tougaloo,Southern Miss.,Away,35.0,82.0
 2026-11-02,Towson,Santa Clara,Away,70.0,89.0
 2026-11-05,Towson,Utah,Away,57.0,67.0
 2026-11-09,Towson,LIU,Home,66.0,46.0
 2026-11-12,Towson,Loyola Maryland,Home,90.0,60.0
 2026-11-14,Towson,UMBC,Home,68.0,42.0
+2026-11-18,Towson,James Madison,Home,52.0,70.0
+2026-11-22,Towson,American,Away,75.0,86.0
+2026-11-27,Towson,Penn,Away,72.0,61.0
+2026-11-28,Towson,Buffalo,Home,73.0,69.0
+2026-12-02,Towson,Penn St.-York,Home,93.0,65.0
 2026-11-02,Trinity Jacksonville,Jacksonville,Away,61.0,105.0
+2026-11-28,Trinity Jacksonville,Jacksonville,Away,60.0,96.0
+2026-12-02,Trinity Jacksonville,Stetson,Away,53.0,105.0
 2026-11-02,Troy,Massachusetts,Home,60.0,71.0
 2026-11-06,Troy,Florida St.,Away,68.0,91.0
 2026-11-10,Troy,LMU (CA),Home,74.0,69.0
 2026-11-13,Troy,NC State,Away,62.0,81.0
 2026-11-17,Troy,CSUN,Home,84.0,74.0
+2026-11-21,Troy,Valparaiso,Home,72.0,77.0
+2026-11-22,Troy,Nicholls,Away,78.0,77.0
+2026-11-28,Troy,Chattanooga,Away,62.0,80.0
+2026-12-01,Troy,Furman,Home,76.0,70.0
 2026-11-06,Truman St.,Missouri St.,Away,62.0,79.0
 2026-11-02,Tulane,UT Martin,Home,100.0,98.0
 2026-11-05,Tulane,Jackson St.,Home,85.0,87.0
 2026-11-10,Tulane,Nicholls,Home,77.0,63.0
 2026-11-14,Tulane,Akron,Away,63.0,65.0
+2026-11-19,Tulane,Louisiana Tech,Away,67.0,74.0
+2026-11-23,Tulane,Georgia St.,Away,63.0,73.0
+2026-11-25,Tulane,Davidson,Away,47.0,74.0
+2026-11-29,Tulane,ULM,Home,88.0,68.0
+2026-12-02,Tulane,Southern Miss.,Away,94.0,84.0
 2026-11-02,Tulsa,Ottawa (KS),Home,98.0,50.0
 2026-11-05,Tulsa,NIU,Home,94.0,75.0
 2026-11-11,Tulsa,Oral Roberts,Home,80.0,71.0
 2026-11-16,Tulsa,Western Ky.,Home,67.0,64.0
+2026-11-20,Tulsa,Mississippi St.,Away,61.0,72.0
+2026-11-23,Tulsa,Oregon St.,Home,66.0,69.0
+2026-11-24,Tulsa,Illinois St.,Home,67.0,79.0
+2026-11-29,Tulsa,IU Indy,Home,93.0,62.0
+2026-12-02,Tulsa,Haskell,Home,134.0,40.0
+2026-11-19,Tusculum,North Ala.,Away,67.0,74.0
 2026-11-02,UAB,McNeese,Home,78.0,99.0
 2026-11-06,UAB,Nicholls,Home,70.0,63.0
 2026-11-09,UAB,Florida A&M,Home,92.0,64.0
 2026-11-14,UAB,Jacksonville St.,Away,68.0,71.0
 2026-11-17,UAB,FIU,Home,94.0,82.0
+2026-11-20,UAB,George Washington,Away,81.0,76.0
+2026-11-22,UAB,Rhode Island,Home,64.0,79.0
+2026-11-27,UAB,AUM,Home,102.0,62.0
+2026-12-02,UAB,Samford,Home,83.0,85.0
 2026-11-02,UAlbany,Rhode Island Col.,Home,74.0,67.0
 2026-11-05,UAlbany,Manhattan,Away,72.0,68.0
 2026-11-08,UAlbany,Merrimack,Home,60.0,73.0
 2026-11-11,UAlbany,Dartmouth,Home,76.0,85.0
 2026-11-15,UAlbany,Holy Cross,Away,62.0,60.0
+2026-11-20,UAlbany,Western Ill.,Away,65.0,60.0
+2026-11-21,UAlbany,Canisius,Away,81.0,91.0
+2026-11-22,UAlbany,Mercyhurst,Home,75.0,78.0
+2026-11-25,UAlbany,Syracuse,Away,53.0,74.0
+2026-12-01,UAlbany,Penn St.,Away,64.0,97.0
 2026-11-02,UC Davis,North Ala.,Home,75.0,79.0
 2026-11-05,UC Davis,Menlo,Home,65.0,52.0
 2026-11-11,UC Davis,UIW,Home,81.0,69.0
 2026-11-14,UC Davis,Sacramento St.,Away,75.0,56.0
 2026-11-17,UC Davis,Alabama St.,Home,68.0,75.0
+2026-11-25,UC Davis,Omaha,Home,80.0,78.0
+2026-11-26,UC Davis,Jacksonville St.,Away,68.0,63.0
+2026-11-27,UC Davis,Pacific,Home,61.0,78.0
+2026-12-01,UC Davis,Portland,Home,60.0,66.0
 2026-11-03,UC Irvine,Chapman,Home,92.0,66.0
 2026-11-07,UC Irvine,San Jose St.,Home,91.0,79.0
 2026-11-11,UC Irvine,Lincoln (CA),Home,90.0,40.0
 2026-11-17,UC Irvine,Stanford,Away,61.0,65.0
+2026-11-21,UC Irvine,San Diego,Home,64.0,67.0
+2026-11-22,UC Irvine,LMU (CA),Home,68.0,72.0
+2026-11-28,UC Irvine,Seattle U,Away,83.0,80.0
 2026-11-15,UC Merced,UC Santa Barbara,Away,47.0,97.0
 2026-11-02,UC Riverside,La Verne,Home,110.0,47.0
 2026-11-07,UC Riverside,Denver,Home,64.0,60.0
 2026-11-12,UC Riverside,San Jose St.,Away,80.0,75.0
 2026-11-14,UC Riverside,Fresno St.,Away,80.0,89.0
+2026-11-18,UC Riverside,San Diego,Away,62.0,71.0
+2026-11-25,UC Riverside,Portland St.,Home,65.0,72.0
+2026-11-28,UC Riverside,Lincoln (CA),Home,95.0,45.0
 2026-11-02,UC San Diego,Whittier,Home,100.0,75.0
 2026-11-07,UC San Diego,Fresno St.,Home,81.0,65.0
 2026-11-13,UC San Diego,Utah St.,Away,82.0,120.0
 2026-11-16,UC San Diego,Texas Southern,Home,97.0,92.0
+2026-11-22,UC San Diego,Seattle U,Away,64.0,90.0
+2026-11-24,UC San Diego,San Jose St.,Home,79.0,88.0
+2026-11-28,UC San Diego,LMU (CA),Home,84.0,77.0
 2026-11-02,UC Santa Barbara,San Fran. St.,Home,85.0,55.0
 2026-11-07,UC Santa Barbara,Oakland,Home,90.0,67.0
 2026-11-11,UC Santa Barbara,Nevada,Home,76.0,63.0
 2026-11-15,UC Santa Barbara,UC Merced,Home,97.0,47.0
+2026-11-19,UC Santa Barbara,Pepperdine,Away,88.0,80.0
+2026-11-24,UC Santa Barbara,UNC Greensboro,Home,85.0,65.0
+2026-11-27,UC Santa Barbara,Lehigh,Home,75.0,43.0
 2026-11-16,UCCS,Denver,Away,63.0,101.0
 2026-11-02,UCF,FGCU,Home,96.0,95.0
 2026-11-06,UCF,Yale,Home,87.0,75.0
 2026-11-10,UCF,South Alabama,Home,76.0,69.0
 2026-11-13,UCF,Ga. Southern,Home,84.0,70.0
 2026-11-17,UCF,Mississippi St.,Home,83.0,86.0
+2026-11-20,UCF,Vanderbilt,Away,74.0,82.0
+2026-11-26,UCF,Boston College,Home,73.0,75.0
+2026-11-27,UCF,Georgia,Away,88.0,76.0
+2026-12-01,UCF,Jacksonville,Home,97.0,72.0
 2026-11-02,UCLA,Arizona,Away,84.0,75.0
 2026-11-06,UCLA,North Florida,Home,114.0,63.0
 2026-11-11,UCLA,Ark.-Pine Bluff,Home,106.0,37.0
 2026-11-16,UCLA,Long Beach St.,Home,105.0,66.0
+2026-11-18,UCLA,Cal St. Fullerton,Home,75.0,71.0
+2026-11-22,UCLA,Delaware,Home,85.0,48.0
+2026-11-26,UCLA,Saint Mary's (CA),Away,70.0,85.0
+2026-11-27,UCLA,Georgetown,Home,75.0,63.0
+2026-12-01,UCLA,Oregon,Home,88.0,73.0
 2026-11-08,UChicago,Harvard,Home,47.0,63.0
 2026-11-02,UConn,Gardner-Webb,Home,86.0,46.0
 2026-11-06,UConn,Michigan,Home,85.0,77.0
 2026-11-09,UConn,Wagner,Home,83.0,41.0
 2026-11-13,UConn,Ohio St.,Home,84.0,68.0
+2026-11-18,UConn,Arizona,Away,79.0,85.0
+2026-11-25,UConn,Duke,Home,63.0,77.0
+2026-11-30,UConn,Rider,Home,103.0,49.0
 2026-11-02,UIC,St. Francis (IL),Home,96.0,47.0
 2026-11-06,UIC,Robert Morris,Home,79.0,56.0
 2026-11-09,UIC,UNC Greensboro,Home,82.0,72.0
 2026-11-13,UIC,Saint Mary's (CA),Away,61.0,84.0
+2026-11-18,UIC,Chicago St.,Home,60.0,52.0
+2026-11-22,UIC,Miami (OH),Home,60.0,71.0
+2026-11-24,UIC,Rice,Away,67.0,68.0
+2026-11-29,UIC,Canisius,Home,83.0,66.0
+2026-12-02,UIC,Valparaiso,Home,79.0,70.0
 2026-11-02,UIW,Oklahoma St.,Away,60.0,91.0
 2026-11-05,UIW,Chicago St.,Home,54.0,66.0
 2026-11-08,UIW,UTEP,Away,60.0,79.0
 2026-11-11,UIW,UC Davis,Away,69.0,81.0
+2026-11-18,UIW,Texas St.,Away,51.0,84.0
+2026-11-20,UIW,Central Baptist,Home,120.0,71.0
+2026-11-26,UIW,Hawaii,Away,81.0,83.0
+2026-11-29,UIW,Grand Canyon,Away,71.0,91.0
 2026-11-02,ULM,Central Mich.,Home,78.0,83.0
 2026-11-04,ULM,Champion Chris.,Home,99.0,55.0
 2026-11-09,ULM,Texas A&M,Away,67.0,108.0
@@ -1663,129 +3059,253 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-13,ULM,Arizona St.,Away,62.0,92.0
 2026-11-14,ULM,Grand Canyon,Away,52.0,88.0
 2026-11-16,ULM,Dallas Christian,Home,118.0,81.0
+2026-11-18,ULM,LSU,Away,67.0,79.0
+2026-11-24,ULM,Houston Christian,Home,58.0,84.0
+2026-11-29,ULM,Tulane,Away,68.0,88.0
+2026-12-02,ULM,Lamar University,Away,78.0,95.0
 2026-11-02,UMBC,George Mason,Away,54.0,82.0
 2026-11-05,UMBC,Marist,Away,80.0,88.0
 2026-11-09,UMBC,McDaniel,Home,91.0,61.0
 2026-11-12,UMBC,Morgan St.,Home,85.0,70.0
 2026-11-14,UMBC,Towson,Away,42.0,68.0
 2026-11-16,UMBC,Iona,Home,75.0,67.0
+2026-11-19,UMBC,Ohio St.,Away,62.0,101.0
+2026-11-22,UMBC,Lancaster Bible,Home,89.0,55.0
+2026-11-24,UMBC,Iowa,Away,48.0,87.0
+2026-11-27,UMBC,George Washington,Away,51.0,91.0
+2026-12-02,UMBC,Army West Point,Away,72.0,58.0
 2026-11-02,UMES,Wake Forest,Away,62.0,83.0
 2026-11-04,UMES,High Point,Away,49.0,63.0
 2026-11-07,UMES,Cheyney,Home,81.0,55.0
 2026-11-10,UMES,Boston College,Away,54.0,82.0
 2026-11-12,UMES,Rhode Island,Away,47.0,67.0
 2026-11-17,UMES,DePaul,Away,39.0,83.0
+2026-11-20,UMES,Bloomfield Col.,Home,87.0,77.0
+2026-11-22,UMES,IU Indy,Away,61.0,81.0
+2026-11-23,UMES,Youngstown St.,Away,65.0,69.0
+2026-11-29,UMES,Longwood,Away,68.0,86.0
+2026-12-02,UMES,Stony Brook,Away,47.0,62.0
 2026-11-02,UMass Lowell,Rivier,Home,121.0,57.0
 2026-11-05,UMass Lowell,Merrimack,Away,71.0,61.0
 2026-11-08,UMass Lowell,Marist,Home,63.0,61.0
 2026-11-11,UMass Lowell,Massachusetts,Away,62.0,72.0
 2026-11-17,UMass Lowell,Saint Peter's,Home,66.0,51.0
+2026-11-22,UMass Lowell,Cincinnati,Away,68.0,78.0
+2026-11-27,UMass Lowell,Hampton,Away,72.0,55.0
+2026-11-28,UMass Lowell,American,Away,63.0,60.0
+2026-11-29,UMass Lowell,Radford,Home,69.0,76.0
+2026-12-02,UMass Lowell,Georgetown,Away,82.0,93.0
 2026-11-02,UNC Asheville,Richmond,Away,77.0,100.0
 2026-11-04,UNC Asheville,Erskine,Home,101.0,74.0
 2026-11-07,UNC Asheville,Western Caro.,Home,75.0,83.0
 2026-11-11,UNC Asheville,West Ga.,Away,73.0,70.0
 2026-11-14,UNC Asheville,Georgia Tech,Away,74.0,75.0
+2026-11-18,UNC Asheville,Tennessee Tech,Home,77.0,98.0
+2026-11-22,UNC Asheville,Samford,Away,77.0,80.0
+2026-11-24,UNC Asheville,Florida St.,Away,61.0,97.0
+2026-11-28,UNC Asheville,Ga. Southern,Home,91.0,84.0
+2026-12-02,UNC Asheville,Lipscomb,Away,75.0,60.0
 2026-11-03,UNC Greensboro,Milligan,Home,96.0,43.0
 2026-11-06,UNC Greensboro,Elon,Away,65.0,74.0
 2026-11-09,UNC Greensboro,UIC,Away,72.0,82.0
 2026-11-11,UNC Greensboro,Lees-McRae,Home,91.0,84.0
+2026-11-18,UNC Greensboro,Gardner-Webb,Away,78.0,72.0
+2026-11-21,UNC Greensboro,USC Upstate,Home,85.0,66.0
+2026-11-23,UNC Greensboro,Pepperdine,Away,62.0,89.0
+2026-11-24,UNC Greensboro,UC Santa Barbara,Away,65.0,85.0
+2026-12-01,UNC Greensboro,VMI,Away,80.0,83.0
 2026-11-02,UNCW,Mount Olive,Home,101.0,65.0
 2026-11-07,UNCW,East Carolina,Away,78.0,75.0
 2026-11-11,UNCW,Kent St.,Home,91.0,73.0
 2026-11-14,UNCW,Montreat,Home,100.0,41.0
+2026-11-18,UNCW,LIU,Away,114.0,115.0
+2026-11-21,UNCW,Norfolk St.,Away,89.0,80.0
+2026-11-25,UNCW,St. Thomas (MN),Home,86.0,77.0
+2026-11-27,UNCW,Princeton,Home,68.0,66.0
+2026-11-28,UNCW,Liberty,Home,83.0,80.0
+2026-12-02,UNCW,Marshall,Away,86.0,75.0
 2026-11-03,UNI,Cornell College,Home,106.0,70.0
 2026-11-07,UNI,Furman,Away,83.0,98.0
 2026-11-10,UNI,Green Bay,Home,89.0,76.0
 2026-11-13,UNI,Michigan St.,Away,72.0,106.0
 2026-11-14,UNI,Oakland,Away,76.0,80.0
 2026-11-17,UNI,Lindenwood,Home,81.0,74.0
+2026-11-23,UNI,Davidson,Away,48.0,79.0
+2026-11-25,UNI,Charlotte,Away,72.0,85.0
+2026-11-28,UNI,Robert Morris,Home,71.0,60.0
+2026-12-01,UNI,Kansas,Away,57.0,80.0
 2026-11-03,UNLV,Northern Ariz.,Home,89.0,77.0
 2026-11-07,UNLV,Samford,Home,88.0,79.0
 2026-11-13,UNLV,Stanford,Home,76.0,68.0
 2026-11-17,UNLV,Kansas,Away,77.0,102.0
+2026-11-18,UNLV,Auburn,Away,71.0,86.0
+2026-11-19,UNLV,Rutgers,Home,70.0,89.0
+2026-11-23,UNLV,Eastern Wash.,Home,82.0,61.0
+2026-11-28,UNLV,UTRGV,Home,99.0,76.0
 2026-11-02,UNT Dallas,UT Arlington,Away,56.0,89.0
 2026-11-02,USC Upstate,East Carolina,Away,70.0,83.0
 2026-11-06,USC Upstate,South Carolina St.,Home,70.0,78.0
 2026-11-09,USC Upstate,Coastal Carolina,Away,56.0,65.0
 2026-11-11,USC Upstate,Bob Jones,Home,104.0,49.0
 2026-11-14,USC Upstate,Campbell,Away,77.0,93.0
+2026-11-18,USC Upstate,Samford,Home,64.0,74.0
+2026-11-21,USC Upstate,UNC Greensboro,Away,66.0,85.0
+2026-11-25,USC Upstate,The Citadel,Away,54.0,72.0
+2026-11-27,USC Upstate,Southern Wesleyan,Home,87.0,78.0
+2026-11-29,USC Upstate,West Ga.,Home,82.0,72.0
+2026-12-02,USC Upstate,Ga. Southern,Home,88.0,81.0
 2026-11-02,UT Arlington,UNT Dallas,Home,89.0,56.0
 2026-11-06,UT Arlington,Portland,Away,89.0,85.0
 2026-11-08,UT Arlington,Hawaii,Away,62.0,71.0
 2026-11-09,UT Arlington,Bethesda (CA),Home,116.0,65.0
 2026-11-14,UT Arlington,UTRGV,Home,85.0,77.0
+2026-11-17,UT Arlington,Southern Miss.,Away,83.0,72.0
+2026-11-20,UT Arlington,Northwestern St.,Away,69.0,62.0
+2026-11-24,UT Arlington,Oral Roberts,Home,80.0,84.0
 2026-11-10,UT Dallas,Tarleton St.,Away,57.0,76.0
 2026-11-02,UT Martin,Tulane,Away,98.0,100.0
 2026-11-07,UT Martin,IU Indy,Away,74.0,75.0
 2026-11-10,UT Martin,Arkansas St.,Away,82.0,65.0
 2026-11-13,UT Martin,Champion Chris.,Home,86.0,57.0
 2026-11-15,UT Martin,Ecclesia,Home,128.0,44.0
+2026-11-20,UT Martin,Southern Ill.,Away,76.0,73.0
+2026-11-22,UT Martin,Utah Valley,Away,76.0,78.0
+2026-11-23,UT Martin,Temple,Home,90.0,81.0
+2026-11-28,UT Martin,Ky. Christian,Home,108.0,65.0
+2026-12-02,UT Martin,Eastern Ky.,Away,72.0,67.0
 2026-11-02,UTEP,Northern Ky.,Home,76.0,84.0
 2026-11-08,UTEP,UIW,Home,79.0,60.0
 2026-11-12,UTEP,New Mexico St.,Home,60.0,58.0
 2026-11-16,UTEP,Florida A&M,Home,79.0,46.0
+2026-11-19,UTEP,New Mexico St.,Away,84.0,69.0
+2026-11-24,UTEP,Col. of Charleston,Away,80.0,69.0
+2026-11-25,UTEP,Eastern Mich.,Home,72.0,54.0
+2026-12-01,UTEP,Colorado,Away,56.0,88.0
 2026-11-02,UTRGV,Tex. A&M-Kingsville,Home,81.0,51.0
 2026-11-07,UTRGV,Prairie View,Home,68.0,63.0
 2026-11-10,UTRGV,Texas St.,Home,65.0,72.0
 2026-11-14,UTRGV,UT Arlington,Away,77.0,85.0
+2026-11-18,UTRGV,Biblical Stud. (TX),Home,98.0,40.0
+2026-11-21,UTRGV,Austin Peay,Away,79.0,73.0
+2026-11-28,UTRGV,UNLV,Away,76.0,99.0
 2026-11-02,UTSA,San Jose St.,Away,74.0,95.0
 2026-11-07,UTSA,VMI,Home,70.0,68.0
 2026-11-11,UTSA,Seattle U,Away,86.0,59.0
 2026-11-15,UTSA,Texas St.,Home,67.0,87.0
+2026-11-18,UTSA,Florida A&M,Home,98.0,78.0
+2026-11-21,UTSA,Air Force,Home,90.0,68.0
+2026-11-26,UTSA,Army West Point,Home,61.0,79.0
+2026-11-29,UTSA,SIUE,Away,65.0,81.0
 2026-11-05,Union (TN),North Ala.,Away,66.0,76.0
+2026-11-18,Union Commonwealth,Belmont,Away,44.0,86.0
 2026-11-02,Utah,Long Beach St.,Home,66.0,63.0
 2026-11-05,Utah,Towson,Home,67.0,57.0
 2026-11-10,Utah,Weber St.,Home,85.0,64.0
 2026-11-17,Utah,Eastern Wash.,Home,67.0,71.0
+2026-11-20,Utah,Dayton,Home,46.0,63.0
+2026-11-22,Utah,Minnesota,Away,62.0,77.0
+2026-12-02,Utah,California,Home,74.0,78.0
 2026-11-02,Utah St.,Idaho St.,Home,94.0,58.0
 2026-11-07,Utah St.,Omaha,Home,90.0,56.0
 2026-11-10,Utah St.,Utah Tech,Home,118.0,86.0
 2026-11-13,Utah St.,UC San Diego,Home,120.0,82.0
+2026-11-18,Utah St.,Weber St.,Home,101.0,71.0
+2026-11-25,Utah St.,SMU,Away,93.0,59.0
+2026-11-26,Utah St.,Southern California,Home,78.0,74.0
+2026-11-29,Utah St.,New Mexico,Away,71.0,77.0
 2026-11-02,Utah Tech,New Mexico,Away,60.0,100.0
 2026-11-04,Utah Tech,Grace (CA),Home,103.0,52.0
 2026-11-10,Utah Tech,Utah St.,Away,86.0,118.0
 2026-11-14,Utah Tech,California,Away,73.0,79.0
+2026-11-19,Utah Tech,Washington,Away,69.0,82.0
+2026-11-22,Utah Tech,South Dakota,Away,73.0,74.0
+2026-11-25,Utah Tech,Bethesda (CA),Home,124.0,54.0
+2026-11-28,Utah Tech,Santa Clara,Away,52.0,79.0
 2026-11-02,Utah Valley,Western Colo.,Home,84.0,63.0
 2026-11-07,Utah Valley,Weber St.,Away,101.0,93.0
 2026-11-14,Utah Valley,Nevada,Away,73.0,71.0
+2026-11-20,Utah Valley,East Carolina,Home,90.0,79.0
+2026-11-22,Utah Valley,UT Martin,Home,78.0,76.0
+2026-11-23,Utah Valley,SFA,Home,72.0,77.0
+2026-11-28,Utah Valley,San Jose St.,Home,66.0,81.0
+2026-11-18,Utica,Colgate,Away,50.0,109.0
 2026-11-02,VCU,Little Rock,Home,82.0,72.0
 2026-11-07,VCU,Memphis,Away,88.0,89.0
 2026-11-11,VCU,NJIT,Home,87.0,49.0
+2026-11-19,VCU,Santa Clara,Away,83.0,77.0
+2026-11-23,VCU,Providence,Away,66.0,72.0
+2026-11-24,VCU,Colorado St.,Away,84.0,81.0
+2026-11-25,VCU,Washington,Home,80.0,78.0
 2026-11-02,VMI,Virginia-Lynchburg,Home,115.0,83.0
 2026-11-05,VMI,SMU,Away,70.0,95.0
 2026-11-07,VMI,UTSA,Away,68.0,70.0
 2026-11-11,VMI,N.C. Central,Home,65.0,51.0
 2026-11-13,VMI,Mary Baldwin,Home,71.0,53.0
+2026-11-18,VMI,Longwood,Away,76.0,82.0
+2026-11-21,VMI,Gardner-Webb,Home,71.0,68.0
+2026-11-24,VMI,Southern Ind.,Home,87.0,83.0
+2026-11-28,VMI,Richmond,Away,87.0,89.0
+2026-12-01,VMI,UNC Greensboro,Home,83.0,80.0
+2026-11-17,VTSU Lyndon,Central Conn. St.,Away,55.0,98.0
+2026-11-24,VTSU Randolph,Stonehill,Away,64.0,112.0
+2026-11-25,VTSU Randolph,FDU,Away,48.0,123.0
 2026-11-02,Valparaiso,Western Ill.,Home,80.0,58.0
 2026-11-06,Valparaiso,Purdue,Away,83.0,80.0
 2026-11-11,Valparaiso,South Dakota St.,Away,69.0,81.0
 2026-11-16,Valparaiso,Calumet Col.,Home,106.0,35.0
+2026-11-21,Valparaiso,Troy,Away,77.0,72.0
+2026-11-22,Valparaiso,Southern Miss.,Away,89.0,99.0
+2026-11-28,Valparaiso,Toledo,Home,74.0,64.0
+2026-12-02,Valparaiso,UIC,Away,70.0,79.0
 2026-11-02,Vanderbilt,Bellarmine,Home,93.0,47.0
 2026-11-05,Vanderbilt,Wake Forest,Home,74.0,51.0
 2026-11-10,Vanderbilt,Memphis,Home,105.0,81.0
 2026-11-13,Vanderbilt,Prairie View,Home,89.0,62.0
 2026-11-17,Vanderbilt,Eastern Ill.,Home,96.0,50.0
+2026-11-20,Vanderbilt,UCF,Home,82.0,74.0
+2026-11-24,Vanderbilt,Ohio St.,Away,72.0,66.0
+2026-11-27,Vanderbilt,Southern U.,Home,111.0,56.0
+2026-12-02,Vanderbilt,Notre Dame,Away,82.0,67.0
+2026-12-01,Vassar,Bryant,Away,55.0,88.0
 2026-11-02,Vermont,Iona,Away,55.0,56.0
 2026-11-05,Vermont,Fairfield,Away,79.0,67.0
 2026-11-08,Vermont,Quinnipiac,Home,76.0,79.0
 2026-11-14,Vermont,Plattsburgh St.,Home,104.0,59.0
+2026-11-18,Vermont,Yale,Away,74.0,76.0
+2026-11-21,Vermont,Brown,Home,84.0,71.0
+2026-11-24,Vermont,Siena,Away,88.0,98.0
+2026-11-27,Vermont,Merrimack,Home,57.0,75.0
+2026-11-28,Vermont,Colgate,Away,58.0,63.0
+2026-11-29,Vermont,Hofstra,Away,64.0,82.0
 2026-11-01,Villanova,Notre Dame,Home,72.0,74.0
 2026-11-06,Villanova,Holy Cross,Home,95.0,66.0
 2026-11-10,Villanova,La Salle,Home,80.0,59.0
 2026-11-14,Villanova,Rider,Home,99.0,62.0
 2026-11-17,Villanova,Pittsburgh,Away,61.0,81.0
+2026-11-21,Villanova,Michigan,Home,79.0,73.0
+2026-11-24,Villanova,Coppin St.,Home,70.0,52.0
+2026-11-27,Villanova,Kansas,Away,50.0,65.0
+2026-12-01,Villanova,Temple,Away,82.0,76.0
 2026-11-03,Virginia,Drexel,Home,89.0,60.0
 2026-11-06,Virginia,Northeastern,Home,97.0,72.0
 2026-11-08,Virginia,Arkansas,Home,91.0,72.0
 2026-11-10,Virginia,Bucknell,Home,95.0,61.0
 2026-11-13,Virginia,Maryland,Away,87.0,83.0
 2026-11-17,Virginia,Old Dominion,Home,85.0,65.0
+2026-11-20,Virginia,Loyola Maryland,Home,103.0,61.0
+2026-11-25,Virginia,Marquette,Away,60.0,54.0
+2026-11-27,Virginia,Xavier,Away,83.0,71.0
+2026-12-02,Virginia,Kentucky,Home,73.0,76.0
 2026-11-03,Virginia Tech,Coppin St.,Home,88.0,54.0
 2026-11-05,Virginia Tech,Mercer,Home,96.0,67.0
 2026-11-10,Virginia Tech,Iowa,Away,47.0,46.0
 2026-11-10,Virginia Tech,Iowa,Away,93.0,88.0
 2026-11-13,Virginia Tech,Mount St. Mary's,Home,82.0,62.0
 2026-11-16,Virginia Tech,Richmond,Home,85.0,68.0
+2026-11-20,Virginia Tech,Northwestern,Home,87.0,70.0
+2026-11-22,Virginia Tech,Oklahoma St.,Away,80.0,106.0
+2026-11-27,Virginia Tech,Old Dominion,Home,70.0,61.0
+2026-12-01,Virginia Tech,Ole Miss,Home,66.0,72.0
 2026-11-02,Virginia-Lynchburg,VMI,Away,83.0,115.0
 2026-11-04,Virginia-Lynchburg,Morgan St.,Away,58.0,95.0
 2026-11-05,Virginia-Lynchburg,Morehead St.,Away,60.0,114.0
@@ -1793,6 +3313,8 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-11,Virginia-Lynchburg,Western Caro.,Away,68.0,136.0
 2026-11-12,Virginia-Lynchburg,Coastal Carolina,Away,54.0,103.0
 2026-11-16,Virginia-Lynchburg,N.C. Central,Away,71.0,117.0
+2026-11-21,Virginia-Lynchburg,James Madison,Away,45.0,136.0
+2026-12-01,Virginia-Lynchburg,ETSU,Away,66.0,108.0
 2026-11-13,Viterbo,Green Bay,Away,46.0,66.0
 2026-11-11,Voorhees,Wofford,Away,47.0,91.0
 2026-11-03,Wagner,Boston College,Away,50.0,76.0
@@ -1800,110 +3322,214 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-09,Wagner,UConn,Away,41.0,83.0
 2026-11-11,Wagner,Bry. & Strat. (Alb.),Home,117.0,51.0
 2026-11-17,Wagner,Saint Joseph's,Away,65.0,84.0
+2026-11-20,Wagner,Maryland,Away,45.0,62.0
+2026-11-24,Wagner,Bloomsburg,Home,96.0,44.0
+2026-12-01,Wagner,Marquette,Away,47.0,73.0
 2026-11-02,Wake Forest,UMES,Home,83.0,62.0
 2026-11-05,Wake Forest,Vanderbilt,Away,51.0,74.0
 2026-11-10,Wake Forest,Charleston So.,Home,82.0,64.0
 2026-11-14,Wake Forest,Southern Utah,Home,89.0,51.0
 2026-11-17,Wake Forest,Monmouth,Home,81.0,76.0
+2026-11-21,Wake Forest,Western Caro.,Home,90.0,61.0
+2026-11-25,Wake Forest,Mississippi St.,Away,78.0,71.0
+2026-11-27,Wake Forest,Memphis,Home,85.0,88.0
+2026-12-01,Wake Forest,LSU,Away,80.0,84.0
+2026-12-01,Waldorf,North Dakota,Away,73.0,106.0
+2026-11-25,Warner,North Florida,Away,68.0,100.0
 2026-11-02,Washington,Colgate,Home,90.0,74.0
 2026-11-09,Washington,Mississippi Val.,Home,77.0,64.0
+2026-11-17,Washington,Simon Fraser,Home,96.0,59.0
+2026-11-19,Washington,Utah Tech,Home,82.0,69.0
+2026-11-23,Washington,BYU,Away,77.0,83.0
+2026-11-24,Washington,Clemson,Home,64.0,63.0
+2026-11-25,Washington,VCU,Away,78.0,80.0
+2026-11-29,Washington,Norfolk St.,Home,68.0,59.0
+2026-12-02,Washington,Southern California,Away,72.0,77.0
+2026-12-01,Washington Adventist,N.C. A&T,Away,67.0,90.0
 2026-11-09,Washington Col.,Loyola Maryland,Away,64.0,106.0
 2026-11-02,Washington St.,Davidson,Home,61.0,76.0
 2026-11-07,Washington St.,High Point,Away,71.0,83.0
 2026-11-10,Washington St.,Duquesne,Away,71.0,72.0
 2026-11-14,Washington St.,Northwest (WA),Home,123.0,87.0
+2026-11-18,Washington St.,Hawaii,Home,79.0,63.0
+2026-11-21,Washington St.,Duke,Away,74.0,78.0
+2026-11-24,Washington St.,Sam Houston,Home,80.0,73.0
+2026-11-27,Washington St.,Idaho,Home,69.0,61.0
+2026-11-30,Washington St.,Murray St.,Away,72.0,76.0
 2026-11-02,Wayne St. (MI),Detroit Mercy,Away,82.0,75.0
 2026-11-02,Weber St.,Oregon St.,Away,61.0,102.0
 2026-11-07,Weber St.,Utah Valley,Home,93.0,101.0
 2026-11-10,Weber St.,Utah,Away,64.0,85.0
 2026-11-14,Weber St.,Lincoln (CA),Home,80.0,57.0
+2026-11-18,Weber St.,Utah St.,Away,71.0,101.0
+2026-11-24,Weber St.,Tarleton St.,Home,89.0,87.0
+2026-11-25,Weber St.,CSUN,Home,67.0,89.0
+2026-11-28,Weber St.,Cal St. Fullerton,Away,92.0,102.0
 2026-11-04,Webster,Southeast Mo. St.,Away,65.0,90.0
 2026-11-02,West Coast Baptist,Southern Utah,Away,69.0,134.0
 2026-11-04,West Coast Baptist,Boise St.,Away,53.0,132.0
+2026-11-20,West Coast Baptist,Pepperdine,Away,54.0,140.0
 2026-11-02,West Florida,Southeastern Bapt.,Home,127.0,42.0
 2026-11-06,West Florida,FIU,Away,75.0,85.0
 2026-11-09,West Florida,Baptist U. (FL),Home,110.0,59.0
 2026-11-12,West Florida,Alabama A&M,Away,83.0,85.0
 2026-11-13,West Florida,Cleveland St.,Away,67.0,69.0
 2026-11-17,West Florida,Green Bay,Home,87.0,69.0
+2026-11-22,West Florida,South Alabama,Away,66.0,79.0
+2026-11-25,West Florida,Northwestern St.,Away,57.0,71.0
+2026-11-29,West Florida,Florida St.,Away,72.0,93.0
+2026-12-02,West Florida,South Fla.,Away,60.0,94.0
 2026-11-02,West Ga.,DePaul,Away,58.0,75.0
 2026-11-05,West Ga.,Loyola Chicago,Away,53.0,76.0
 2026-11-11,West Ga.,UNC Asheville,Home,70.0,73.0
 2026-11-14,West Ga.,Charleston So.,Away,68.0,92.0
+2026-11-18,West Ga.,Columbia (SC),Home,85.0,50.0
+2026-11-20,West Ga.,Paine,Home,105.0,56.0
+2026-11-24,West Ga.,Tennessee Tech,Away,85.0,124.0
+2026-11-29,West Ga.,USC Upstate,Away,72.0,82.0
+2026-12-01,West Ga.,Southern Ind.,Home,84.0,68.0
+2026-11-20,West Va. Tech,Akron,Away,71.0,116.0
 2026-11-02,West Virginia,Niagara,Home,91.0,46.0
 2026-11-06,West Virginia,Stetson,Home,91.0,53.0
 2026-11-12,West Virginia,Mercer,Home,75.0,61.0
 2026-11-18,West Virginia,Auburn,Away,76.0,70.0
+2026-11-18,West Virginia,Kansas,Home,82.0,86.0
+2026-11-19,West Virginia,Florida,Home,72.0,85.0
+2026-11-27,West Virginia,North Carolina,Away,72.0,59.0
+2026-12-01,West Virginia,Mercyhurst,Home,87.0,46.0
 2026-11-02,Western Caro.,North Carolina,Away,72.0,80.0
 2026-11-07,Western Caro.,UNC Asheville,Away,83.0,75.0
 2026-11-11,Western Caro.,Virginia-Lynchburg,Home,136.0,68.0
 2026-11-14,Western Caro.,Lipscomb,Home,68.0,75.0
 2026-11-17,Western Caro.,Butler,Away,64.0,89.0
+2026-11-21,Western Caro.,Wake Forest,Away,61.0,90.0
+2026-11-25,Western Caro.,Montreat,Home,100.0,42.0
+2026-11-29,Western Caro.,Charlotte,Away,77.0,84.0
+2026-12-02,Western Caro.,Piedmont,Home,117.0,49.0
 2026-11-02,Western Colo.,Utah Valley,Away,63.0,84.0
 2026-11-02,Western Ill.,Valparaiso,Away,58.0,80.0
 2026-11-07,Western Ill.,Houston Christian,Home,67.0,74.0
 2026-11-09,Western Ill.,Simpson,Home,90.0,48.0
 2026-11-12,Western Ill.,CSU Bakersfield,Home,83.0,91.0
 2026-11-16,Western Ill.,Minnesota,Away,63.0,99.0
+2026-11-20,Western Ill.,UAlbany,Home,60.0,65.0
+2026-11-21,Western Ill.,Mercyhurst,Away,65.0,68.0
+2026-11-22,Western Ill.,Canisius,Away,66.0,46.0
+2026-11-28,Western Ill.,Coastal Carolina,Away,57.0,60.0
+2026-11-30,Western Ill.,Houston Christian,Away,65.0,80.0
 2026-11-02,Western Ky.,Morehead St.,Home,83.0,58.0
 2026-11-05,Western Ky.,Ky. Wesleyan,Home,82.0,48.0
 2026-11-08,Western Ky.,Tennessee Tech,Away,94.0,97.0
 2026-11-11,Western Ky.,Campbellsville,Home,78.0,51.0
 2026-11-16,Western Ky.,Tulsa,Away,64.0,67.0
+2026-11-20,Western Ky.,Richmond,Away,82.0,68.0
+2026-11-22,Western Ky.,George Washington,Away,86.0,78.0
+2026-11-27,Western Ky.,Illinois,Away,76.0,116.0
+2026-12-01,Western Ky.,Belmont,Home,74.0,62.0
 2026-11-02,Western Mich.,Old Dominion,Away,49.0,61.0
 2026-11-05,Western Mich.,Kalamazoo,Home,99.0,52.0
 2026-11-08,Western Mich.,Campbell,Home,87.0,71.0
 2026-11-12,Western Mich.,Purdue Fort Wayne,Away,81.0,59.0
 2026-11-15,Western Mich.,Southern Ind.,Away,80.0,59.0
+2026-11-20,Western Mich.,Mount St. Mary's,Away,73.0,67.0
+2026-11-25,Western Mich.,Grace Christian (MI),Home,104.0,52.0
+2026-12-02,Western Mich.,Buffalo,Home,75.0,64.0
 2026-11-03,Western N.M.,New Mexico St.,Away,66.0,73.0
 2026-11-02,Whittier,UC San Diego,Away,75.0,100.0
 2026-11-04,Wichita St.,CSUN,Home,79.0,67.0
 2026-11-08,Wichita St.,Southern California,Away,86.0,93.0
 2026-11-11,Wichita St.,Friends,Home,113.0,60.0
 2026-11-14,Wichita St.,Austin Peay,Home,76.0,60.0
+2026-11-18,Wichita St.,Loyola Chicago,Away,79.0,75.0
+2026-11-21,Wichita St.,New Mexico,Home,85.0,60.0
+2026-11-23,Wichita St.,A&M-Corpus Christi,Home,91.0,73.0
+2026-11-27,Wichita St.,Kentucky,Away,73.0,71.0
+2026-11-30,Wichita St.,Southeast Mo. St.,Home,97.0,70.0
 2026-11-02,Willamette,Portland,Away,89.0,133.0
 2026-11-02,William & Mary,Bridgewater (VA),Home,80.0,66.0
 2026-11-08,William & Mary,Norfolk St.,Home,104.0,73.0
 2026-11-11,William & Mary,Fla. Atlantic,Away,90.0,95.0
 2026-11-15,William & Mary,Michigan,Away,79.0,123.0
 2026-11-17,William & Mary,Bowling Green,Home,77.0,73.0
+2026-11-20,William & Mary,Averett,Home,85.0,39.0
+2026-11-22,William & Mary,Youngstown St.,Away,75.0,63.0
+2026-11-23,William & Mary,IU Indy,Away,87.0,82.0
+2026-11-29,William & Mary,James Madison,Away,86.0,90.0
+2026-12-01,William & Mary,Winston-Salem,Home,91.0,69.0
 2026-11-17,Wilson,Delaware,Away,47.0,93.0
+2026-12-01,Winston-Salem,William & Mary,Away,69.0,91.0
 2026-11-02,Winthrop,Queens (NC),Away,98.0,103.0
 2026-11-07,Winthrop,North Dakota,Home,90.0,93.0
 2026-11-10,Winthrop,Kennesaw St.,Away,79.0,88.0
 2026-11-14,Winthrop,Jackson St.,Home,72.0,76.0
+2026-11-18,Winthrop,Chattanooga,Home,79.0,90.0
+2026-11-21,Winthrop,Wofford,Away,86.0,91.0
+2026-11-23,Winthrop,Illinois,Away,83.0,133.0
+2026-11-28,Winthrop,Clinton,Home,107.0,68.0
+2026-11-23,Wis.-Stout,North Dakota St.,Away,49.0,84.0
 2026-11-02,Wisconsin,Denver,Home,75.0,68.0
 2026-11-06,Wisconsin,Delaware,Home,73.0,64.0
 2026-11-10,Wisconsin,Fairfield,Home,89.0,42.0
 2026-11-15,Wisconsin,Coastal Carolina,Home,89.0,81.0
+2026-11-19,Wisconsin,Seton Hall,Home,69.0,74.0
+2026-11-20,Wisconsin,Murray St.,Away,53.0,70.0
+2026-11-25,Wisconsin,Northeastern,Home,91.0,54.0
+2026-12-01,Wisconsin,Northwestern,Away,82.0,73.0
 2026-11-11,Wm. Paterson,Rider,Away,53.0,83.0
 2026-11-03,Wofford,Tennessee,Away,59.0,90.0
 2026-11-06,Wofford,North Carolina,Away,70.0,109.0
 2026-11-08,Wofford,Allen,Home,100.0,67.0
 2026-11-11,Wofford,Voorhees,Home,91.0,47.0
 2026-11-14,Wofford,Queens (NC),Away,90.0,97.0
+2026-11-18,Wofford,Charleston So.,Away,79.0,77.0
+2026-11-21,Wofford,Winthrop,Home,91.0,86.0
+2026-11-24,Wofford,Queens (NC),Home,86.0,77.0
+2026-11-28,Wofford,Purdue Fort Wayne,Away,87.0,92.0
+2026-12-01,Wofford,La Salle,Away,86.0,93.0
+2026-11-20,Worcester St.,Bryant,Away,61.0,75.0
 2026-11-02,Wright St.,Air Force,Home,102.0,71.0
 2026-11-06,Wright St.,Fla. Atlantic,Home,97.0,71.0
 2026-11-10,Wright St.,Toledo,Away,76.0,68.0
 2026-11-13,Wright St.,Samford,Away,90.0,66.0
+2026-11-18,Wright St.,Malone,Home,77.0,60.0
+2026-11-23,Wright St.,Akron,Home,66.0,64.0
+2026-11-24,Wright St.,St. Bonaventure,Away,70.0,72.0
+2026-11-25,Wright St.,Yale,Home,70.0,72.0
 2026-11-15,Wright St.-Lake,Tennessee Tech,Away,34.0,101.0
 2026-11-03,Wyoming,Regis (CO),Home,95.0,48.0
 2026-11-06,Wyoming,Idaho St.,Home,93.0,62.0
 2026-11-10,Wyoming,North Carolina,Away,63.0,76.0
 2026-11-14,Wyoming,Denver,Away,76.0,53.0
 2026-11-17,Wyoming,Sam Houston,Home,81.0,79.0
+2026-11-22,Wyoming,Duquesne,Away,79.0,61.0
+2026-11-24,Wyoming,Kent St.,Home,75.0,78.0
+2026-11-29,Wyoming,Eastern Wash.,Home,88.0,45.0
+2026-12-02,Wyoming,Austin Peay,Home,93.0,67.0
 2026-11-02,Xavier,Mount St. Mary's,Home,97.0,52.0
 2026-11-06,Xavier,Eastern Mich.,Home,76.0,53.0
 2026-11-10,Xavier,Detroit Mercy,Home,100.0,55.0
 2026-11-13,Xavier,Mississippi St.,Home,81.0,63.0
 2026-11-17,Xavier,Cleveland St.,Home,75.0,67.0
+2026-11-20,Xavier,Iowa,Home,65.0,83.0
+2026-11-25,Xavier,Texas A&M,Home,88.0,83.0
+2026-11-27,Xavier,Virginia,Home,71.0,83.0
+2026-12-02,Xavier,Texas Southern,Home,96.0,68.0
 2026-11-02,Yale,Howard,Home,72.0,62.0
 2026-11-06,Yale,UCF,Away,75.0,87.0
 2026-11-10,Yale,Baylor,Away,61.0,90.0
 2026-11-13,Yale,Northeastern,Away,73.0,84.0
 2026-11-15,Yale,Emmanuel (MA),Home,103.0,58.0
+2026-11-18,Yale,Vermont,Home,76.0,74.0
+2026-11-23,Yale,Belmont,Away,60.0,68.0
+2026-11-24,Yale,App State,Home,57.0,50.0
+2026-11-25,Yale,Wright St.,Away,72.0,70.0
+2026-11-29,Yale,Quinnipiac,Home,63.0,56.0
 2026-11-10,York (NE),Omaha,Away,66.0,78.0
 2026-11-02,Youngstown St.,St. Bonaventure,Away,79.0,71.0
 2026-11-06,Youngstown St.,Ohio St.,Away,65.0,89.0
 2026-11-10,Youngstown St.,Central Mich.,Away,78.0,91.0
 2026-11-14,Youngstown St.,Marshall,Home,74.0,71.0
+2026-11-18,Youngstown St.,Cincinnati,Away,54.0,91.0
+2026-11-22,Youngstown St.,William & Mary,Home,63.0,75.0
+2026-11-23,Youngstown St.,UMES,Home,69.0,65.0
+2026-11-27,Youngstown St.,Bry. & Strat. (OH) USCAA,Home,96.0,66.0
