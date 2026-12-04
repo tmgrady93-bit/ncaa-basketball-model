@@ -575,6 +575,8 @@ def match_predictions_to_odds(
                 }
             )
     market_values = pd.DataFrame(matched_rows, index=model.index)
+    # Archived predictions may already carry market columns from a prior match.
+    model = model.drop(columns=market_values.columns.intersection(model.columns))
     matched = pd.concat([model, market_values], axis=1)
     matched["model_team_1"] = matched["team_1"]
     matched["model_team_2"] = matched["team_2"]

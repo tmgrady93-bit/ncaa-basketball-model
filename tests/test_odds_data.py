@@ -464,6 +464,51 @@ def test_match_predictions_uses_eastern_game_date() -> None:
     assert matched.loc[0, "market_margin_for_prediction"] == 4.5
 
 
+def test_match_predictions_replaces_archived_market_columns() -> None:
+    model = pd.DataFrame(
+        [
+            {
+                "game_date": "2026-12-03",
+                "matchup": "Duke @ North Carolina",
+                "team_1": "Duke",
+                "team_2": "North Carolina",
+                "predicted_team": "Duke",
+                "win_pct": 60,
+                "point_spread": -3,
+                "projected_total": 150,
+                "event_id": "stale-event",
+                "market_home": "Stale Home",
+                "market_away": "Stale Away",
+            }
+        ]
+    )
+    odds = pd.DataFrame(
+        [
+            {
+                "event_id": "fresh-event",
+                "commence_time": "2026-12-03T23:00:00Z",
+                "bookmaker": "draftkings",
+                "home": "North Carolina",
+                "away": "Duke",
+                "market_favorite": "Duke",
+                "market_win_pct": 60,
+                "market_spread": -3,
+                "home_spread": 3,
+                "away_spread": -3,
+                "market_total": 150,
+                "over_price": -110,
+                "under_price": -110,
+            }
+        ]
+    )
+
+    matched = match_predictions_to_odds(model, odds)
+
+    assert not matched.columns.duplicated().any()
+    assert matched.loc[0, "event_id"] == "fresh-event"
+    assert matched.loc[0, "market_home"] == "North Carolina"
+
+
 def test_match_predictions_recognizes_state_abbreviation() -> None:
     predictions = pd.DataFrame(
         {
