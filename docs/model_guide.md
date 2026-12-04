@@ -105,8 +105,8 @@ snapshot the app showed before tipoff. Completed results
 come from The Odds API so the scorecard can remain current even when the
 SportsDataverse completed-game feed is delayed.
 
-Selecting either team below a matchup opens a direct common-opponent
-comparison. Only teams that both selected teams actually played during the
+The **Common opponents** button below a matchup opens one shared comparison.
+Only teams that both selected teams actually played during the
 current season count; recursive opponent chains do not. The popup reports each
 team's raw scoring margins and records against shared opponents, plus an
 average margin differential. The clicked team's 0-100 score is derived from
