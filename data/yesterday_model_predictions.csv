@@ -1,72 +1,4 @@
 game_date,matchup,team_1,team_2,predicted_team,win_pct,point_spread,projected_total,game_time,venue,neutral_site,predicted_team_index,event_id,commence_time,bookmaker,market_home,market_away,market_favorite,market_win_pct,market_spread,home_spread,away_spread,market_total,over_price,under_price,market_win_pct_for_prediction,market_spread_for_prediction,market_margin_for_prediction,model_win_probability_edge,model_spread_edge,model_total_edge,benchmark_refreshed_at
-2026-12-02,UNLV @ San Francisco,,,San Francisco,75.1,9.6,148.7,10:00 PM,War Memorial at the Sobrato Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Fresno St @ Santa Clara,,,Santa Clara,74.2,9.2,159.9,10:00 PM,Leavey Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Eastern Oregon @ Gonzaga,,,Gonzaga,99.6,46.7,156.1,10:00 PM,McCarthey Athletic Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Pacific @ Nevada,,,Nevada,80.1,12.0,142.8,10:00 PM,Lawlor Events Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Washington @ USC,,,Southern California,83.0,13.6,155.4,10:30 PM,Galen Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,UMBC @ Army,,,Army West Point,68.7,6.9,144.5,11:00 AM,Christl Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Bob Jones @ Gardner-Webb,,,Gardner-Webb,95.8,26.7,155.2,11:00 AM,Paul Porter Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Jackson St @ Memphis,,,Memphis,89.8,18.6,161.0,12:00 PM,FedExForum,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Piedmont @ W Carolina,,,Western Caro.,97.0,29.6,158.2,6:00 PM,Ramsey Regional Activity Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Harvard @ New Hampshire,,,New Hampshire,63.7,4.9,136.2,6:00 PM,Lundholm Gymnasium,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Minnesota @ Michigan St,,,Michigan St.,75.9,9.9,145.0,6:30 PM,Jack Breslin Students Events Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Robert Morris @ IU Indy,,,IU Indy,52.8,1.1,152.5,6:30 PM,James T. Morris Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,UMass @ E Michigan,,,Eastern Mich.,75.4,9.7,144.1,6:30 PM,George Gervin GameAbove Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,UMass Lowell @ Georgetown,,,Georgetown,78.7,11.3,142.7,6:30 PM,Capital One Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Maryland ES @ Stony Brook,,,Stony Brook,89.2,18.1,139.7,6:31 PM,Stony Brook Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Buffalo @ W Michigan,,,Western Mich.,83.0,13.6,147.4,7:00 PM,University Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Valparaiso @ Illinois Chicago,,,UIC,71.2,7.9,145.8,7:00 PM,Credit Union 1 Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Dartmouth @ Davidson,,,Davidson,85.5,15.2,145.0,7:00 PM,John M. Belk Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Youngstown St @ Cleveland St,,,Cleveland St.,63.2,4.8,151.4,7:00 PM,Wolstein Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,C Michigan @ Miami OH,,,Miami (OH),69.3,7.1,157.7,7:00 PM,Millett Hall,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Bowling Green @ Kent St,,,Kent St.,65.3,5.5,151.4,7:00 PM,Memorial Athletic and Convocation Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Texas So @ Xavier,,,Xavier,95.2,25.5,158.0,7:00 PM,Cintas Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,George Mason @ High Point,,,High Point,57.1,2.6,142.0,7:00 PM,Nido and Mariana Qubein Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Winthrop @ S Carolina St,,,South Carolina St.,65.8,5.7,161.3,7:00 PM,Smith-Hammond-Middleton Memorial Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Monmouth @ Cincinnati,,,Cincinnati,89.0,17.9,144.4,7:00 PM,Fifth Third Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,SIU Edward @ Indiana St,,,Indiana St.,75.4,9.7,140.8,7:00 PM,Hulman Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,American @ Maryland,,,Maryland,78.5,11.2,142.9,7:00 PM,XFINITY Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Navy @ NJIT,,,Navy,61.9,3.9,135.4,7:00 PM,NJIT Wellness and Events Center,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Georgia So @ SC Upstate,,,Ga. Southern,53.5,1.0,151.8,7:00 PM,G.B. Hodge Center,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,N Kentucky @ Oakland,,,Northern Ky.,55.9,1.8,163.4,7:00 PM,Athletics Center O'rena,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Bucknell @ Delaware,,,Delaware,70.1,7.4,148.0,7:00 PM,Bob Carpenter Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Toledo @ Ohio,,,Toledo,53.1,0.9,157.0,7:00 PM,Convocation Center Ohio,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Presbyterian @ Butler,,,Butler,82.2,13.1,159.1,7:00 PM,Hinkle Fieldhouse,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Holy Cross @ Northeastern,,,Northeastern,78.4,11.1,154.0,7:00 PM,Cabot Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Loyola MD @ Dayton,,,Dayton,86.1,15.7,145.2,7:00 PM,UD Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Ball St @ Akron,,,Akron,69.1,7.0,144.4,7:00 PM,James A. Rhodes Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Detroit Mercy @ Purdue FW,,,Purdue Fort Wayne,87.9,17.0,150.7,7:00 PM,Allen County War Memorial Coliseum,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Cornell @ LIU,,,LIU,51.4,0.7,154.3,7:00 PM,Brooklyn Athletic Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Campbell @ Longwood,,,Longwood,64.7,5.3,157.2,7:00 PM,Joan Perry Brock Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Penn St.-York @ Towson,,,Towson,98.1,33.4,144.3,7:00 PM,SECU Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Florida Atlantic @ Florida Intl,,,FIU,77.6,10.7,156.3,7:00 PM,Ocean Bank Convocation Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,NC Wilmington @ Marshall,,,Marshall,53.1,1.2,156.2,7:00 PM,Cam Henderson Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Saint Peter's @ Manhattan,,,Manhattan,63.4,4.9,131.1,7:00 PM,Draddy Gymnasium,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,UL Monroe @ Lamar,,,Lamar University,82.9,13.6,158.7,7:00 PM,Montagne Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Coastal Car @ Queens,,,Queens (NC),68.6,6.8,165.6,7:00 PM,Curry Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Trinity Baptist @ Stetson,,,Stetson,95.6,26.2,154.5,7:00 PM,Insight Credit Union Arena at Edmunds Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,UT Martin @ E Kentucky,,,UT Martin,56.5,2.0,156.7,7:00 PM,Baptist Health Arena,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,W Florida @ S Florida,,,South Fla.,91.3,20.1,152.3,7:00 PM,Yuengling Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Vanderbilt @ Notre Dame,,,Vanderbilt,52.3,0.6,154.0,7:15 PM,Purcell Pavilion,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Kentucky @ Virginia,,,Virginia,86.4,15.8,154.8,7:15 PM,John Paul Jones Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Samford @ UAB,,,UAB,70.7,7.7,157.5,7:30 PM,Bartow Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Bellarmine @ Morehead St,,,Morehead St.,57.9,2.9,153.9,7:45 PM,Ellis T. Johnson Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,AR-Pine Bluff @ Saint Louis,,,Saint Louis,98.4,34.9,160.4,8:00 PM,Chaifetz Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Chicago St @ Murray St,,,Murray St.,93.7,23.0,152.2,8:00 PM,CFSB Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Louisiana Tech @ Texas St,,,Texas St.,81.4,12.7,144.6,8:00 PM,Strahan Arena at the University Events Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,C Arkansas @ Houston,,,Houston,93.5,22.8,151.0,8:00 PM,Fertitta Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Grand Canyon @ Oklahoma St,,,Oklahoma St.,66.4,6.0,162.7,8:00 PM,Gallagher-Iba Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Illinois St @ E Illinois,,,Illinois St.,80.2,11.7,151.2,8:00 PM,Lantz Arena,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Charleston @ Charlotte,,,Charlotte,62.6,4.5,149.6,8:00 PM,Dale F. Halton Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,NC Asheville @ Lipscomb,,,Lipscomb,68.0,6.6,157.4,8:00 PM,Allen Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Hou Christian @ Louisiana,,,Houston Christian,56.1,1.9,139.4,8:00 PM,Cajundome,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Ohio St @ Nebraska,,,Nebraska,79.9,11.9,147.2,8:30 PM,Pinnacle Bank Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Tulane @ Southern Miss,,,Southern Miss.,73.6,8.9,154.8,8:30 PM,Reed Green Coliseum,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,California @ Utah,,,California,69.2,6.7,148.3,9:00 PM,Jon M. Huntsman Center,False,1.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Austin Peay @ Wyoming,,,Wyoming,75.6,9.8,151.9,9:00 PM,Arena-Auditorium,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Alabama @ Miami,,,Miami (FL),68.9,6.9,159.1,9:15 PM,Watsco Center,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Stanford @ Texas A&M,,,Texas A&M,80.5,12.2,151.1,9:15 PM,Reed Arena,False,2.0,,,,,,,,,,,,,,,,,,,,
-2026-12-02,Georgia Tech @ Mississippi St,,,Mississippi St.,72.3,8.3,158.4,9:15 PM,Humphrey Coliseum,False,2.0,,,,,,,,,,,,,,,,,,,,
 2026-12-03,Sacramento St @ CS Fullerton,Sacramento St,CS Fullerton,Cal St. Fullerton,82.7,13.5,157.6,10:00 PM,Titan Gym,False,2.0,23b633245bbe06d66ab847708b80de95,2026-12-04 03:00:00+00:00,draftkings,CSU Fullerton Titans,Sacramento St Hornets,CSU Fullerton Titans,71.35512302607418,6.5,-6.5,6.5,165.5,-110.0,-110.0,28.64487697392581,-6.5,6.5,54.055123026074185,7.0,-7.900000000000006,2026-12-03T14:03:35+00:00
 2026-12-03,Cal Poly @ CS Northridge,Cal Poly,CS Northridge,CSUN,50.6,0.4,166.4,10:00 PM,Premier America Credit Union Arena,False,2.0,f45a80ef26ed18e359c290916be3cdf5,2026-12-04 03:00:00+00:00,draftkings,CSU Northridge Matadors,Cal Poly Mustangs,CSU Northridge Matadors,64.47291788002329,4.5,-4.5,4.5,173.5,-107.0,-113.0,64.47291788002329,-4.5,4.5,-13.872917880023287,-4.1,-7.099999999999994,2026-12-03T14:03:35+00:00
 2026-12-03,Utah Valley @ Long Beach St,Utah Valley,Long Beach St,Utah Valley,61.2,3.7,157.6,10:00 PM,LBS Financial Credit Union Pyramid,False,1.0,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04 03:00:00+00:00,draftkings,Long Beach St 49ers,Utah Valley Wolverines,Utah Valley Wolverines,70.0162074554295,6.5,6.5,-6.5,144.5,-111.0,-109.0,70.0162074554295,-6.5,6.5,-8.816207455429492,-2.8,13.099999999999994,2026-12-03T14:03:35+00:00
@@ -265,18 +197,18 @@ game_date,matchup,team_1,team_2,predicted_team,win_pct,point_spread,projected_to
 2026-12-06,Vanderbilt @ California,Vanderbilt,California,Vanderbilt,60.4,3.4,150.1,8:00 PM,Haas Pavilion,False,1.0,4b623e9b4f63cef0f5a8d05d8656e5ef,2026-12-07 01:00:00+00:00,draftkings,California Golden Bears,Vanderbilt Commodores,Vanderbilt Commodores,79.13616398243045,9.5,9.5,-9.5,151.5,-107.0,-113.0,79.13616398243045,-9.5,9.5,-18.736163982430448,-6.1,-1.4000000000000057,2026-12-06T14:02:03+00:00
 2026-12-07,Christendom @ VMI,Christendom,VMI,VMI,99.2,41.3,153.6,6:00 PM,Cameron Hall,False,2.0,,,,,,,,,,,,,,,,,,,,2026-12-07T14:02:32+00:00
 2026-12-07,Mercyhurst @ Coppin St,Mercyhurst,Coppin St,Coppin St.,75.6,9.8,135.9,7:00 PM,Physical Education Complex,False,2.0,cef70db873bd2fe3dfc718fde3063e2c,2026-12-08 00:00:00+00:00,draftkings,Coppin St Eagles,Mercyhurst Lakers,Mercyhurst Lakers,56.34920634920635,2.5,2.5,-2.5,129.5,-110.0,-110.0,43.65079365079365,2.5,-2.5,31.949206349206342,12.3,6.400000000000006,2026-12-07T14:02:32+00:00
-2026-12-07,Alabama A&M @ Mississippi St,Alabama A&M,Mississippi St,Mississippi St.,82.7,13.4,152.3,7:00 PM,Humphrey Coliseum,False,2.0,2f275c75414426ed5db5720c268f58fc,2026-12-08 00:00:00+00:00,draftkings,Mississippi St Bulldogs,Alabama A&M Bulldogs,Mississippi St Bulldogs,97.28415079043373,26.5,-26.5,26.5,145.5,-110.0,-110.0,97.28415079043373,-26.5,26.5,-14.584150790433725,-13.1,6.800000000000011,2026-12-07T14:02:32+00:00
-2026-12-07,Indiana @ Iowa,Indiana,Iowa,Iowa,68.6,6.8,144.0,7:00 PM,Carver-Hawkeye Arena,False,2.0,193bbfbe065a4824565bc1c1bcce5450,2026-12-08 00:00:00+00:00,draftkings,Iowa Hawkeyes,Indiana Hoosiers,Iowa Hawkeyes,54.27435387673957,1.5,-1.5,1.5,138.5,-109.0,-111.0,54.27435387673957,-1.5,1.5,14.325646123260427,5.3,5.5,2026-12-07T14:02:32+00:00
+2026-12-07,Alabama A&M @ Mississippi St,Alabama A&M,Mississippi St,Mississippi St.,82.7,13.4,152.3,7:00 PM,Humphrey Coliseum,False,2.0,2f275c75414426ed5db5720c268f58fc,2026-12-08 00:00:00+00:00,draftkings,Mississippi St Bulldogs,Alabama A&M Bulldogs,Mississippi St Bulldogs,97.28415079043371,26.5,-26.5,26.5,145.5,-110.0,-110.0,97.28415079043371,-26.5,26.5,-14.584150790433725,-13.1,6.800000000000011,2026-12-07T14:02:32+00:00
+2026-12-07,Indiana @ Iowa,Indiana,Iowa,Iowa,68.6,6.8,144.0,7:00 PM,Carver-Hawkeye Arena,False,2.0,193bbfbe065a4824565bc1c1bcce5450,2026-12-08 00:00:00+00:00,draftkings,Iowa Hawkeyes,Indiana Hoosiers,Iowa Hawkeyes,54.27435387673957,1.5,-1.5,1.5,138.5,-109.0,-111.0,54.27435387673957,-1.5,1.5,14.325646123260428,5.3,5.5,2026-12-07T14:02:32+00:00
 2026-12-07,NC Central @ VCU,NC Central,VCU,VCU,86.9,16.2,147.1,7:00 PM,Stuart C. Siegel Center,False,2.0,de448c5be050e1d5b535f85ec5e00c58,2026-12-08 00:00:00+00:00,draftkings,VCU Rams,North Carolina Central Eagles,VCU Rams,,30.5,-30.5,30.5,140.5,-110.0,-110.0,,-30.5,30.5,,-14.3,6.599999999999994,2026-12-07T14:02:32+00:00
-2026-12-07,NJIT @ Seton Hall,NJIT,Seton Hall,Seton Hall,97.5,31.2,143.6,7:00 PM,Prudential Center,False,2.0,5cd3a4998e557df614e77d977783306e,2026-12-08 00:00:00+00:00,draftkings,Seton Hall Pirates,NJIT Highlanders,Seton Hall Pirates,97.61439931431836,26.5,-26.5,26.5,136.5,-110.0,-110.0,97.61439931431836,-26.5,26.5,-0.11439931431836214,4.699999999999999,7.099999999999994,2026-12-07T14:02:32+00:00
+2026-12-07,NJIT @ Seton Hall,NJIT,Seton Hall,Seton Hall,97.5,31.2,143.6,7:00 PM,Prudential Center,False,2.0,5cd3a4998e557df614e77d977783306e,2026-12-08 00:00:00+00:00,draftkings,Seton Hall Pirates,NJIT Highlanders,Seton Hall Pirates,97.61439931431836,26.5,-26.5,26.5,136.5,-110.0,-110.0,97.61439931431836,-26.5,26.5,-0.1143993143183621,4.699999999999999,7.099999999999994,2026-12-07T14:02:32+00:00
 2026-12-07,F Dickinson @ Fordham,F Dickinson,Fordham,Fordham,90.6,19.4,144.6,7:00 PM,Rose Hill Gymnasium,False,2.0,de9ed11fb8698d10e806fb10858a5b7e,2026-12-08 00:00:00+00:00,draftkings,Fordham Rams,Fairleigh Dickinson Knights,Fordham Rams,91.97080291970804,16.5,-16.5,16.5,139.5,-114.0,-106.0,91.97080291970804,-16.5,16.5,-1.3708029197080407,2.8999999999999986,5.099999999999994,2026-12-07T14:02:32+00:00
 2026-12-07,Hou Christian @ SE Louisiana,Hou Christian,SE Louisiana,Houston Christian,68.0,6.2,146.2,7:00 PM,University Center (LA),False,1.0,4954a86f1ab3bf47807680c44f4e4e28,2026-12-08 00:00:00+00:00,draftkings,SE Louisiana Lions,Houston Christian Huskies,Houston Christian Huskies,56.34920634920635,2.5,2.5,-2.5,140.5,-108.0,-112.0,56.34920634920635,-2.5,2.5,11.650793650793652,3.7,5.699999999999989,2026-12-07T14:02:32+00:00
 2026-12-07,Warren Wilson @ Charleston So,Warren Wilson,Charleston So,Charleston So.,99.8,51.1,167.7,7:00 PM,The Buc Dome,False,2.0,,,,,,,,,,,,,,,,,,,,2026-12-07T14:02:32+00:00
 2026-12-07,E Texas A&M @ Lamar,E Texas A&M,Lamar,Lamar University,82.4,13.3,153.0,7:00 PM,Montagne Center,False,2.0,876318ad8ea8796a9008b8d2da635c7d,2026-12-08 00:00:00+00:00,draftkings,Lamar Cardinals,East Texas A&M Lions,Lamar Cardinals,82.71236959761549,11.5,-11.5,11.5,152.5,-112.0,-108.0,82.71236959761549,-11.5,11.5,-0.3123695976154863,1.8000000000000007,0.5,2026-12-07T14:02:32+00:00
-2026-12-07,Penn @ Lafayette,Penn,Lafayette,Lafayette,75.8,9.9,151.0,7:00 PM,Kirby Sports Center,False,2.0,23e4cc35a26caa465383277d83270926,2026-12-08 00:00:00+00:00,draftkings,Lafayette Leopards,Pennsylvania Quakers,Pennsylvania Quakers,63.094034378159755,4.5,4.5,-4.5,149.5,-109.0,-111.0,36.905965621840245,4.5,-4.5,38.89403437815975,14.4,1.5,2026-12-07T14:02:32+00:00
+2026-12-07,Penn @ Lafayette,Penn,Lafayette,Lafayette,75.8,9.9,151.0,7:00 PM,Kirby Sports Center,False,2.0,23e4cc35a26caa465383277d83270926,2026-12-08 00:00:00+00:00,draftkings,Lafayette Leopards,Pennsylvania Quakers,Pennsylvania Quakers,63.09403437815976,4.5,4.5,-4.5,149.5,-109.0,-111.0,36.905965621840245,4.5,-4.5,38.89403437815975,14.4,1.5,2026-12-07T14:02:32+00:00
 2026-12-07,Incarnate Word @ McNeese,Incarnate Word,McNeese,McNeese,82.7,13.5,152.8,7:30 PM,Townsley Law Arena,False,2.0,6bba72706477961301f1266ebd9b93ec,2026-12-08 00:30:00+00:00,draftkings,McNeese Cowboys,Incarnate Word Cardinals,McNeese Cowboys,91.97080291970804,17.5,-17.5,17.5,142.5,-108.0,-112.0,91.97080291970804,-17.5,17.5,-9.270802919708032,-4.0,10.300000000000011,2026-12-07T14:02:32+00:00
 2026-12-07,FGCU @ Loyola Mymt,FGCU,Loyola Mymt,LMU (CA),61.2,4.1,153.0,7:30 PM,Gersten Pavilion,False,2.0,,,,,,,,,,,,,,,,,,,,2026-12-07T14:02:32+00:00
-2026-12-07,Texas A&M-CC @ LSU New Orleans,Texas A&M-CC,LSU New Orleans,A&M-Corpus Christi,72.7,8.1,150.4,7:30 PM,Lakefront Arena,False,1.0,4fb2738f150f4323a6a79052ddacebed,2026-12-08 00:30:00+00:00,draftkings,New Orleans Privateers,Texas A&M-CC Islanders,Texas A&M-CC Islanders,60.375697094217784,3.5,3.5,-3.5,146.5,-110.0,-110.0,39.624302905782216,-3.5,3.5,33.07569709421779,4.6,3.9000000000000057,2026-12-07T14:02:32+00:00
+2026-12-07,Texas A&M-CC @ LSU New Orleans,Texas A&M-CC,LSU New Orleans,A&M-Corpus Christi,72.7,8.1,150.4,7:30 PM,Lakefront Arena,False,1.0,4fb2738f150f4323a6a79052ddacebed,2026-12-08 00:30:00+00:00,draftkings,New Orleans Privateers,Texas A&M-CC Islanders,Texas A&M-CC Islanders,60.37569709421778,3.5,3.5,-3.5,146.5,-110.0,-110.0,39.624302905782216,-3.5,3.5,33.07569709421779,4.6,3.9000000000000057,2026-12-07T14:02:32+00:00
 2026-12-07,William & Mary @ Mississippi,William & Mary,Mississippi,Ole Miss,93.0,22.1,156.2,8:00 PM,The Sandy and John Black Pavilion at Ole Miss,False,2.0,f7ec0efcf5d69952991e0e2c88c604d5,2026-12-08 01:00:00+00:00,draftkings,Ole Miss Rebels,William & Mary Tribe,Ole Miss Rebels,94.62616822429908,21.5,-21.5,21.5,157.5,-111.0,-109.0,94.62616822429908,-21.5,21.5,-1.6261682242990787,0.6000000000000014,-1.3000000000000114,2026-12-07T14:02:32+00:00
 2026-12-07,Alabama St @ Oklahoma,Alabama St,Oklahoma,Oklahoma,88.8,17.7,145.8,9:00 PM,Lloyd Noble Center,False,2.0,ccb45767b884d18d5aae1766d223d6c6,2026-12-08 02:00:00+00:00,draftkings,Oklahoma Sooners,Alabama St Hornets,Oklahoma Sooners,96.84473601999376,25.5,-25.5,25.5,141.5,-110.0,-110.0,96.84473601999376,-25.5,25.5,-8.044736019993763,-7.800000000000001,4.300000000000011,2026-12-07T14:02:32+00:00
 2026-12-07,West Coast Baptist @ Montana St,West Coast Baptist,Montana St,Montana St.,99.9,57.6,168.8,9:00 PM,Worthington Arena,False,2.0,,,,,,,,,,,,,,,,,,,,2026-12-07T14:02:32+00:00
