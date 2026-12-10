@@ -720,8 +720,10 @@ st.markdown(
             position: relative;
             width: 100%;
         }
+        .betting-board.model-won {
+            background: #E8F5E9;
+        }
         [class*="st-key-matchup-"] {
-            --board-pad: 0.4rem;
             --board-time-width: 4.4rem;
             position: relative;
         }
@@ -1341,80 +1343,56 @@ else:
     )
 
 st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
-h2h_games = yesterday[
-    yesterday["market_favorite"].notna()
-].copy()
 spread_games = yesterday[
-    yesterday["market_favorite"].notna()
-    & yesterday["market_spread"].notna()
-].copy()
-total_games = yesterday[
-    yesterday["market_total"].notna()
-].copy()
-spread_games = spread_games[
-    spread_games["model_spread_correct"].notna()
-    | spread_games["market_spread_correct"].notna()
-    | spread_games["spread_tie"].notna()
-]
-total_games = total_games[
-    total_games["model_total_correct"].notna()
-    | total_games["market_total_correct"].notna()
-    | total_games["total_tie"].notna()
-]
-
-summary_markets = [
-    (
-        "H2H",
-        int(h2h_games["model_correct"].fillna(False).sum()),
-        int(h2h_games["market_correct"].fillna(False).sum()),
-        len(h2h_games),
-        "Correct game-winner picks.",
-    ),
-    (
-        "Spread",
-        int(spread_games["model_spread_correct"].fillna(False).sum()),
-        int(spread_games["market_spread_correct"].fillna(False).sum()),
-        len(spread_games),
-        f"Closer to the final margin. Ties: {int(spread_games['spread_tie'].fillna(False).sum())}.",
-    ),
-    (
-        "Total",
-        int(total_games["model_total_correct"].fillna(False).sum()),
-        int(total_games["market_total_correct"].fillna(False).sum()),
-        len(total_games),
-        f"Closer to the final combined score. Ties: {int(total_games['total_tie'].fillna(False).sum())}.",
-    ),
-]
-
-scorecard_cards: list[str] = []
-for (
-    market,
-    model_successes,
-    market_successes,
-    market_games,
-    tooltip,
-) in summary_markets:
-    scorecard_cards.append(
-        '<div class="scorecard-card" title="'
-        + escape(tooltip, quote=True)
-        + '">'
-        '<div class="scorecard-card-title">'
-        f'<span>{escape(market)}</span><span aria-hidden="true">ⓘ</span>'
-        "</div>"
-        '<div class="scorecard-card-values">'
-        '<div class="scorecard-stat model">'
-        '<div class="scorecard-stat-label">Model</div>'
-        f'<div class="scorecard-stat-value">{model_successes}/{market_games}</div>'
-        "</div>"
-        '<div class="scorecard-stat">'
-        '<div class="scorecard-stat-label">DraftKings</div>'
-        f'<div class="scorecard-stat-value">{market_successes}/{market_games}</div>'
-        "</div>"
-        "</div>"
-        "</div>"
+    yesterday["market_spread"].notna()
+    & (
+        yesterday["model_spread_correct"].notna()
+        | yesterday["market_spread_correct"].notna()
+        | yesterday["spread_tie"].notna()
     )
+].copy()
+spread_model_wins = spread_games["model_spread_correct"].fillna(False).astype(bool)
+spread_market_wins = spread_games["market_spread_correct"].fillna(False).astype(bool)
+spread_ties = spread_games["spread_tie"].fillna(False).astype(bool)
+spread_game_count = len(spread_games)
+model_win_pct = (
+    100 * (spread_model_wins & ~spread_ties).sum() / spread_game_count
+    if spread_game_count
+    else 0.0
+)
+market_win_pct = (
+    100 * (spread_market_wins & ~spread_ties).sum() / spread_game_count
+    if spread_game_count
+    else 0.0
+)
+model_won_matchups = set(
+    spread_games.loc[spread_model_wins & ~spread_ties, "matchup"]
+)
+
 st.markdown(
-    '<div class="scorecard-grid">' + "".join(scorecard_cards) + "</div>",
+    '<div class="scorecard-grid">'
+    '<div class="scorecard-card" title="'
+    + escape(
+        "Each game goes to whichever side's spread was closer to the final margin. "
+        f"Ties: {int(spread_ties.sum())}, which award no point.",
+        quote=True,
+    )
+    + '">'
+    '<div class="scorecard-card-title">'
+    '<span>Spread</span><span aria-hidden="true">ⓘ</span>'
+    "</div>"
+    '<div class="scorecard-card-values">'
+    '<div class="scorecard-stat model">'
+    '<div class="scorecard-stat-label">Model won</div>'
+    f'<div class="scorecard-stat-value">{model_win_pct:.1f}%</div>'
+    "</div>"
+    '<div class="scorecard-stat">'
+    '<div class="scorecard-stat-label">DraftKings won</div>'
+    f'<div class="scorecard-stat-value">{market_win_pct:.1f}%</div>'
+    "</div>"
+    "</div>"
+    "</div>"
+    "</div>",
     unsafe_allow_html=True,
 )
 
@@ -1560,8 +1538,13 @@ for game_index, game in enumerate(card_rows):
     header_class = (
         score_status if score_status in {"live", "final"} else ""
     )
+    model_won_spread = (
+        selected_game_date == scorecard_date
+        and game.get("matchup") in model_won_matchups
+    )
+    board_class = "betting-board model-won" if model_won_spread else "betting-board"
     board_html = (
-        '<div class="board-scroll"><div class="betting-board">'
+        '<div class="board-scroll"><div class="' + board_class + '">'
         '<div class="board-header">'
         '<div class="board-header-lead">'
         f'<span class="board-header-time {header_class}">'

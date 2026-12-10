@@ -98,8 +98,10 @@ games from the previous days retain their pregame projections, DraftKings
 benchmarks, and final scores. The Odds API only returns scores from the last
 three days, so older final scores come from the stored scorecard history.
 
-The scorecard at the top compares winner picks, projected margin, and projected
-total for the model and DraftKings on the previous day's completed games. The
+The scorecard at the top compares the model's spread to DraftKings' spread on
+the previous day's completed games. Each game goes to whichever side was closer
+to the final margin; ties award no point. It shows each side's percent of games
+won, and match cards for games the model won are shaded light green. The
 DraftKings side uses the 8 AM Central lines from that game day, the same
 snapshot the app showed before tipoff. Completed results
 come from The Odds API so the scorecard can remain current even when the
