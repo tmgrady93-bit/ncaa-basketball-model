@@ -13,247 +13,297 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBRegressor
 
-from scripts import read_data
-
 
 ROLLING_GAMES = 10
 FIRST_TEST_SEASON = 2024
 RIDGE_FEATURES = ["netrtg_strength_edge"]
 XGBOOST_FEATURES = [
-    "netrtg_strength_edge",
-    "scoring_rate_edge",
-    "rebound_rate_edge",
-    "momentum_edge",
+    "ridge_prediction",
+    "home_court_advantage",
+    "tempo_pace",
+    "upset_condition",
 ]
-CORE_XGBOOST_FEATURES = XGBOOST_FEATURES[:-1]
+UPSET_EM_THRESHOLD = 6.0
+FEATURES_WITHOUT_RIDGE = XGBOOST_FEATURES[1:]
+STRUCTURAL_FEATURES = [
+    "live_ball_tov_diff",
+    "def_rebound_diff",
+    "off_rebound_diff",
+    "rim_attempts_allowed_diff",
+    "opp_three_pct_allowed_diff",
+    "unassisted_share_diff",
+    "last_two_surprise_diff",
+]
 BLEND_WEIGHTS = (0.25, 0.5, 0.75)
+# Longer windows dilute the signal back toward the rolling ratings.
+SURPRISE_GAMES = 2
+# Games of current-season data needed before it outweighs last season's rating.
+PRIOR_SEASON_WEIGHT_GAMES = 5
+EARLY_SEASON_FEATURES = [
+    "early_season",
+    "min_games_played",
+    "season_strength_edge",
+]
+UNIFIED_FEATURES = XGBOOST_FEATURES + STRUCTURAL_FEATURES + EARLY_SEASON_FEATURES
 
 
-def build_game_momentum() -> pd.DataFrame:
-    query = """
-        WITH pbp_flags AS (
-            SELECT
-                contest_id,
-                poss_num,
-                MAX(event_type = 'Dunk' AND event_result = 'made') AS made_dunk,
-                MAX(
-                    event_type = 'Three Point Jumper'
-                    AND event_result = 'made'
-                ) AS made_three,
-                MAX(
-                    event_type = 'Blocked Shot'
-                    AND event_team <> poss_team
-                ) AS has_block,
-                MAX(
-                    event_type = 'Defensive Rebound'
-                    AND event_team <> poss_team
-                ) AS has_defensive_rebound
-            FROM pbp
-            WHERE poss_num IS NOT NULL
-              AND NOT COALESCE(is_garbage_time, FALSE)
-            GROUP BY contest_id, poss_num
+def is_early_season(game_date: pd.Series, season: pd.Series) -> pd.Series:
+    # Season N runs Nov (N-1) through Apr N; Jan 1 of year N splits early from late.
+    anchor = pd.to_datetime(season.astype(int).astype(str) + "-01-01")
+    return (pd.to_datetime(game_date) < anchor).astype(float)
+
+
+def blended_season_rating(
+    current_mean: pd.Series, games_played: pd.Series, prior_rating: pd.Series
+) -> pd.Series:
+    weight = games_played / (games_played + PRIOR_SEASON_WEIGHT_GAMES)
+    blended = weight * current_mean + (1 - weight) * prior_rating
+    return blended.fillna(current_mean).fillna(prior_rating)
+
+
+def player_game_features(player_box: pd.DataFrame) -> pd.DataFrame:
+    totals = player_box.groupby(["contest_id", "team"], as_index=False).agg(
+        steals=("stl", "sum"),
+        fgm=("fgm", "sum"),
+        unassisted_fgm=("fgm_unast", "sum"),
+    )
+    totals["unassisted_share"] = totals["unassisted_fgm"] / totals["fgm"].where(
+        totals["fgm"] > 0
+    )
+    return totals[["contest_id", "team", "steals", "unassisted_share"]]
+
+
+def recent_surprise(team_games: pd.DataFrame, window: int = 1) -> pd.Series:
+    # How far each team beat its pre-game strength edge, averaged over its previous `window` games.
+    ordered = team_games.sort_values(["team", "game_date", "contest_id"])
+    surprise = ordered["netrtg"] - ordered["expected_edge"]
+    return (
+        surprise.groupby(ordered["team"])
+        .transform(lambda values: values.shift(1).rolling(window, min_periods=1).mean())
+        .reindex(team_games.index)
+    )
+
+
+def tempo_estimate(team_box: pd.DataFrame) -> pd.Series:
+    # mins is one fifth of total team minutes, so 40 / mins equals 40 / (total / 5).
+    possessions = (
+        team_box["fga"]
+        - team_box["orb"]
+        + team_box["to"]
+        + 0.44 * team_box["fta"]
+        + team_box["d_fga"]
+        - team_box["d_orb"]
+        + team_box["d_to"]
+        + 0.44 * team_box["d_fta"]
+    )
+    return possessions / 2 * (40 / team_box["mins"])
+
+
+def upset_condition(away_em_diff: pd.Series, tov_rate_diff: pd.Series) -> pd.Series:
+    upset = (away_em_diff >= UPSET_EM_THRESHOLD) & (tov_rate_diff < 0)
+    return pd.Series(
+        np.where(
+            away_em_diff.isna() | tov_rate_diff.isna(),
+            np.nan,
+            upset.astype(float),
         ),
-        possession_rows AS (
-            SELECT
-                p.contest_id,
-                p.season,
-                p.game_date,
-                p.home,
-                p.away,
-                p.period,
-                p.poss_num,
-                p.poss_team,
-                CASE
-                    WHEN p.poss_team = p.home THEN p.away
-                    ELSE p.home
-                END AS defensive_team,
-                p.pts,
-                COALESCE(f.made_dunk, FALSE) AS made_dunk,
-                COALESCE(f.made_three, FALSE) AS made_three,
-                COALESCE(f.has_block, FALSE) AS has_block,
-                COALESCE(
-                    f.has_defensive_rebound,
-                    FALSE
-                ) AS has_defensive_rebound,
-                LAG(p.pts) OVER (
-                    PARTITION BY p.contest_id, p.poss_team
-                    ORDER BY p.period, p.poss_num
-                ) AS previous_team_pts
-            FROM possessions p
-            LEFT JOIN pbp_flags f
-              ON f.contest_id = p.contest_id
-             AND f.poss_num = p.poss_num
-            WHERE NOT COALESCE(p.is_garbage_time, FALSE)
-        ),
-        scored_possessions AS (
-            SELECT
-                *,
-                LAG(pts) OVER (
-                    PARTITION BY contest_id, defensive_team
-                    ORDER BY period, poss_num
-                ) AS previous_opponent_pts,
-                LAG(pts, 2) OVER (
-                    PARTITION BY contest_id, defensive_team
-                    ORDER BY period, poss_num
-                ) AS second_previous_opponent_pts
-            FROM possession_rows
-        ),
-        team_points AS (
-            SELECT
-                contest_id,
-                poss_team AS team,
-                SUM(
-                    CASE
-                        WHEN pts > 0 AND previous_team_pts > 0 THEN
-                            CASE
-                                WHEN made_dunk THEN 4
-                                WHEN made_three THEN 3
-                                WHEN pts = 1 THEN 1
-                                ELSE 2
-                            END
-                        ELSE 0
-                    END
-                ) AS scoring_run_points
-            FROM scored_possessions
-            GROUP BY contest_id, poss_team
-        ),
-        defensive_points AS (
-            SELECT
-                contest_id,
-                defensive_team AS team,
-                SUM(
-                    CASE
-                        WHEN pts = 0
-                         AND previous_opponent_pts = 0
-                         AND second_previous_opponent_pts = 0
-                        THEN
-                            1
-                            + CASE WHEN has_block THEN 2 ELSE 0 END
-                            + CASE WHEN has_defensive_rebound THEN 1 ELSE 0 END
-                        ELSE 0
-                    END
-                ) AS stop_run_points
-            FROM scored_possessions
-            GROUP BY contest_id, defensive_team
-        ),
-        game_sizes AS (
-            SELECT contest_id, COUNT(*) AS relevant_possessions
-            FROM possession_rows
-            GROUP BY contest_id
-        ),
-        games AS (
-            SELECT DISTINCT
-                contest_id,
-                season,
-                STRPTIME(game_date, '%m/%d/%Y') AS game_date,
-                home,
-                away
-            FROM possession_rows
+        index=away_em_diff.index,
+    )
+
+
+SIDE_COLUMNS = {
+    "adjusted_netrtg_strength": "prior_netrtg",
+    "prior_tempo": "prior_tempo",
+    "prior_to_rate": "prior_to_rate",
+    "prior_venue_netrtg": "venue_netrtg",
+    "prior_live_ball_tov_rate": "live_ball_tov_rate",
+    "prior_drb_pct": "drb_pct",
+    "prior_orb_pct": "orb_pct",
+    "prior_d_rim_rate": "d_rim_rate",
+    "prior_d_tpp": "d_tpp",
+    "prior_unassisted_share": "unassisted_share",
+    "netrtg": "game_netrtg",
+    "season_games_played": "games_played",
+    "season_blended_netrtg": "blended_netrtg",
+}
+# Per-team values a future game needs; game_netrtg is a result, not an input.
+STATE_COLUMNS = [
+    name for name in SIDE_COLUMNS.values() if name != "game_netrtg"
+] + ["recent_surprise"]
+
+
+def load_frames() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    from scripts import read_data
+
+    return (
+        read_data.datasets["team_box"].df(),
+        read_data.datasets["schedule"].df(),
+        read_data.datasets["player_box"].df(),
+    )
+
+
+def add_game_features(games: pd.DataFrame) -> pd.DataFrame:
+    games["netrtg_strength_edge"] = (
+        games["home_prior_netrtg"] - games["away_prior_netrtg"]
+    )
+    games["home_court_advantage"] = (
+        games["home_venue_netrtg"] - games["away_venue_netrtg"]
+    )
+    games["tempo_pace"] = (
+        games["home_prior_tempo"] + games["away_prior_tempo"]
+    ) / 2
+    # The upset rule is written from the away team's perspective.
+    away_em_diff = -games["netrtg_strength_edge"]
+    tov_rate_diff = games["away_prior_to_rate"] - games["home_prior_to_rate"]
+    games["upset_condition"] = upset_condition(away_em_diff, tov_rate_diff)
+    for feature, side in (
+        ("live_ball_tov_diff", "live_ball_tov_rate"),
+        ("def_rebound_diff", "drb_pct"),
+        ("off_rebound_diff", "orb_pct"),
+        ("rim_attempts_allowed_diff", "d_rim_rate"),
+        ("opp_three_pct_allowed_diff", "d_tpp"),
+        ("unassisted_share_diff", "unassisted_share"),
+    ):
+        games[feature] = games[f"home_{side}"] - games[f"away_{side}"]
+    games["early_season"] = is_early_season(games["game_date"], games["season"])
+    games["min_games_played"] = games[
+        ["home_games_played", "away_games_played"]
+    ].min(axis=1)
+    games["season_strength_edge"] = (
+        games["home_blended_netrtg"] - games["away_blended_netrtg"]
+    )
+    if "home_recent_surprise" in games:
+        games["last_two_surprise_diff"] = (
+            games["home_recent_surprise"] - games["away_recent_surprise"]
         )
-        SELECT
-            g.contest_id,
-            g.season,
-            g.game_date,
-            g.home,
-            g.away,
-            100.0
-                * (
-                    COALESCE(h_off.scoring_run_points, 0)
-                    + COALESCE(h_def.stop_run_points, 0)
-                    - COALESCE(a_off.scoring_run_points, 0)
-                    - COALESCE(a_def.stop_run_points, 0)
-                )
-                / NULLIF(s.relevant_possessions, 0) AS momentum_margin
-        FROM games g
-        JOIN game_sizes s USING (contest_id)
-        LEFT JOIN team_points h_off
-          ON h_off.contest_id = g.contest_id
-         AND h_off.team = g.home
-        LEFT JOIN defensive_points h_def
-          ON h_def.contest_id = g.contest_id
-         AND h_def.team = g.home
-        LEFT JOIN team_points a_off
-          ON a_off.contest_id = g.contest_id
-         AND a_off.team = g.away
-        LEFT JOIN defensive_points a_def
-          ON a_def.contest_id = g.contest_id
-         AND a_def.team = g.away
-    """
-    result = read_data.con.execute(
-        query.replace("FROM pbp", f"FROM ({read_data.datasets['pbp'].sql_query()}) pbp")
-        .replace(
-            "FROM possessions p",
-            f"FROM ({read_data.datasets['possessions'].sql_query()}) p",
-        )
-    ).df()
-    result["game_date"] = pd.to_datetime(result["game_date"])
-    return result
+    return games
 
 
-def build_model_games(momentum: pd.DataFrame) -> pd.DataFrame:
-    schedule = read_data.datasets["schedule"].df()
-    schedule_dates = schedule[["contest_id", "game_date"]]
-    team_history = read_data.datasets["team_box"].df().merge(
+def build_model_games(
+    team_box: pd.DataFrame | None = None,
+    schedule: pd.DataFrame | None = None,
+    player_box: pd.DataFrame | None = None,
+    future_games: pd.DataFrame | None = None,
+    player_features: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    if team_box is None or schedule is None or (
+        player_box is None and player_features is None
+    ):
+        team_box, schedule, player_box = load_frames()
+    schedule_dates = schedule[["contest_id", "game_date"]].assign(
+        contest_id=lambda frame: frame["contest_id"].astype(str)
+    )
+    team_history = team_box.assign(
+        contest_id=team_box["contest_id"].astype(str)
+    ).merge(
         schedule_dates,
         on="contest_id",
         how="left",
         validate="many_to_one",
     )
+    if future_games is not None:
+        # Future games get empty stat rows so shifted "prior" values describe the team entering them.
+        future_rows = pd.concat(
+            [
+                future_games.assign(team=future_games[side])
+                for side in ("home", "away")
+            ],
+            ignore_index=True,
+        )
+        future_rows["contest_id"] = future_rows["contest_id"].astype(str)
+        team_history = pd.concat(
+            [
+                team_history,
+                future_rows[
+                    ["contest_id", "game_date", "season", "home", "away", "team"]
+                ],
+            ],
+            ignore_index=True,
+        )
     team_history["game_date"] = pd.to_datetime(team_history["game_date"])
     team_history["team_key"] = team_history["team"].astype(str)
-    team_history["scoring_rate"] = team_history["pts"] / team_history[
-        "o_poss"
-    ].replace(0, np.nan)
-    team_history["rebound_rate"] = (
-        team_history["orb_pct"] + team_history["drb_pct"]
-    ) / 2
+    team_history["is_home"] = team_history["team"].eq(team_history["home"])
+    team_history["tempo"] = tempo_estimate(team_history)
+    team_history["opponent_key"] = np.where(
+        team_history["team"].eq(team_history["home"]),
+        team_history["away"],
+        team_history["home"],
+    ).astype(str)
+
+    if player_features is None:
+        player_features = player_game_features(player_box)
+    player_features = player_features.assign(
+        contest_id=player_features["contest_id"].astype(str)
+    )
+    team_history["contest_key"] = team_history["contest_id"]
+    team_history = team_history.merge(
+        player_features.rename(columns={"contest_id": "contest_key", "team": "team_key"}),
+        on=["contest_key", "team_key"],
+        how="left",
+        validate="one_to_one",
+    ).merge(
+        player_features[["contest_id", "team", "steals"]].rename(
+            columns={
+                "contest_id": "contest_key",
+                "team": "opponent_key",
+                "steals": "opponent_steals",
+            }
+        ),
+        on=["contest_key", "opponent_key"],
+        how="left",
+        validate="one_to_one",
+    )
+    team_history["live_ball_tov_rate"] = team_history["opponent_steals"] / (
+        team_history["fga"]
+        - team_history["orb"]
+        + team_history["to"]
+        + 0.44 * team_history["fta"]
+    )
     team_history = team_history.sort_values(
         ["team_key", "game_date", "contest_id"]
     )
 
-    momentum_by_team = pd.concat(
-        [
-            momentum[
-                ["contest_id", "game_date", "season", "home", "momentum_margin"]
-            ].rename(columns={"home": "team_key", "momentum_margin": "momentum"}),
-            momentum[
-                ["contest_id", "game_date", "season", "away", "momentum_margin"]
-            ].rename(
-                columns={
-                    "away": "team_key",
-                    "momentum_margin": "momentum",
-                }
-            ),
-        ],
-        ignore_index=True,
-    )
-    away_mask = pd.Series(False, index=momentum_by_team.index)
-    away_mask.iloc[len(momentum) :] = True
-    momentum_by_team.loc[away_mask, "momentum"] *= -1
-    team_history = team_history.merge(
-        momentum_by_team[["contest_id", "team_key", "momentum"]],
-        on=["contest_id", "team_key"],
-        how="left",
-        validate="one_to_one",
-    )
-
     for source, prior in (
         ("netrtg", "prior_netrtg"),
-        ("scoring_rate", "prior_scoring_rate"),
-        ("rebound_rate", "prior_rebound_rate"),
-        ("momentum", "prior_momentum"),
+        ("tempo", "prior_tempo"),
+        ("to_rate", "prior_to_rate"),
+        ("live_ball_tov_rate", "prior_live_ball_tov_rate"),
+        ("drb_pct", "prior_drb_pct"),
+        ("orb_pct", "prior_orb_pct"),
+        ("d_rim_rate", "prior_d_rim_rate"),
+        ("d_tpp", "prior_d_tpp"),
+        ("unassisted_share", "prior_unassisted_share"),
     ):
         team_history[prior] = team_history.groupby("team_key")[source].transform(
             lambda values: values.shift(1).rolling(
                 ROLLING_GAMES, min_periods=1
             ).mean()
         )
-
-    team_history["opponent_key"] = np.where(
-        team_history["team"].eq(team_history["home"]),
-        team_history["away"],
-        team_history["home"],
+    team_history["prior_venue_netrtg"] = team_history.groupby(
+        ["team_key", "is_home"]
+    )["netrtg"].transform(
+        lambda values: values.shift(1).rolling(
+            ROLLING_GAMES, min_periods=1
+        ).mean()
     )
+    season_groups = team_history.groupby(["team_key", "season"])
+    team_history["season_games_played"] = season_groups.cumcount().astype(float)
+    season_to_date_netrtg = season_groups["netrtg"].transform(
+        lambda values: values.shift(1).expanding().mean()
+    )
+    final_season_netrtg = (
+        team_history.groupby(["team_key", "season"])["netrtg"].mean().reset_index()
+    )
+    final_season_netrtg["season"] += 1
+    prior_season_netrtg = team_history[["team_key", "season"]].merge(
+        final_season_netrtg, on=["team_key", "season"], how="left"
+    )["netrtg"].to_numpy()
+    team_history["season_blended_netrtg"] = blended_season_rating(
+        season_to_date_netrtg,
+        team_history["season_games_played"],
+        pd.Series(prior_season_netrtg, index=team_history.index),
+    )
+
     opponent_netrtg = team_history[
         ["contest_id", "team_key", "prior_netrtg"]
     ].rename(
@@ -280,61 +330,97 @@ def build_model_games(momentum: pd.DataFrame) -> pd.DataFrame:
         + team_history["prior_opponent_netrtg"]
     )
 
-    selected = [
+    game_columns = [
         "contest_id",
-        "team",
         "home",
         "away",
         "season",
         "game_date",
         "pts",
         "d_pts",
-        "adjusted_netrtg_strength",
-        "prior_scoring_rate",
-        "prior_rebound_rate",
-        "prior_momentum",
     ]
-    home = team_history.query("team == home")[selected].rename(
-        columns={
-            "adjusted_netrtg_strength": "home_prior_netrtg",
-            "prior_scoring_rate": "home_prior_scoring_rate",
-            "prior_rebound_rate": "home_prior_rebound_rate",
-            "prior_momentum": "home_prior_momentum",
-        }
-    )
-    away = team_history.query("team == away")[
-        [
-            "contest_id",
-            "adjusted_netrtg_strength",
-            "prior_scoring_rate",
-            "prior_rebound_rate",
-            "prior_momentum",
-        ]
-    ].rename(
-        columns={
-            "adjusted_netrtg_strength": "away_prior_netrtg",
-            "prior_scoring_rate": "away_prior_scoring_rate",
-            "prior_rebound_rate": "away_prior_rebound_rate",
-            "prior_momentum": "away_prior_momentum",
-        }
-    )
+    home = team_history.loc[
+        team_history["team"].eq(team_history["home"]),
+        game_columns + list(SIDE_COLUMNS),
+    ].rename(columns={k: f"home_{v}" for k, v in SIDE_COLUMNS.items()})
+    away = team_history.loc[
+        team_history["team"].eq(team_history["away"]),
+        ["contest_id"] + list(SIDE_COLUMNS),
+    ].rename(columns={k: f"away_{v}" for k, v in SIDE_COLUMNS.items()})
     games = home.merge(
         away, on="contest_id", how="inner", validate="one_to_one"
     )
     games["home_margin"] = games["pts"] - games["d_pts"]
-    games["netrtg_strength_edge"] = (
-        games["home_prior_netrtg"] - games["away_prior_netrtg"]
+    games = add_game_features(games)
+
+    team_games = pd.concat(
+        [
+            pd.DataFrame(
+                {
+                    "contest_id": games["contest_id"],
+                    "game_date": games["game_date"],
+                    "team": games[side].astype(str),
+                    "side": side,
+                    "netrtg": games[f"{side}_game_netrtg"],
+                    "expected_edge": sign * games["netrtg_strength_edge"],
+                }
+            )
+            for side, sign in (("home", 1), ("away", -1))
+        ],
+        ignore_index=True,
     )
-    games["scoring_rate_edge"] = (
-        games["home_prior_scoring_rate"] - games["away_prior_scoring_rate"]
+    team_games["recent_surprise"] = recent_surprise(
+        team_games, window=SURPRISE_GAMES
     )
-    games["rebound_rate_edge"] = (
-        games["home_prior_rebound_rate"] - games["away_prior_rebound_rate"]
+    surprise = team_games.pivot(
+        index="contest_id", columns="side", values="recent_surprise"
     )
-    games["momentum_edge"] = (
-        games["home_prior_momentum"] - games["away_prior_momentum"]
-    )
-    return games
+    for side in ("home", "away"):
+        games[f"{side}_recent_surprise"] = games["contest_id"].map(surprise[side])
+    return add_game_features(games)
+
+
+def team_states(
+    team_box: pd.DataFrame,
+    schedule: pd.DataFrame,
+    player_box: pd.DataFrame,
+    season: int,
+) -> dict[str, pd.DataFrame]:
+    """Each team's feature inputs entering its next game, as the home side and as the away side."""
+    player_features = player_game_features(player_box)
+    teams = sorted(team_box["team"].dropna().astype(str).unique())
+    next_date = pd.to_datetime(schedule["game_date"]).max() + pd.Timedelta(days=1)
+    states = {}
+    for side, other in (("home", "away"), ("away", "home")):
+        # Each team gets its own placeholder opponent so no team's state leaks into another's.
+        future_games = pd.DataFrame(
+            {
+                "contest_id": [f"next-{side}-{team}" for team in teams],
+                "game_date": next_date,
+                "season": season,
+                side: teams,
+                other: [f"__placeholder__{team}" for team in teams],
+            }
+        )
+        games = build_model_games(
+            team_box,
+            schedule,
+            future_games=future_games,
+            player_features=player_features,
+        )
+        future = games[games["contest_id"].isin(future_games["contest_id"])]
+        states[side] = future.set_index(future[side].astype(str))[
+            [f"{side}_{column}" for column in STATE_COLUMNS]
+        ]
+    return states
+
+
+def upcoming_game_features(
+    upcoming: pd.DataFrame, states: dict[str, pd.DataFrame]
+) -> pd.DataFrame:
+    games = upcoming[["home", "away", "game_date", "season"]].copy()
+    games = games.join(states["home"], on="home").join(states["away"], on="away")
+    return add_game_features(games)
 
 
 def fit_ridge(train: pd.DataFrame) -> Pipeline:
@@ -372,19 +458,45 @@ def fit_xgboost(train: pd.DataFrame, features: list[str]) -> Pipeline:
 
 
 def score_predictions(
-    actual: pd.Series, predictions: np.ndarray, model: str, test_season: int
+    actual: pd.Series,
+    predictions: np.ndarray,
+    model: str,
+    test_season: int,
+    early_season: pd.Series | None = None,
 ) -> dict[str, float | int | str]:
+    spread_error = np.abs(predictions - actual.to_numpy())
+    early = (
+        np.zeros(len(actual), dtype=bool)
+        if early_season is None
+        else early_season.eq(1).to_numpy()
+    )
     return {
         "test_season": test_season,
         "model": model,
         "test_games": len(actual),
         "mae_points": mean_absolute_error(actual, predictions),
         "rmse_points": root_mean_squared_error(actual, predictions),
-        "winner_sign_accuracy": float(
-            np.mean((actual.to_numpy() > 0) == (predictions > 0))
-        ),
+        "within_3_points": float(np.mean(spread_error <= 3)),
+        "within_7_points": float(np.mean(spread_error <= 7)),
         "mean_prediction_bias": float(np.mean(predictions - actual.to_numpy())),
+        "early_games": int(early.sum()),
+        "mae_early": float(spread_error[early].mean()) if early.any() else np.nan,
+        "mae_late": float(spread_error[~early].mean()) if (~early).any() else np.nan,
     }
+
+
+def out_of_fold_ridge_predictions(train: pd.DataFrame) -> pd.Series:
+    predictions = pd.Series(np.nan, index=train.index)
+    for season in train["season"].unique():
+        held_out = train["season"].eq(season)
+        fit_rows = train.loc[~held_out]
+        if fit_rows.empty:
+            continue
+        model = fit_ridge(fit_rows)
+        predictions.loc[held_out] = model.predict(
+            train.loc[held_out, RIDGE_FEATURES]
+        )
+    return predictions
 
 
 def run_experiment(games: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -395,28 +507,33 @@ def run_experiment(games: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         train = games.loc[games["season"] < test_season].copy()
         test = games.loc[
             games["season"].eq(test_season)
-            & games[XGBOOST_FEATURES].notna().any(axis=1)
+            & games[RIDGE_FEATURES].notna().all(axis=1)
         ].copy()
         if len(test) < 100:
             continue
 
+        train["ridge_prediction"] = out_of_fold_ridge_predictions(train)
         ridge = fit_ridge(train)
-        xgboost_core = fit_xgboost(train, CORE_XGBOOST_FEATURES)
-        xgboost = fit_xgboost(train, XGBOOST_FEATURES)
-        ridge_prediction = ridge.predict(test[RIDGE_FEATURES])
-        xgboost_core_prediction = xgboost_core.predict(
-            test[CORE_XGBOOST_FEATURES]
+        test["ridge_prediction"] = ridge.predict(test[RIDGE_FEATURES])
+        xgboost_stacked = fit_xgboost(train, XGBOOST_FEATURES)
+        xgboost_unified = fit_xgboost(train, UNIFIED_FEATURES)
+        xgboost_no_ridge = fit_xgboost(train, FEATURES_WITHOUT_RIDGE)
+        ridge_prediction = test["ridge_prediction"].to_numpy()
+        xgboost_unified_prediction = xgboost_unified.predict(
+            test[UNIFIED_FEATURES]
         )
-        xgboost_prediction = xgboost.predict(test[XGBOOST_FEATURES])
         model_predictions = {
             "ridge": ridge_prediction,
-            "xgboost_core": xgboost_core_prediction,
-            "xgboost": xgboost_prediction,
+            "xgboost_no_ridge": xgboost_no_ridge.predict(
+                test[FEATURES_WITHOUT_RIDGE]
+            ),
+            "xgboost_stacked": xgboost_stacked.predict(test[XGBOOST_FEATURES]),
+            "xgboost_unified": xgboost_unified_prediction,
         }
         model_predictions.update(
             {
                 f"blend_{weight:.2f}": (
-                    weight * xgboost_prediction
+                    weight * xgboost_unified_prediction
                     + (1 - weight) * ridge_prediction
                 )
                 for weight in BLEND_WEIGHTS
@@ -424,7 +541,13 @@ def run_experiment(games: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         )
         for model, prediction in model_predictions.items():
             rows.append(
-                score_predictions(test["home_margin"], prediction, model, test_season)
+                score_predictions(
+                    test["home_margin"],
+                    prediction,
+                    model,
+                    test_season,
+                    test["early_season"],
+                )
             )
 
         fold_predictions = test[
@@ -443,18 +566,33 @@ def write_outputs(
     output_dir: Path,
 ) -> dict[str, object]:
     output_dir.mkdir(parents=True, exist_ok=True)
+    weighted = results.assign(
+        early_error=results["mae_early"].fillna(0) * results["early_games"],
+        late_games=results["test_games"] - results["early_games"],
+        late_error=results["mae_late"].fillna(0)
+        * (results["test_games"] - results["early_games"]),
+    )
     summary = (
-        results.groupby("model", sort=False)
+        weighted.groupby("model", sort=False)
         .agg(
             mean_mae=("mae_points", "mean"),
             std_mae=("mae_points", "std"),
             mean_rmse=("rmse_points", "mean"),
-            winner_sign_accuracy=("winner_sign_accuracy", "mean"),
+            within_3_points=("within_3_points", "mean"),
+            within_7_points=("within_7_points", "mean"),
             mean_prediction_bias=("mean_prediction_bias", "mean"),
+            early_error=("early_error", "sum"),
+            early_games=("early_games", "sum"),
+            late_error=("late_error", "sum"),
+            late_games=("late_games", "sum"),
             seasons=("test_season", "count"),
         )
         .reset_index()
-        .sort_values(["mean_mae", "mean_rmse"])
+    )
+    summary["mae_early"] = summary["early_error"] / summary["early_games"]
+    summary["mae_late"] = summary["late_error"] / summary["late_games"]
+    summary = summary.drop(columns=["early_error", "late_error"]).sort_values(
+        ["mean_mae", "mean_rmse"]
     )
     results.to_csv(output_dir / "xgboost_spread_fold_results.csv", index=False)
     predictions.to_csv(
@@ -462,9 +600,16 @@ def write_outputs(
     )
     payload = {
         "features": XGBOOST_FEATURES,
-        "core_features": CORE_XGBOOST_FEATURES,
-        "folds": results.to_dict(orient="records"),
-        "summary": summary.to_dict(orient="records"),
+        "core_features": FEATURES_WITHOUT_RIDGE,
+        "structural_features": STRUCTURAL_FEATURES,
+        "unified_features": UNIFIED_FEATURES,
+        "early_season_anchor": "January 1 of the season year",
+        "folds": results.astype(object).where(results.notna(), None).to_dict(
+            orient="records"
+        ),
+        "summary": summary.astype(object).where(summary.notna(), None).to_dict(
+            orient="records"
+        ),
     }
     (output_dir / "xgboost_spread_summary.json").write_text(
         json.dumps(payload, indent=2), encoding="utf-8"
@@ -482,8 +627,7 @@ def main() -> None:
         default=Path("data") / "model_experiments",
     )
     args = parser.parse_args()
-    momentum = build_game_momentum()
-    games = build_model_games(momentum)
+    games = build_model_games()
     results, predictions = run_experiment(games)
     if results.empty:
         raise RuntimeError("No walk-forward folds had at least 100 valid games.")

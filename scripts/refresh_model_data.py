@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import sys
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
@@ -10,9 +11,19 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+# The workflow runs this file directly, so make the repo root importable.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import xgboost_spread_experiment as spread_features  # noqa: E402
+from scripts.spread_model import (  # noqa: E402
+    SpreadModel,
+    fit_spread_model,
+    predict_team_2_margins,
+)
 
 SOURCE_ROOT = (
     "https://raw.githubusercontent.com/"
@@ -20,7 +31,8 @@ SOURCE_ROOT = (
 )
 SEASONS = tuple(range(2021, 2028))
 ROLLING_GAMES = 10
-CORE_FEATURES = ["netrtg_strength_edge", "is_home"]
+DATASETS = ("team_box", "schedule", "player_box")
+PLAYER_BOX_COLUMNS = ["contest_id", "team", "stl", "fgm", "fgm_unast"]
 TOTAL_FEATURES = [
     "home_prior_pts",
     "away_prior_pts",
@@ -32,7 +44,7 @@ CENTRAL_TIMEZONE = ZoneInfo("America/Chicago")
 
 def download_training_data(data_root: Path) -> None:
     for season in SEASONS:
-        for dataset in ("team_box", "schedule"):
+        for dataset in DATASETS:
             source = (
                 f"{SOURCE_ROOT}/{dataset}/parquet/"
                 f"ncaa_mbb_{dataset}_{season}.parquet"
@@ -57,37 +69,34 @@ def download_training_data(data_root: Path) -> None:
             print(f"Downloaded {dataset} {season}")
 
 
-def read_frames(data_root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    team_box = pd.concat(
-        [
-            pd.read_parquet(
-                data_root
-                / "team_box"
-                / "parquet"
-                / f"ncaa_mbb_team_box_{season}.parquet"
-            )
-            for season in SEASONS
-        ],
-        ignore_index=True,
+def read_frames(
+    data_root: Path,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    def read(dataset: str, columns: list[str] | None = None) -> pd.DataFrame:
+        return pd.concat(
+            [
+                pd.read_parquet(
+                    data_root
+                    / dataset
+                    / "parquet"
+                    / f"ncaa_mbb_{dataset}_{season}.parquet",
+                    columns=columns,
+                )
+                for season in SEASONS
+            ],
+            ignore_index=True,
+        )
+
+    return (
+        read("team_box"),
+        read("schedule", ["contest_id", "game_date"]),
+        read("player_box", PLAYER_BOX_COLUMNS),
     )
-    schedule = pd.concat(
-        [
-            pd.read_parquet(
-                data_root
-                / "schedule"
-                / "parquet"
-                / f"ncaa_mbb_schedule_{season}.parquet"
-            )[["contest_id", "game_date"]]
-            for season in SEASONS
-        ],
-        ignore_index=True,
-    )
-    return team_box, schedule
 
 
 def build_model_games(
     team_box: pd.DataFrame, schedule: pd.DataFrame
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     history = team_box.merge(
         schedule, on="contest_id", how="left", validate="many_to_one"
     )
@@ -187,26 +196,6 @@ def build_model_games(
     games["home_margin"] = games["pts"] - games["d_pts"]
     games["total_points"] = games["pts"] + games["d_pts"]
 
-    home_perspective = games[
-        [
-            "contest_id",
-            "game_date",
-            "season",
-            "home",
-            "away",
-            "netrtg_strength_edge",
-            "win",
-        ]
-    ].copy()
-    home_perspective["is_home"] = 1
-    away_perspective = home_perspective.copy()
-    away_perspective["netrtg_strength_edge"] *= -1
-    away_perspective["win"] = 1 - away_perspective["win"]
-    away_perspective["is_home"] = 0
-    model_data = pd.concat(
-        [home_perspective, away_perspective], ignore_index=True
-    )
-
     latest = (
         history.sort_values(["team_key", "game_date", "contest_id"])
         .groupby("team_key")
@@ -223,7 +212,7 @@ def build_model_games(
     latest["latest_adjusted_netrtg_strength"] = latest[
         "adjusted_netrtg_strength"
     ].fillna(latest["prior_netrtg"])
-    return games, model_data, latest.rename(columns={"team_key": "lookup_team"})
+    return games, latest.rename(columns={"team_key": "lookup_team"})
 
 
 def build_common_opponent_history(
@@ -253,34 +242,9 @@ def build_common_opponent_history(
     ].sort_values(["team", "game_date", "opponent"]).reset_index(drop=True)
 
 
-def fit_models(
-    games: pd.DataFrame, model_data: pd.DataFrame
-) -> tuple[Pipeline, Pipeline, Pipeline]:
+def fit_total_model(games: pd.DataFrame) -> Pipeline:
     completed = games["season"].le(2027)
-    win_model = Pipeline(
-        [
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-            (
-                "classifier",
-                LogisticRegression(max_iter=2_000, random_state=42),
-            ),
-        ]
-    ).fit(
-        model_data[model_data["season"].le(2027)][CORE_FEATURES],
-        model_data[model_data["season"].le(2027)]["win"],
-    )
-    margin_model = Pipeline(
-        [
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-            ("regressor", Ridge(alpha=10.0)),
-        ]
-    ).fit(
-        games.loc[completed, ["netrtg_strength_edge"]],
-        games.loc[completed, "home_margin"],
-    )
-    total_model = Pipeline(
+    return Pipeline(
         [
             ("imputer", SimpleImputer(strategy="median")),
             ("scaler", StandardScaler()),
@@ -290,15 +254,15 @@ def fit_models(
         games.loc[completed, TOTAL_FEATURES],
         games.loc[completed, "total_points"],
     )
-    return win_model, margin_model, total_model
 
 
 def build_upcoming_predictions(
     schedule_path: Path,
     latest: pd.DataFrame,
-    win_model: Pipeline,
-    margin_model: Pipeline,
     total_model: Pipeline,
+    spread_model: SpreadModel,
+    team_states: dict[str, pd.DataFrame],
+    season: int,
 ) -> pd.DataFrame:
     schedule = pd.read_csv(schedule_path)
     schedule["game_date"] = pd.to_datetime(schedule["game_date"])
@@ -348,43 +312,23 @@ def build_upcoming_predictions(
     ].copy()
 
     neutral = schedule["neutral_site"]
-    strength_edge = schedule["team_1_strength"] - schedule["team_2_strength"]
-    schedule["model_strength_edge"] = np.where(
-        neutral, strength_edge, -strength_edge
+    # team_2 is the listed home team; neutral sites average both orientations.
+    team_2_margins = predict_team_2_margins(
+        spread_model, schedule, team_states, season
     )
-    schedule["model_is_home"] = np.where(neutral, 0, 1)
-    matrix = schedule[["model_strength_edge", "model_is_home"]].rename(
-        columns={
-            "model_strength_edge": "netrtg_strength_edge",
-            "model_is_home": "is_home",
-        }
-    )
-    probabilities = win_model.predict_proba(matrix)[:, 1]
-    margin_input = matrix[["netrtg_strength_edge"]]
-    margin_home_predictions = margin_model.predict(margin_input)
-    margin_transformed = margin_model.named_steps["scaler"].transform(
-        margin_model.named_steps["imputer"].transform(margin_input)
-    )
-    margin_without_intercept = (
-        margin_transformed @ margin_model.named_steps["regressor"].coef_
-    )
-    margins = np.where(
-        neutral, margin_without_intercept, margin_home_predictions
-    )
-    schedule["predicted_team_index"] = np.where(
-        probabilities >= 0.5,
-        np.where(neutral, 1, 2),
-        np.where(neutral, 2, 1),
-    )
+    team_2_win_probability = spread_model.win_probability(team_2_margins)
+    schedule["predicted_team_index"] = np.where(team_2_margins >= 0, 2, 1)
     schedule["predicted_team"] = np.where(
         schedule["predicted_team_index"].eq(1),
         schedule["team_1"],
         schedule["team_2"],
     )
-    schedule["win_pct"] = (
-        100 * np.maximum(probabilities, 1 - probabilities)
+    schedule["win_pct"] = np.clip(
+        100 * np.maximum(team_2_win_probability, 1 - team_2_win_probability),
+        50.0,
+        99.9,
     ).round(1)
-    schedule["point_spread"] = np.abs(margins).round(1)
+    schedule["point_spread"] = np.abs(team_2_margins).round(1)
 
     total_input = pd.DataFrame(
         {
@@ -492,16 +436,29 @@ def main() -> None:
 
     if not args.skip_download:
         download_training_data(args.data_root)
-    team_box, schedule = read_frames(args.data_root)
-    games, model_data, latest = build_model_games(team_box, schedule)
+    team_box, schedule, player_box = read_frames(args.data_root)
+    games, latest = build_model_games(team_box, schedule)
     common_opponent_history = build_common_opponent_history(
         team_box, schedule, max(SEASONS)
     )
     args.common_opponent_output.parent.mkdir(parents=True, exist_ok=True)
     common_opponent_history.to_csv(args.common_opponent_output, index=False)
-    win_model, margin_model, total_model = fit_models(games, model_data)
+    total_model = fit_total_model(games)
+    spread_games = spread_features.build_model_games(
+        team_box, schedule, player_box
+    )
+    spread_model = fit_spread_model(spread_games)
+    current_season = int(team_box["season"].max())
+    team_states = spread_features.team_states(
+        team_box, schedule, player_box, current_season
+    )
     predictions = build_upcoming_predictions(
-        args.schedule, latest, win_model, margin_model, total_model
+        args.schedule,
+        latest,
+        total_model,
+        spread_model,
+        team_states,
+        current_season,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     predictions.to_csv(args.output, index=False)

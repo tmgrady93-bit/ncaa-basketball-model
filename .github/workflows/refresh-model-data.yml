@@ -41,7 +41,8 @@ jobs:
             "pandas>=2.2,<3" \
             "pyarrow>=18,<21" \
             "requests>=2.31,<3" \
-            "scikit-learn>=1.4,<2"
+            "scikit-learn>=1.4,<2" \
+            "xgboost>=2.1,<4"
 
       - name: Refresh SportsDataverse model data
         if: steps.schedule.outputs.run == 'true'
