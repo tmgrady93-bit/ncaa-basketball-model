@@ -1343,6 +1343,33 @@ else:
     )
 
 st.subheader(f"Latest completed scorecard · {scorecard_date:%b %d, %Y}")
+def scorecard_share(
+    frame: pd.DataFrame,
+    model_column: str,
+    market_column: str,
+    tie_column: str | None = None,
+) -> tuple[float, float, int, set[str]]:
+    """Return model and DraftKings win percents, tie count, and model-win matchups."""
+    model_wins = frame[model_column].fillna(False).astype(bool)
+    market_wins = frame[market_column].fillna(False).astype(bool)
+    ties = (
+        frame[tie_column].fillna(False).astype(bool)
+        if tie_column
+        else pd.Series(False, index=frame.index)
+    )
+    decided = ~ties
+    game_count = len(frame)
+    if not game_count:
+        return 0.0, 0.0, 0, set()
+    return (
+        100 * (model_wins & decided).sum() / game_count,
+        100 * (market_wins & decided).sum() / game_count,
+        int(ties.sum()),
+        set(frame.loc[model_wins & decided, "matchup"]),
+    )
+
+
+h2h_games = yesterday[yesterday["market_favorite"].notna()].copy()
 spread_games = yesterday[
     yesterday["market_spread"].notna()
     & (
@@ -1351,50 +1378,75 @@ spread_games = yesterday[
         | yesterday["spread_tie"].notna()
     )
 ].copy()
-spread_model_wins = spread_games["model_spread_correct"].fillna(False).astype(bool)
-spread_market_wins = spread_games["market_spread_correct"].fillna(False).astype(bool)
-spread_ties = spread_games["spread_tie"].fillna(False).astype(bool)
-spread_game_count = len(spread_games)
-model_win_pct = (
-    100 * (spread_model_wins & ~spread_ties).sum() / spread_game_count
-    if spread_game_count
-    else 0.0
+total_games = yesterday[
+    yesterday["market_total"].notna()
+    & (
+        yesterday["model_total_correct"].notna()
+        | yesterday["market_total_correct"].notna()
+        | yesterday["total_tie"].notna()
+    )
+].copy()
+
+h2h_model_pct, h2h_market_pct, _, _ = scorecard_share(
+    h2h_games, "model_correct", "market_correct"
 )
-market_win_pct = (
-    100 * (spread_market_wins & ~spread_ties).sum() / spread_game_count
-    if spread_game_count
-    else 0.0
+spread_model_pct, spread_market_pct, spread_tie_count, model_won_matchups = (
+    scorecard_share(
+        spread_games, "model_spread_correct", "market_spread_correct", "spread_tie"
+    )
 )
-model_won_matchups = set(
-    spread_games.loc[spread_model_wins & ~spread_ties, "matchup"]
+total_model_pct, total_market_pct, total_tie_count, _ = scorecard_share(
+    total_games, "model_total_correct", "market_total_correct", "total_tie"
 )
 
-st.markdown(
-    '<div class="scorecard-grid">'
-    '<div class="scorecard-card" title="'
-    + escape(
+scorecard_cards = [
+    (
+        "H2H",
+        h2h_model_pct,
+        h2h_market_pct,
+        "Each game goes to whichever side picked the actual winner.",
+    ),
+    (
+        "Spread",
+        spread_model_pct,
+        spread_market_pct,
         "Each game goes to whichever side's spread was closer to the final margin. "
-        f"Ties: {int(spread_ties.sum())}, which award no point.",
-        quote=True,
+        f"Ties: {spread_tie_count}, which award no point.",
+    ),
+    (
+        "Total",
+        total_model_pct,
+        total_market_pct,
+        "Each game goes to whichever side's total was closer to the final combined "
+        f"score. Ties: {total_tie_count}, which award no point.",
+    ),
+]
+scorecard_html = []
+for market, model_pct, market_pct, tooltip in scorecard_cards:
+    scorecard_html.append(
+        '<div class="scorecard-card" title="'
+        + escape(tooltip, quote=True)
+        + '">'
+        '<div class="scorecard-card-title">'
+        f'<span>{escape(market)}</span><span aria-hidden="true">ⓘ</span>'
+        "</div>"
+        '<div class="scorecard-card-values">'
+        '<div class="scorecard-stat model">'
+        '<div class="scorecard-stat-label">Model won</div>'
+        f'<div class="scorecard-stat-value">{model_pct:.1f}%</div>'
+        "</div>"
+        '<div class="scorecard-stat">'
+        '<div class="scorecard-stat-label">DraftKings won</div>'
+        f'<div class="scorecard-stat-value">{market_pct:.1f}%</div>'
+        "</div>"
+        "</div>"
+        "</div>"
     )
-    + '">'
-    '<div class="scorecard-card-title">'
-    '<span>Spread</span><span aria-hidden="true">ⓘ</span>'
-    "</div>"
-    '<div class="scorecard-card-values">'
-    '<div class="scorecard-stat model">'
-    '<div class="scorecard-stat-label">Model won</div>'
-    f'<div class="scorecard-stat-value">{model_win_pct:.1f}%</div>'
-    "</div>"
-    '<div class="scorecard-stat">'
-    '<div class="scorecard-stat-label">DraftKings won</div>'
-    f'<div class="scorecard-stat-value">{market_win_pct:.1f}%</div>'
-    "</div>"
-    "</div>"
-    "</div>"
-    "</div>",
+st.markdown(
+    '<div class="scorecard-grid">' + "".join(scorecard_html) + "</div>",
     unsafe_allow_html=True,
 )
+
 
 st.caption(
     f"Upcoming benchmarks refreshed {data_as_of(PREDICTIONS_PATH):%B %d, %Y} at "
