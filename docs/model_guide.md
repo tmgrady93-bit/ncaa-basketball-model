@@ -114,7 +114,8 @@ average margin differential. The clicked team's 0-100 score is derived from
 that differential with a logistic scale centered at 50. It is an illustrative
 comparison, not a calibrated win probability, and has no home/away adjustment.
 The matchup sorter can rank by this common-opponent score's distance from 50,
-so the strongest direct overlap edges appear first.
+so the strongest direct overlap edges appear first. The "Hide live games"
+checkbox next to the sorter keeps only games that have not started yet.
 
 **MAE** means mean absolute error. For game totals, it is the average number
 of points by which the projection missed the final combined score. Lower is

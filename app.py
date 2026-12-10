@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from html import escape
 import os
 from pathlib import Path
@@ -14,6 +14,7 @@ from common_opponents import (
     load_common_opponent_history,
 )
 from odds_data import (
+    LOCAL_TIMEZONE,
     MAX_SCORES_DAYS_FROM,
     SCORE_COLUMNS,
     attach_final_scores,
@@ -1224,6 +1225,14 @@ with sort_column:
         default="Descending",
         label_visibility="collapsed",
     )
+hide_live_games = st.checkbox(
+    "Hide live games",
+    value=False,
+    help=(
+        "Show only games that have not started yet. Games with a live score "
+        "or a tip-off time that has passed are hidden."
+    ),
+)
 
 filtered = filter_predictions(
     predictions,
@@ -1293,6 +1302,13 @@ elif not odds_api_key:
         "Live scores are unavailable because ODDS_API_KEY_HIST or "
         "ODDS_API_KEY is not configured."
     )
+
+if hide_live_games:
+    now_central = datetime.now(LOCAL_TIMEZONE).replace(tzinfo=None)
+    not_started = filtered["tipoff_datetime"].gt(now_central)
+    if "score_status" in filtered:
+        not_started &= ~filtered["score_status"].isin(["live", "final"])
+    filtered = filtered[not_started]
 
 ascending = sort_direction == "Ascending"
 if sort_by == "Model edge":
