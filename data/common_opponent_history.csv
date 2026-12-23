@@ -11,6 +11,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-07,A&M-Corpus Christi,LSU New Orleans,Away,86.0,77.0
 2026-12-12,A&M-Corpus Christi,Boise St.,Away,62.0,94.0
 2026-12-19,A&M-Corpus Christi,Lamar University,Home,82.0,74.0
+2026-12-21,A&M-Corpus Christi,SFA,Home,81.0,78.0
 2026-11-27,AUM,UAB,Away,62.0,102.0
 2026-11-02,Abilene Christian,Colorado,Away,59.0,94.0
 2026-11-07,Abilene Christian,Lamar University,Home,83.0,81.0
@@ -25,6 +26,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Abilene Christian,Hardin-Simmons,Home,85.0,61.0
 2026-12-13,Abilene Christian,Utah,Away,96.0,100.0
 2026-12-19,Abilene Christian,Stetson,Away,84.0,87.0
+2026-12-21,Abilene Christian,FGCU,Away,74.0,66.0
 2026-11-15,Abraham Baldwin,FGCU,Away,31.0,99.0
 2026-11-02,Adams St.,California,Away,86.0,115.0
 2026-11-02,Air Force,Wright St.,Away,71.0,102.0
@@ -39,6 +41,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Air Force,Navy,Home,88.0,74.0
 2026-12-10,Air Force,Austin Peay,Away,68.0,76.0
 2026-12-18,Air Force,Alabama St.,Home,114.0,81.0
+2026-12-21,Air Force,Eastern Ky.,Home,111.0,95.0
 2026-11-02,Akron,Louisiana,Away,75.0,61.0
 2026-11-09,Akron,Muskingum,Home,112.0,64.0
 2026-11-14,Akron,Tulane,Home,65.0,63.0
@@ -63,6 +66,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Alabama,Houston,Away,78.0,84.0
 2026-12-12,Alabama,St. John's (NY),Home,90.0,83.0
 2026-12-16,Alabama,South Fla.,Away,102.0,91.0
+2026-12-21,Alabama,Iowa,Away,69.0,76.0
 2026-11-02,Alabama A&M,Oakwood,Home,90.0,57.0
 2026-11-06,Alabama A&M,MUW,Home,103.0,47.0
 2026-11-09,Alabama A&M,DePaul,Away,47.0,84.0
@@ -136,6 +140,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,App State,Kentucky,Away,65.0,76.0
 2026-12-13,App State,East Carolina,Home,89.0,62.0
 2026-12-19,App State,Louisiana Tech,Away,51.0,47.0
+2026-12-21,App State,Grambling,Away,62.0,68.0
 2026-11-10,Apprentice,Hampton,Away,56.0,67.0
 2026-12-09,Apprentice,Norfolk St.,Away,47.0,92.0
 2026-11-02,Arizona,UCLA,Home,75.0,84.0
@@ -150,6 +155,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Arizona,St. John's (NY),Away,62.0,64.0
 2026-12-12,Arizona,Tennessee Tech,Home,132.0,101.0
 2026-12-19,Arizona,Arkansas,Home,81.0,72.0
+2026-12-21,Arizona,NIU,Home,91.0,60.0
 2026-11-02,Arizona St.,ETSU,Home,75.0,65.0
 2026-11-06,Arizona St.,Northern Colo.,Home,90.0,63.0
 2026-11-10,Arizona St.,Hofstra,Home,85.0,63.0
@@ -207,6 +213,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-16,Arkansas St.,South Alabama,Home,83.0,53.0
 2026-12-19,Arkansas St.,Ga. Southern,Home,93.0,69.0
 2026-11-24,Arlington Baptist,East Texas A&M,Away,51.0,79.0
+2026-12-21,Arlington Baptist,UT Arlington,Away,63.0,91.0
 2026-11-02,Army West Point,Duke,Away,50.0,84.0
 2026-11-05,Army West Point,Mt. St. Mary (NY),Home,118.0,41.0
 2026-11-10,Army West Point,New Haven,Away,55.0,63.0
@@ -246,6 +253,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Austin Peay,Air Force,Home,76.0,68.0
 2026-12-15,Austin Peay,Seattle U,Away,61.0,81.0
 2026-12-19,Austin Peay,Bellarmine,Home,65.0,72.0
+2026-12-21,Austin Peay,Lipscomb,Home,86.0,78.0
 2026-11-20,Averett,William & Mary,Away,39.0,85.0
 2026-11-28,Azusa Pacific,Idaho St.,Away,59.0,102.0
 2026-11-02,BYU,Ohio St.,Home,94.0,83.0
@@ -287,6 +295,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Baylor,Memphis,Home,90.0,76.0
 2026-12-09,Baylor,Queens (NC),Home,85.0,60.0
 2026-12-19,Baylor,Washington,Away,79.0,70.0
+2026-12-21,Baylor,Ozarks (MO),Home,83.0,49.0
 2026-11-02,Bellarmine,Vanderbilt,Away,47.0,93.0
 2026-11-05,Bellarmine,Indiana,Away,69.0,92.0
 2026-11-07,Bellarmine,Miami (OH),Away,73.0,80.0
@@ -302,6 +311,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Bellarmine,Spalding,Home,80.0,44.0
 2026-12-16,Bellarmine,Southern Ind.,Away,67.0,74.0
 2026-12-19,Bellarmine,Austin Peay,Away,72.0,65.0
+2026-12-21,Bellarmine,IU Columbus,Home,98.0,49.0
 2026-11-02,Belmont,Southern Ind.,Home,72.0,54.0
 2026-11-05,Belmont,Centre,Home,75.0,45.0
 2026-11-10,Belmont,Lipscomb,Away,75.0,88.0
@@ -315,6 +325,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Belmont,UAB,Away,68.0,62.0
 2026-12-14,Belmont,Col. of Charleston,Home,81.0,74.0
 2026-12-18,Belmont,Bradley,Away,75.0,68.0
+2026-12-21,Belmont,Illinois St.,Away,67.0,75.0
 2026-11-19,Berea,Northern Ky.,Away,41.0,93.0
 2026-11-02,Berry,Samford,Away,58.0,87.0
 2026-12-20,Bethany (WV),Youngstown St.,Away,71.0,104.0
@@ -380,6 +391,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Boise St.,Wichita St.,Away,75.0,93.0
 2026-12-12,Boise St.,A&M-Corpus Christi,Home,94.0,62.0
 2026-12-16,Boise St.,Utah Valley,Home,87.0,53.0
+2026-12-21,Boise St.,Santa Clara,Away,75.0,83.0
 2026-11-03,Boston College,Wagner,Home,76.0,50.0
 2026-11-06,Boston College,Massachusetts,Home,71.0,55.0
 2026-11-10,Boston College,UMES,Home,82.0,54.0
@@ -392,6 +404,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Boston College,UMass Lowell,Home,75.0,59.0
 2026-12-09,Boston College,Northeastern,Home,80.0,58.0
 2026-12-12,Boston College,George Washington,Home,74.0,77.0
+2026-12-20,Boston College,New Haven,Home,82.0,46.0
 2026-11-02,Boston U.,Northeastern,Home,93.0,85.0
 2026-11-06,Boston U.,Brown,Away,72.0,67.0
 2026-11-09,Boston U.,Northwestern,Away,55.0,72.0
@@ -429,6 +442,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-04,Bradley,North Texas,Away,49.0,76.0
 2026-12-08,Bradley,Green Bay,Home,60.0,70.0
 2026-12-18,Bradley,Belmont,Home,68.0,75.0
+2026-12-21,Bradley,UNI,Away,66.0,69.0
 2026-11-09,Brescia,Ball St.,Away,64.0,89.0
 2026-12-05,Brescia,Chattanooga,Away,39.0,98.0
 2026-12-11,Brescia,Evansville,Away,62.0,105.0
@@ -479,6 +493,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Bucknell,St. Thomas (MN),Home,79.0,69.0
 2026-12-08,Bucknell,UMBC,Away,51.0,49.0
 2026-12-18,Bucknell,Immaculata,Home,101.0,45.0
+2026-12-21,Bucknell,Hofstra,Away,72.0,68.0
 2026-12-14,Buena Vista,South Dakota St.,Away,39.0,93.0
 2026-11-02,Buffalo,Marshall,Away,65.0,92.0
 2026-11-05,Buffalo,Pittsburgh,Away,61.0,80.0
@@ -577,6 +592,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,California Baptist,UC Riverside,Away,73.0,62.0
 2026-12-09,California Baptist,Utah,Away,80.0,77.0
 2026-12-14,California Baptist,UC Davis,Away,53.0,71.0
+2026-12-21,California Baptist,Purdue,Away,70.0,108.0
 2026-11-05,Calumet Col.,Air Force,Away,58.0,107.0
 2026-11-16,Calumet Col.,Valparaiso,Away,35.0,106.0
 2026-11-21,Calumet Col.,Purdue Fort Wayne,Away,53.0,99.0
@@ -616,6 +632,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-23,CarolinaU,N.C. Central,Away,46.0,105.0
 2026-12-01,CarolinaU,App State,Away,47.0,98.0
 2026-12-13,CarolinaU,Coastal Carolina,Away,49.0,91.0
+2026-12-21,CarolinaU,UNC Greensboro,Away,61.0,97.0
 2026-11-23,Carroll (MT),Montana,Away,54.0,82.0
 2026-11-11,Centenary (LA),Lamar University,Away,57.0,122.0
 2026-11-04,Central (IA),Drake,Away,48.0,101.0
@@ -647,6 +664,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Central Conn. St.,Brown,Home,76.0,65.0
 2026-12-13,Central Conn. St.,Loyola Maryland,Away,53.0,69.0
 2026-12-15,Central Conn. St.,VCU,Away,38.0,67.0
+2026-12-20,Central Conn. St.,Fordham,Away,57.0,75.0
 2026-11-02,Central Mich.,ULM,Away,83.0,78.0
 2026-11-06,Central Mich.,Alma,Home,93.0,50.0
 2026-11-10,Central Mich.,Youngstown St.,Home,91.0,78.0
@@ -775,6 +793,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Cleveland St.,Purdue Fort Wayne,Away,68.0,67.0
 2026-12-13,Cleveland St.,Penn St.-Altoona,Home,89.0,56.0
 2026-12-17,Cleveland St.,Oregon St.,Away,76.0,107.0
+2026-12-21,Cleveland St.,Pittsburgh,Away,49.0,92.0
 2026-11-21,Clinton,Furman,Away,69.0,108.0
 2026-11-28,Clinton,Winthrop,Away,68.0,107.0
 2026-11-02,Coast Guard,Sacred Heart,Away,44.0,111.0
@@ -891,6 +910,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Cornell,Colgate,Away,74.0,82.0
 2026-12-08,Cornell,UAlbany,Home,89.0,70.0
 2026-12-09,Cornell,Bry. & Strat. (Syr.),Home,99.0,82.0
+2026-12-21,Cornell,Monmouth,Away,66.0,70.0
 2026-11-03,Cornell College,UNI,Away,70.0,106.0
 2026-12-09,Cornerstone,Wright St.,Away,53.0,121.0
 2026-11-09,Covenant,Chattanooga,Away,67.0,97.0
@@ -1021,6 +1041,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-02,Detroit Mercy,Purdue Fort Wayne,Away,65.0,58.0
 2026-12-05,Detroit Mercy,Northern Ky.,Home,63.0,69.0
 2026-12-13,Detroit Mercy,Cleary,Home,90.0,66.0
+2026-12-21,Detroit Mercy,Michigan,Away,74.0,106.0
 2026-11-23,Dickinson St.,Idaho,Away,47.0,88.0
 2026-11-14,Dillard,Arkansas St.,Away,65.0,99.0
 2026-12-09,Dillard,Tulane,Away,46.0,78.0
@@ -1062,6 +1083,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Duke,Georgia,Home,74.0,63.0
 2026-12-15,Duke,Campbell,Home,80.0,69.0
 2026-12-17,Duke,Grambling,Home,99.0,64.0
+2026-12-21,Duke,Texas Tech,Away,68.0,48.0
 2026-11-03,Duquesne,Purdue Fort Wayne,Home,78.0,71.0
 2026-11-07,Duquesne,Central St. (OH),Home,68.0,58.0
 2026-11-10,Duquesne,Washington St.,Home,72.0,71.0
@@ -1115,8 +1137,10 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-07,East Texas A&M,Lamar University,Away,74.0,90.0
 2026-12-15,East Texas A&M,Central Ark.,Away,87.0,93.0
 2026-12-19,East Texas A&M,Southeastern La.,Home,79.0,96.0
+2026-12-21,East Texas A&M,McNeese,Home,69.0,78.0
 2026-11-05,East-West U.,Tennessee St.,Away,61.0,127.0
 2026-11-07,East-West U.,Lindenwood,Away,44.0,115.0
+2026-12-21,East-West U.,Western Ill.,Away,71.0,112.0
 2026-11-02,Eastern Ill.,Indiana,Away,57.0,91.0
 2026-11-06,Eastern Ill.,Iowa,Away,47.0,91.0
 2026-11-09,Eastern Ill.,Notre Dame,Away,70.0,94.0
@@ -1144,6 +1168,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Eastern Ky.,Auburn,Away,60.0,95.0
 2026-12-13,Eastern Ky.,Lipscomb,Home,105.0,103.0
 2026-12-18,Eastern Ky.,South Dakota St.,Home,62.0,69.0
+2026-12-21,Eastern Ky.,Air Force,Away,95.0,111.0
 2026-11-02,Eastern Mich.,Coastal Carolina,Away,71.0,70.0
 2026-11-06,Eastern Mich.,Xavier,Away,53.0,76.0
 2026-11-11,Eastern Mich.,Great Lake Christian,Home,108.0,44.0
@@ -1156,6 +1181,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Eastern Mich.,Toledo,Away,67.0,80.0
 2026-12-12,Eastern Mich.,Central Mich.,Home,67.0,44.0
 2026-12-19,Eastern Mich.,Louisville,Away,55.0,61.0
+2026-12-21,Eastern Mich.,Grace Christian (MI),Home,101.0,34.0
 2026-12-02,Eastern Ore.,Gonzaga,Away,70.0,113.0
 2026-11-02,Eastern Wash.,Stanford,Away,65.0,74.0
 2026-11-06,Eastern Wash.,Oregon,Away,71.0,98.0
@@ -1236,6 +1262,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-07,FGCU,LMU (CA),Away,69.0,73.0
 2026-12-13,FGCU,Alcorn,Home,87.0,76.0
 2026-12-19,FGCU,Tarleton St.,Home,99.0,68.0
+2026-12-21,FGCU,Abilene Christian,Home,66.0,74.0
 2026-11-02,FIU,New College (FL),Home,101.0,58.0
 2026-11-06,FIU,West Florida,Home,85.0,75.0
 2026-11-13,FIU,FGCU,Away,89.0,80.0
@@ -1248,6 +1275,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,FIU,Xavier,Away,73.0,92.0
 2026-12-16,FIU,UCF,Away,85.0,76.0
 2026-12-20,FIU,Lehigh,Home,93.0,71.0
+2026-12-21,FIU,Trinity Jacksonville,Home,123.0,48.0
 2026-11-05,Fairfield,Vermont,Home,67.0,79.0
 2026-11-08,Fairfield,Bryant,Away,68.0,59.0
 2026-11-10,Fairfield,Wisconsin,Away,42.0,89.0
@@ -1291,6 +1319,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Florida,Vermont,Home,87.0,47.0
 2026-12-12,Florida,Georgia Tech,Home,92.0,77.0
 2026-12-18,Florida,Grand Canyon,Home,92.0,88.0
+2026-12-21,Florida,Florida A&M,Home,109.0,48.0
 2026-11-02,Florida A&M,Florida St.,Home,69.0,113.0
 2026-11-05,Florida A&M,Fort Valley St.,Home,70.0,75.0
 2026-11-09,Florida A&M,UAB,Away,64.0,92.0
@@ -1303,6 +1332,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Florida A&M,Tennessee St.,Home,56.0,93.0
 2026-12-12,Florida A&M,Tulsa,Away,64.0,85.0
 2026-12-15,Florida A&M,Saint Louis,Away,51.0,93.0
+2026-12-21,Florida A&M,Florida,Away,48.0,109.0
 2026-12-05,Florida Poly,North Florida,Away,75.0,85.0
 2026-11-02,Florida St.,Florida A&M,Away,113.0,69.0
 2026-11-06,Florida St.,Troy,Home,91.0,68.0
@@ -1330,6 +1360,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-03,Fordham,St. Francis (IL),Home,92.0,43.0
 2026-12-07,Fordham,FDU,Home,89.0,88.0
 2026-12-10,Fordham,Bryant,Home,77.0,60.0
+2026-12-20,Fordham,Central Conn. St.,Home,75.0,57.0
 2026-11-17,Fort Lauderdale,North Florida,Away,59.0,98.0
 2026-11-05,Fort Valley St.,Florida A&M,Away,75.0,70.0
 2026-11-04,Framingham St.,Dartmouth,Away,50.0,107.0
@@ -1424,6 +1455,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,George Washington,American,Home,88.0,67.0
 2026-12-12,George Washington,Boston College,Away,77.0,74.0
 2026-12-19,George Washington,San Francisco,Home,79.0,75.0
+2026-12-21,George Washington,Utah St.,Home,78.0,66.0
 2026-11-02,Georgetown,Loyola Maryland,Home,80.0,58.0
 2026-11-07,Georgetown,Maryland,Home,86.0,74.0
 2026-11-10,Georgetown,Delaware St.,Home,83.0,78.0
@@ -1495,6 +1527,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-12,Grace (CA),CSUN,Away,69.0,108.0
 2026-12-08,Grace (CA),San Francisco,Away,50.0,111.0
 2026-11-25,Grace Christian (MI),Western Mich.,Away,52.0,104.0
+2026-12-21,Grace Christian (MI),Eastern Mich.,Away,34.0,101.0
 2026-11-02,Grambling,NIU,Away,89.0,87.0
 2026-11-09,Grambling,Texas,Away,62.0,93.0
 2026-11-16,Grambling,Kentucky,Away,59.0,88.0
@@ -1507,6 +1540,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Grambling,Jarvis Christian,Home,78.0,51.0
 2026-12-13,Grambling,LSU New Orleans,Home,81.0,80.0
 2026-12-17,Grambling,Duke,Away,64.0,99.0
+2026-12-21,Grambling,App State,Home,68.0,62.0
 2026-11-02,Grand Canyon,Texas Southern,Home,103.0,79.0
 2026-11-07,Grand Canyon,Bethune-Cookman,Home,99.0,81.0
 2026-11-11,Grand Canyon,Cal Poly,Home,99.0,71.0
@@ -1534,6 +1568,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Green Bay,Wright St.,Home,83.0,75.0
 2026-12-08,Green Bay,Bradley,Away,70.0,60.0
 2026-12-17,Green Bay,North Dakota,Away,80.0,87.0
+2026-12-21,Green Bay,South Dakota St.,Away,76.0,77.0
 2026-11-03,Hampton,Georgia Tech,Away,55.0,75.0
 2026-11-07,Hampton,George Washington,Away,61.0,75.0
 2026-11-10,Hampton,Apprentice,Home,67.0,56.0
@@ -1588,6 +1623,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,High Point,Miami (OH),Home,92.0,69.0
 2026-12-15,High Point,N.C. Central,Home,86.0,58.0
 2026-12-18,High Point,LSU,Away,74.0,113.0
+2026-12-21,High Point,Loyola Maryland,Home,88.0,66.0
 2026-11-09,Hiram,Canisius,Away,60.0,117.0
 2026-11-02,Hofstra,St. Joseph's (L.I.),Home,97.0,51.0
 2026-11-05,Hofstra,Princeton,Away,58.0,60.0
@@ -1601,6 +1637,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Hofstra,LSU,Away,63.0,86.0
 2026-12-08,Hofstra,Columbia,Away,69.0,59.0
 2026-12-12,Hofstra,Quinnipiac,Away,63.0,66.0
+2026-12-21,Hofstra,Bucknell,Home,68.0,72.0
 2026-11-03,Holy Cross,Rhode Island,Away,59.0,103.0
 2026-11-06,Holy Cross,Villanova,Away,66.0,95.0
 2026-11-11,Holy Cross,Furman,Home,67.0,80.0
@@ -1654,9 +1691,11 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-14,Howard,Towson,Home,49.0,78.0
 2026-12-17,Howard,N.C. A&T,Home,82.0,56.0
 2026-12-20,Howard,UTEP,Away,67.0,80.0
+2026-12-21,Howard,Omaha,Home,68.0,63.0
 2026-11-05,Howard Payne,Texas St.,Away,66.0,135.0
 2026-11-07,Howard Payne,Sam Houston,Away,59.0,102.0
 2026-11-28,IU Columbus,Indiana St.,Away,41.0,91.0
+2026-12-21,IU Columbus,Bellarmine,Away,49.0,98.0
 2026-11-02,IU Indy,Miami-Middletown,Home,113.0,76.0
 2026-11-07,IU Indy,UT Martin,Home,75.0,74.0
 2026-11-11,IU Indy,Southern Ind.,Home,74.0,70.0
@@ -1721,6 +1760,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Illinois St.,Long Beach St.,Home,78.0,54.0
 2026-12-13,Illinois St.,North Dakota St.,Home,94.0,73.0
 2026-12-17,Illinois St.,Murray St.,Away,69.0,95.0
+2026-12-21,Illinois St.,Belmont,Home,75.0,67.0
 2026-12-18,Immaculata,Bucknell,Away,45.0,101.0
 2026-11-02,Ind.-Kokomo,Evansville,Away,70.0,80.0
 2026-11-23,Ind.-South Bend,Eastern Ill.,Away,66.0,83.0
@@ -1777,6 +1817,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Iowa,Iowa St.,Home,61.0,73.0
 2026-12-13,Iowa,Western Ill.,Home,76.0,49.0
 2026-12-17,Iowa,Bethune-Cookman,Home,66.0,58.0
+2026-12-21,Iowa,Alabama,Home,76.0,69.0
 2026-11-02,Iowa St.,Memphis,Home,76.0,80.0
 2026-11-06,Iowa St.,Southern Miss.,Home,83.0,57.0
 2026-11-10,Iowa St.,Southern U.,Home,84.0,47.0
@@ -1789,6 +1830,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Iowa St.,Iowa,Away,73.0,61.0
 2026-12-13,Iowa St.,N.C. Central,Home,93.0,42.0
 2026-12-18,Iowa St.,Missouri St.,Home,69.0,55.0
+2026-12-21,Iowa St.,Northern Ariz.,Home,75.0,52.0
 2026-11-12,JWU (Providence),Boston U.,Away,74.0,100.0
 2026-11-25,JWU (Providence),Brown,Away,52.0,98.0
 2026-12-08,JWU (Providence),Holy Cross,Away,67.0,89.0
@@ -1831,6 +1873,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Jacksonville St.,Louisiana Tech,Home,55.0,74.0
 2026-12-12,Jacksonville St.,ETSU,Home,75.0,72.0
 2026-12-16,Jacksonville St.,Reinhardt,Home,93.0,50.0
+2026-12-21,Jacksonville St.,Wichita St.,Away,80.0,79.0
 2026-11-02,James Madison,Miami (OH),Home,77.0,86.0
 2026-11-06,James Madison,Kentucky,Away,80.0,89.0
 2026-11-11,James Madison,Delaware,Away,71.0,61.0
@@ -1854,6 +1897,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Justice U.,Utah Tech,Away,79.0,110.0
 2026-12-12,Justice U.,Idaho St.,Away,81.0,97.0
 2026-12-14,Justice U.,Northern Ariz.,Away,65.0,93.0
+2026-12-21,Justice U.,Utah Valley,Away,52.0,101.0
 2026-11-05,Kalamazoo,Western Mich.,Away,52.0,99.0
 2026-11-02,Kansas,Fordham,Home,95.0,65.0
 2026-11-06,Kansas,Middle Tenn.,Home,89.0,45.0
@@ -1883,6 +1927,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Kansas City,Eastern Ill.,Home,82.0,69.0
 2026-12-12,Kansas City,Southeast Mo. St.,Away,66.0,67.0
 2026-12-19,Kansas City,Lindenwood,Home,80.0,75.0
+2026-12-21,Kansas City,SIUE,Home,64.0,60.0
 2026-11-03,Kansas St.,South Dakota St.,Home,66.0,68.0
 2026-11-06,Kansas St.,CSUN,Home,95.0,78.0
 2026-11-10,Kansas St.,Creighton,Home,89.0,82.0
@@ -1895,6 +1940,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Kansas St.,IU Indy,Home,81.0,66.0
 2026-12-11,Kansas St.,Wichita St.,Home,75.0,69.0
 2026-12-18,Kansas St.,Little Rock,Home,88.0,76.0
+2026-12-21,Kansas St.,Lindenwood,Home,89.0,62.0
 2026-11-02,Kennesaw St.,Midway,Home,116.0,57.0
 2026-11-06,Kennesaw St.,Austin Peay,Home,71.0,69.0
 2026-11-10,Kennesaw St.,Winthrop,Home,88.0,79.0
@@ -1907,6 +1953,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Kennesaw St.,Austin Peay,Away,84.0,66.0
 2026-12-09,Kennesaw St.,Georgia St.,Away,75.0,73.0
 2026-12-19,Kennesaw St.,South Fla.,Away,90.0,82.0
+2026-12-21,Kennesaw St.,Reinhardt,Home,118.0,50.0
 2026-11-02,Kent St.,Louisiana Tech,Away,75.0,85.0
 2026-11-06,Kent St.,Roberts Wesleyan,Home,102.0,50.0
 2026-11-11,Kent St.,UNCW,Away,73.0,91.0
@@ -1918,6 +1965,8 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Kent St.,Toledo,Away,72.0,56.0
 2026-12-09,Kent St.,Central Mich.,Away,86.0,71.0
 2026-12-12,Kent St.,Massachusetts,Home,75.0,71.0
+2026-12-20,Kent St.,Omaha,Away,63.0,56.0
+2026-12-21,Kent St.,UTEP,Away,65.0,61.0
 2026-12-13,Kent St.-Tuscarawas,Ohio,Away,51.0,113.0
 2026-11-03,Kentucky,Manhattan,Home,85.0,57.0
 2026-11-06,Kentucky,James Madison,Home,89.0,80.0
@@ -1941,6 +1990,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-28,Ky. Christian,UT Martin,Away,65.0,108.0
 2026-12-11,Ky. Christian,Liberty,Away,47.0,118.0
 2026-12-12,Ky. Christian,Marshall,Away,70.0,115.0
+2026-12-21,Ky. Christian,Morehead St.,Away,56.0,119.0
 2026-11-05,Ky. Wesleyan,Western Ky.,Away,48.0,82.0
 2026-11-02,LIU,Fla. Atlantic,Away,60.0,74.0
 2026-11-05,LIU,Seton Hall,Away,60.0,67.0
@@ -1993,6 +2043,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-07,LSU New Orleans,A&M-Corpus Christi,Home,77.0,86.0
 2026-12-13,LSU New Orleans,Grambling,Away,80.0,81.0
 2026-12-19,LSU New Orleans,Houston Christian,Away,67.0,91.0
+2026-12-21,LSU New Orleans,UIW,Away,62.0,68.0
 2026-11-02,La Salle,Houston,Away,55.0,94.0
 2026-11-07,La Salle,LIU,Home,88.0,80.0
 2026-11-10,La Salle,Villanova,Away,59.0,80.0
@@ -2027,6 +2078,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-04,Lafayette,FDU,Away,74.0,78.0
 2026-12-07,Lafayette,Penn,Home,75.0,82.0
 2026-12-19,Lafayette,Penn St.,Away,45.0,68.0
+2026-12-21,Lafayette,Richmond,Away,76.0,100.0
 2026-11-02,Lamar University,Schreiner,Home,124.0,62.0
 2026-11-07,Lamar University,Abilene Christian,Away,81.0,83.0
 2026-11-11,Lamar University,Centenary (LA),Home,122.0,57.0
@@ -2039,6 +2091,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Lamar University,Portland,Away,79.0,88.0
 2026-12-11,Lamar University,Oregon St.,Away,90.0,117.0
 2026-12-19,Lamar University,A&M-Corpus Christi,Away,74.0,82.0
+2026-12-21,Lamar University,UTRGV,Away,72.0,70.0
 2026-11-22,Lancaster Bible,UMBC,Away,55.0,89.0
 2026-11-02,Lane,Austin Peay,Away,65.0,109.0
 2026-11-27,Lane,Little Rock,Away,58.0,88.0
@@ -2057,6 +2110,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Le Moyne,Clemson,Away,40.0,64.0
 2026-12-13,Le Moyne,Fairfield,Away,63.0,75.0
 2026-12-18,Le Moyne,Saint Peter's,Away,77.0,67.0
+2026-12-21,Le Moyne,Notre Dame,Away,66.0,81.0
 2026-12-15,LeMoyne-Owen,Alabama A&M,Away,34.0,82.0
 2026-12-15,LeTourneau,UT Arlington,Away,60.0,102.0
 2026-11-11,Lees-McRae,UNC Greensboro,Away,84.0,91.0
@@ -2110,6 +2164,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,Lindenwood,NIU,Home,67.0,61.0
 2026-12-15,Lindenwood,Westminster (MO),Home,104.0,48.0
 2026-12-19,Lindenwood,Kansas City,Away,75.0,80.0
+2026-12-21,Lindenwood,Kansas St.,Away,62.0,89.0
 2026-11-18,Lindsey Wilson,Southern Ind.,Away,81.0,87.0
 2026-11-02,Lipscomb,Southeast Mo. St.,Away,79.0,86.0
 2026-11-03,Lipscomb,Iowa,Away,54.0,76.0
@@ -2126,6 +2181,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,Lipscomb,Eastern Ky.,Away,103.0,105.0
 2026-12-16,Lipscomb,Western Ky.,Away,81.0,97.0
 2026-12-19,Lipscomb,Southeast Mo. St.,Home,81.0,84.0
+2026-12-21,Lipscomb,Austin Peay,Away,78.0,86.0
 2026-11-02,Little Rock,VCU,Away,72.0,82.0
 2026-11-07,Little Rock,Southeastern La.,Home,79.0,83.0
 2026-11-10,Little Rock,New Mexico,Away,69.0,94.0
@@ -2231,6 +2287,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Loyola Maryland,Manhattan,Away,63.0,74.0
 2026-12-13,Loyola Maryland,Central Conn. St.,Home,69.0,53.0
 2026-12-18,Loyola Maryland,FDU,Home,60.0,68.0
+2026-12-21,Loyola Maryland,High Point,Away,66.0,88.0
 2026-11-02,Lyon,SFA,Away,61.0,120.0
 2026-11-18,MCLA,New Haven,Away,50.0,96.0
 2026-11-02,MIT,Harvard,Away,45.0,73.0
@@ -2251,6 +2308,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Maine,Stony Brook,Home,50.0,65.0
 2026-12-08,Maine,DePaul,Away,52.0,74.0
 2026-12-12,Maine,Boston U.,Home,49.0,75.0
+2026-12-21,Maine,Merrimack,Home,56.0,72.0
 2026-12-06,Maine Maritime,Dartmouth,Away,61.0,98.0
 2026-11-18,Malone,Wright St.,Away,60.0,77.0
 2026-11-29,Malone,Kent St.,Away,51.0,93.0
@@ -2334,6 +2392,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Massachusetts,Western Mich.,Home,77.0,74.0
 2026-12-12,Massachusetts,Kent St.,Away,71.0,75.0
 2026-12-19,Massachusetts,Stonehill,Home,69.0,57.0
+2026-12-21,Massachusetts,UMass Boston,Home,105.0,51.0
 2026-11-16,Mayville St.,South Dakota St.,Away,67.0,107.0
 2026-11-19,Mayville St.,North Dakota,Away,66.0,91.0
 2026-11-09,McDaniel,UMBC,Away,61.0,91.0
@@ -2350,6 +2409,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,McNeese,LMU (CA),Away,75.0,56.0
 2026-12-14,McNeese,Santa Clara,Away,86.0,84.0
 2026-12-19,McNeese,Northwestern St.,Away,73.0,70.0
+2026-12-21,McNeese,East Texas A&M,Away,78.0,69.0
 2026-11-17,Me.-Augusta,Dartmouth,Away,67.0,117.0
 2026-12-01,Me.-Augusta,Maine,Away,60.0,97.0
 2026-12-06,Medgar Evers,New Haven,Away,45.0,88.0
@@ -2410,6 +2470,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Merrimack,Fairfield,Home,67.0,60.0
 2026-12-10,Merrimack,Vermont,Home,74.0,84.0
 2026-12-12,Merrimack,Michigan St.,Away,55.0,83.0
+2026-12-21,Merrimack,Maine,Away,72.0,56.0
 2026-11-02,Miami (FL),Florida,Away,67.0,77.0
 2026-11-06,Miami (FL),Wagner,Home,83.0,57.0
 2026-11-09,Miami (FL),North Florida,Home,89.0,51.0
@@ -2423,6 +2484,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Miami (FL),Stetson,Home,102.0,61.0
 2026-12-12,Miami (FL),Texas,Away,80.0,85.0
 2026-12-16,Miami (FL),Alcorn,Home,119.0,56.0
+2026-12-21,Miami (FL),USC Upstate,Home,97.0,69.0
 2026-11-02,Miami (OH),James Madison,Away,86.0,77.0
 2026-11-07,Miami (OH),Bellarmine,Home,80.0,73.0
 2026-11-14,Miami (OH),Evansville,Away,86.0,78.0
@@ -2449,6 +2511,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Michigan,Louisville,Home,91.0,74.0
 2026-12-09,Michigan,Rutgers,Away,73.0,83.0
 2026-12-12,Michigan,Northwestern,Home,90.0,74.0
+2026-12-21,Michigan,Detroit Mercy,Home,106.0,74.0
 2026-11-02,Michigan St.,Quinnipiac,Home,96.0,59.0
 2026-11-05,Michigan St.,Toledo,Home,91.0,61.0
 2026-11-10,Michigan St.,Duke,Away,79.0,73.0
@@ -2476,6 +2539,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Middle Tenn.,Belmont,Away,65.0,71.0
 2026-12-15,Middle Tenn.,Auburn,Away,64.0,87.0
 2026-12-17,Middle Tenn.,UAB,Away,83.0,70.0
+2026-12-20,Middle Tenn.,Tenn. Southern,Home,97.0,49.0
 2026-11-02,Midway,Kennesaw St.,Away,57.0,116.0
 2026-11-06,Midway,Eastern Ky.,Away,68.0,106.0
 2026-11-16,Midway,Southeast Mo. St.,Away,45.0,115.0
@@ -2495,6 +2559,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Milwaukee,South Dakota St.,Away,76.0,84.0
 2026-12-12,Milwaukee,UIC,Home,68.0,74.0
 2026-12-15,Milwaukee,Little Rock,Away,69.0,84.0
+2026-12-21,Milwaukee,Vanderbilt,Away,62.0,93.0
 2026-11-02,Minn.-Crookston,North Dakota St.,Away,59.0,90.0
 2026-11-02,Minnesota,North Dakota,Home,85.0,50.0
 2026-11-06,Minnesota,St. Thomas (MN),Home,76.0,62.0
@@ -2560,6 +2625,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Missouri St.,Tulsa,Home,50.0,75.0
 2026-12-12,Missouri St.,Tarleton St.,Away,58.0,66.0
 2026-12-18,Missouri St.,Iowa St.,Away,55.0,69.0
+2026-12-21,Missouri St.,UIC,Home,49.0,71.0
 2026-11-29,Mitchell,New Haven,Away,49.0,84.0
 2026-12-03,Mitchell,Central Conn. St.,Away,47.0,91.0
 2026-12-13,Mo. Baptist,SIUE,Away,38.0,109.0
@@ -2576,6 +2642,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,Monmouth,Robert Morris,Away,57.0,76.0
 2026-12-15,Monmouth,Siena,Home,77.0,78.0
 2026-12-19,Monmouth,Penn,Away,59.0,73.0
+2026-12-21,Monmouth,Cornell,Home,70.0,66.0
 2026-11-02,Monmouth (IL),Bradley,Away,41.0,85.0
 2026-11-02,Montana,Oregon,Away,69.0,87.0
 2026-11-04,Montana,Salish-Kootenai,Home,105.0,40.0
@@ -2589,6 +2656,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Montana,South Dakota,Home,58.0,65.0
 2026-12-12,Montana,Cal Poly,Away,61.0,60.0
 2026-12-18,Montana,Pepperdine,Home,64.0,71.0
+2026-12-21,Montana,Providence (MT),Home,97.0,52.0
 2026-11-02,Montana St.,Colorado St.,Away,74.0,84.0
 2026-11-07,Montana St.,Long Beach St.,Home,83.0,70.0
 2026-11-12,Montana St.,BYU,Away,71.0,86.0
@@ -2618,6 +2686,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-15,Morehead St.,North Ala.,Home,80.0,69.0
 2026-12-16,Morehead St.,Tennessee,Away,41.0,82.0
 2026-12-19,Morehead St.,UNC Asheville,Away,93.0,63.0
+2026-12-21,Morehead St.,Ky. Christian,Home,119.0,56.0
 2026-11-02,Morgan St.,Cheyney,Home,103.0,52.0
 2026-11-04,Morgan St.,Virginia-Lynchburg,Home,95.0,58.0
 2026-11-07,Morgan St.,Niagara,Away,73.0,67.0
@@ -2718,6 +2787,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,NIU,Milwaukee,Home,84.0,66.0
 2026-12-12,NIU,Lindenwood,Away,61.0,67.0
 2026-12-19,NIU,Eastern Ill.,Home,73.0,54.0
+2026-12-21,NIU,Arizona,Away,60.0,91.0
 2026-11-02,NJIT,Dayton,Away,58.0,89.0
 2026-11-05,NJIT,Iona,Away,49.0,72.0
 2026-11-08,NJIT,Saint Peter's,Home,54.0,52.0
@@ -2760,6 +2830,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-17,Nebraska,Mount St. Mary's,Home,105.0,47.0
 2026-12-20,Nebraska,FDU,Home,99.0,57.0
 2026-12-10,Nelson,Northern Ariz.,Away,68.0,82.0
+2026-12-21,Nelson,New Mexico St.,Away,56.0,121.0
 2026-11-20,Neumann,Lehigh,Away,38.0,79.0
 2026-11-02,Nevada,Robert Morris,Home,86.0,49.0
 2026-11-08,Nevada,Saint Mary's (CA),Home,96.0,95.0
@@ -2804,6 +2875,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,New Haven,Medgar Evers,Home,88.0,45.0
 2026-12-09,New Haven,NJIT,Home,60.0,63.0
 2026-12-18,New Haven,Stony Brook,Away,53.0,86.0
+2026-12-20,New Haven,Boston College,Away,46.0,82.0
 2026-11-02,New Mexico,Utah Tech,Home,100.0,60.0
 2026-11-07,New Mexico,Northern Ariz.,Home,94.0,65.0
 2026-11-10,New Mexico,Little Rock,Home,94.0,69.0
@@ -2815,6 +2887,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,New Mexico,Saint Mary's (CA),Home,92.0,91.0
 2026-12-15,New Mexico,Mercer,Home,92.0,77.0
 2026-12-18,New Mexico,UC Irvine,Away,79.0,88.0
+2026-12-21,New Mexico,Oregon St.,Home,83.0,79.0
 2026-11-03,New Mexico St.,Western N.M.,Home,73.0,66.0
 2026-11-07,New Mexico St.,Gonzaga,Away,68.0,109.0
 2026-11-12,New Mexico St.,UTEP,Away,58.0,60.0
@@ -2827,6 +2900,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,New Mexico St.,Saint Mary's (CA),Away,73.0,77.0
 2026-12-15,New Mexico St.,Pacific,Home,55.0,52.0
 2026-12-17,New Mexico St.,Southwest (NM),Home,115.0,55.0
+2026-12-21,New Mexico St.,Nelson,Home,121.0,56.0
 2026-11-06,Newberry,Col. of Charleston,Away,66.0,112.0
 2026-11-10,Newman,Missouri St.,Away,62.0,89.0
 2026-11-17,Newman,Kansas City,Away,64.0,68.0
@@ -2885,6 +2959,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-11,North Ala.,Cumberland (TN),Home,118.0,71.0
 2026-12-15,North Ala.,Morehead St.,Away,69.0,80.0
 2026-12-19,North Ala.,Queens (NC),Home,68.0,84.0
+2026-12-21,North Ala.,West Florida,Home,87.0,77.0
 2026-11-02,North American,Nicholls,Away,56.0,110.0
 2026-11-02,North Carolina,Western Caro.,Home,80.0,72.0
 2026-11-06,North Carolina,Wofford,Home,109.0,70.0
@@ -2898,6 +2973,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,North Carolina,Georgetown,Away,79.0,71.0
 2026-12-15,North Carolina,NC State,Away,86.0,84.0
 2026-12-19,North Carolina,Kentucky,Home,74.0,105.0
+2026-12-21,North Carolina,The Citadel,Home,85.0,54.0
 2026-12-03,North Central (MN),St. Thomas (MN),Away,44.0,106.0
 2026-11-02,North Dakota,Minnesota,Away,50.0,85.0
 2026-11-07,North Dakota,Winthrop,Away,93.0,90.0
@@ -2944,6 +3020,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,North Florida,South Dakota,Away,89.0,82.0
 2026-12-16,North Florida,Charleston So.,Home,91.0,86.0
 2026-12-19,North Florida,UT Arlington,Away,100.0,79.0
+2026-12-21,North Florida,Texas A&M,Away,73.0,95.0
 2026-11-19,North Park,SIUE,Away,45.0,64.0
 2026-11-02,North Texas,Southwestern Christ.,Home,122.0,50.0
 2026-11-05,North Texas,McNeese,Home,77.0,67.0
@@ -2983,6 +3060,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Northern Ariz.,Nelson,Home,82.0,68.0
 2026-12-14,Northern Ariz.,Justice U.,Home,93.0,65.0
 2026-12-16,Northern Ariz.,West Virginia,Away,65.0,82.0
+2026-12-21,Northern Ariz.,Iowa St.,Away,52.0,75.0
 2026-11-02,Northern Colo.,Colorado Col.,Home,117.0,64.0
 2026-11-06,Northern Colo.,Arizona St.,Away,63.0,90.0
 2026-11-10,Northern Colo.,Northern N.M.,Home,102.0,52.0
@@ -3043,6 +3121,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Northwestern St.,Grand Canyon,Away,54.0,70.0
 2026-12-14,Northwestern St.,UT Martin,Away,72.0,65.0
 2026-12-19,Northwestern St.,McNeese,Home,70.0,73.0
+2026-12-21,Northwestern St.,Southeastern La.,Home,81.0,55.0
 2026-11-01,Notre Dame,Villanova,Away,74.0,72.0
 2026-11-05,Notre Dame,Mercyhurst,Home,83.0,56.0
 2026-11-09,Notre Dame,Eastern Ill.,Home,94.0,70.0
@@ -3056,6 +3135,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Notre Dame,TCU,Home,73.0,76.0
 2026-12-08,Notre Dame,LIU,Home,80.0,46.0
 2026-12-12,Notre Dame,Ohio St.,Home,88.0,85.0
+2026-12-21,Notre Dame,Le Moyne,Home,81.0,66.0
 2026-11-02,Notre Dame (MD),Delaware,Away,44.0,105.0
 2026-11-23,Notre Dame (MD),Howard,Away,73.0,101.0
 2026-11-02,Oakland,Michigan,Away,68.0,84.0
@@ -3164,6 +3244,8 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Omaha,Lindenwood,Away,84.0,71.0
 2026-12-08,Omaha,Texas Tech,Away,38.0,79.0
 2026-12-15,Omaha,Sam Houston,Home,67.0,71.0
+2026-12-20,Omaha,Kent St.,Home,56.0,63.0
+2026-12-21,Omaha,Howard,Away,63.0,68.0
 2026-11-02,Oral Roberts,Central Ark.,Away,55.0,85.0
 2026-11-07,Oral Roberts,Northwestern Okla.,Home,94.0,39.0
 2026-11-11,Oral Roberts,Tulsa,Away,71.0,80.0
@@ -3202,8 +3284,10 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-11,Oregon St.,Lamar University,Home,117.0,90.0
 2026-12-14,Oregon St.,Arizona St.,Home,83.0,81.0
 2026-12-17,Oregon St.,Cleveland St.,Home,107.0,76.0
+2026-12-21,Oregon St.,New Mexico,Away,79.0,83.0
 2026-11-02,Ottawa (KS),Tulsa,Away,50.0,98.0
 2026-12-15,Our Lady of the Lake,UTSA,Away,55.0,85.0
+2026-12-21,Ozarks (MO),Baylor,Away,49.0,83.0
 2026-11-03,Pacific,Bethesda (CA),Home,102.0,47.0
 2026-11-07,Pacific,Bradley,Away,63.0,52.0
 2026-11-11,Pacific,Long Beach St.,Away,59.0,62.0
@@ -3274,6 +3358,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Pepperdine,Prairie View,Home,75.0,68.0
 2026-12-13,Pepperdine,Sacramento St.,Away,76.0,63.0
 2026-12-18,Pepperdine,Montana,Away,71.0,64.0
+2026-12-21,Pepperdine,Quinnipiac,Home,88.0,63.0
 2026-11-30,Peru St.,Kansas City,Away,57.0,102.0
 2026-11-02,Pfeiffer,Longwood,Away,67.0,123.0
 2026-12-02,Piedmont,Western Caro.,Away,49.0,117.0
@@ -3291,6 +3376,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Pittsburgh,West Virginia,Home,59.0,93.0
 2026-12-15,Pittsburgh,Drexel,Home,93.0,67.0
 2026-12-18,Pittsburgh,Georgia St.,Home,77.0,70.0
+2026-12-21,Pittsburgh,Cleveland St.,Home,92.0,49.0
 2026-11-14,Plattsburgh St.,Vermont,Away,59.0,104.0
 2026-11-29,Point U.,Samford,Away,63.0,108.0
 2026-12-08,Point U.,Chattanooga,Away,53.0,108.0
@@ -3334,6 +3420,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Prairie View,Pepperdine,Away,68.0,75.0
 2026-12-11,Prairie View,San Diego,Away,66.0,87.0
 2026-12-15,Prairie View,Texas Col.,Home,103.0,51.0
+2026-12-21,Prairie View,Texas,Away,55.0,117.0
 2026-11-02,Presbyterian,St. Thomas (MN),Home,78.0,87.0
 2026-11-06,Presbyterian,Georgia,Away,77.0,91.0
 2026-11-10,Presbyterian,NC State,Away,60.0,94.0
@@ -3373,6 +3460,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Providence,Fairfield,Home,93.0,56.0
 2026-12-12,Providence,Butler,Home,97.0,67.0
 2026-12-19,Providence,Syracuse,Away,60.0,80.0
+2026-12-21,Providence (MT),Montana,Away,52.0,97.0
 2026-12-12,Puget Sound,Seattle U,Away,48.0,85.0
 2026-11-02,Purdue,Gonzaga,Away,72.0,78.0
 2026-11-06,Purdue,Valparaiso,Home,80.0,83.0
@@ -3387,6 +3475,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Purdue,Wisconsin,Away,65.0,62.0
 2026-12-11,Purdue,Tennessee,Home,90.0,63.0
 2026-12-19,Purdue,Colorado,Home,77.0,70.0
+2026-12-21,Purdue,California Baptist,Home,108.0,70.0
 2026-11-03,Purdue Fort Wayne,Duquesne,Away,71.0,78.0
 2026-11-07,Purdue Fort Wayne,Albion,Home,103.0,65.0
 2026-11-12,Purdue Fort Wayne,Western Mich.,Home,59.0,81.0
@@ -3415,6 +3504,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-14,Queens (NC),Sacred Heart,Away,89.0,85.0
 2026-12-16,Queens (NC),UNC Asheville,Home,76.0,58.0
 2026-12-19,Queens (NC),North Ala.,Away,84.0,68.0
+2026-12-21,Queens (NC),West Ga.,Away,92.0,98.0
 2026-11-02,Quinnipiac,Michigan St.,Away,59.0,96.0
 2026-11-05,Quinnipiac,Bryant,Home,66.0,56.0
 2026-11-08,Quinnipiac,Vermont,Away,79.0,76.0
@@ -3427,6 +3517,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Quinnipiac,Siena,Home,78.0,99.0
 2026-12-12,Quinnipiac,Hofstra,Home,66.0,63.0
 2026-12-19,Quinnipiac,UCLA,Away,46.0,114.0
+2026-12-21,Quinnipiac,Pepperdine,Away,63.0,88.0
 2026-11-23,RIT,Buffalo,Away,47.0,93.0
 2026-11-02,Radford,San Francisco,Away,62.0,76.0
 2026-11-04,Radford,California,Away,70.0,84.0
@@ -3451,6 +3542,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-15,Regis (MA),Stonehill,Away,46.0,100.0
 2026-11-02,Reinhardt,Mercer,Away,53.0,90.0
 2026-12-16,Reinhardt,Jacksonville St.,Away,50.0,93.0
+2026-12-21,Reinhardt,Kennesaw St.,Away,50.0,118.0
 2026-11-03,Rhode Island,Holy Cross,Home,103.0,59.0
 2026-11-07,Rhode Island,Monmouth,Home,84.0,66.0
 2026-11-10,Rhode Island,Maine,Home,71.0,65.0
@@ -3492,6 +3584,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Richmond,Old Dominion,Away,59.0,66.0
 2026-12-12,Richmond,Elon,Home,87.0,68.0
 2026-12-18,Richmond,William & Mary,Home,87.0,96.0
+2026-12-21,Richmond,Lafayette,Home,100.0,76.0
 2026-11-02,Rider,Pittsburgh,Away,57.0,95.0
 2026-11-05,Rider,New Hampshire,Home,55.0,66.0
 2026-11-08,Rider,Binghamton,Away,63.0,75.0
@@ -3546,6 +3639,8 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,SFA,East Texas A&M,Home,73.0,66.0
 2026-12-09,SFA,UT Arlington,Home,90.0,79.0
 2026-12-12,SFA,Louisiana Tech,Away,61.0,64.0
+2026-12-19,SFA,UTRGV,Away,70.0,74.0
+2026-12-21,SFA,A&M-Corpus Christi,Away,78.0,81.0
 2026-11-02,SIUE,Eureka,Home,91.0,39.0
 2026-11-04,SIUE,Concordia Chicago,Home,85.0,61.0
 2026-11-07,SIUE,Lipscomb,Away,77.0,78.0
@@ -3560,6 +3655,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,SIUE,North Dakota,Home,72.0,62.0
 2026-12-13,SIUE,Mo. Baptist,Home,109.0,38.0
 2026-12-18,SIUE,Valparaiso,Away,70.0,74.0
+2026-12-21,SIUE,Kansas City,Away,60.0,64.0
 2026-11-02,SMU,Southern U.,Home,85.0,72.0
 2026-11-05,SMU,VMI,Home,95.0,70.0
 2026-11-10,SMU,Prairie View,Home,98.0,63.0
@@ -3715,6 +3811,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,San Francisco,Fresno St.,Away,64.0,52.0
 2026-12-16,San Francisco,Texas St.,Away,64.0,52.0
 2026-12-19,San Francisco,George Washington,Away,75.0,79.0
+2026-12-21,San Francisco,Tulsa,Away,48.0,77.0
 2026-11-02,San Jose St.,UTSA,Home,95.0,74.0
 2026-11-07,San Jose St.,UC Irvine,Away,79.0,91.0
 2026-11-12,San Jose St.,UC Riverside,Home,75.0,80.0
@@ -3740,6 +3837,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Santa Clara,Grand Canyon,Away,78.0,83.0
 2026-12-13,Santa Clara,Murray St.,Home,65.0,83.0
 2026-12-14,Santa Clara,McNeese,Home,84.0,86.0
+2026-12-21,Santa Clara,Boise St.,Home,83.0,75.0
 2026-11-02,Schreiner,Lamar University,Away,62.0,124.0
 2026-12-17,Seattle Pacific,Eastern Wash.,Away,68.0,91.0
 2026-11-03,Seattle U,Hawaii,Away,73.0,74.0
@@ -3826,6 +3924,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-11,South Carolina St.,Northern Ky.,Away,76.0,82.0
 2026-12-16,South Carolina St.,Chattanooga,Away,63.0,74.0
 2026-12-18,South Carolina St.,Wichita St.,Away,65.0,91.0
+2026-12-21,South Carolina St.,West Virginia,Away,64.0,89.0
 2026-11-02,South Dakota,Mt. Marty,Home,95.0,57.0
 2026-11-04,South Dakota,Northern Ky.,Home,94.0,102.0
 2026-11-07,South Dakota,Cal St. Fullerton,Home,85.0,87.0
@@ -3857,6 +3956,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,South Dakota St.,Idaho,Home,94.0,87.0
 2026-12-14,South Dakota St.,Buena Vista,Home,93.0,39.0
 2026-12-18,South Dakota St.,Eastern Ky.,Away,69.0,62.0
+2026-12-21,South Dakota St.,Green Bay,Home,77.0,76.0
 2026-11-02,South Fla.,Charleston So.,Home,98.0,71.0
 2026-11-05,South Fla.,DePaul,Away,80.0,82.0
 2026-11-11,South Fla.,Saint Joseph's,Away,80.0,83.0
@@ -3898,6 +3998,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Southeastern La.,California,Away,62.0,77.0
 2026-12-13,Southeastern La.,Hawaii,Away,55.0,81.0
 2026-12-19,Southeastern La.,East Texas A&M,Away,96.0,79.0
+2026-12-21,Southeastern La.,Northwestern St.,Away,55.0,81.0
 2026-11-02,Southern California,Milwaukee,Home,95.0,63.0
 2026-11-08,Southern California,Wichita St.,Home,93.0,86.0
 2026-11-11,Southern California,California,Away,77.0,65.0
@@ -3936,6 +4037,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Southern Ind.,Indiana St.,Away,65.0,64.0
 2026-12-16,Southern Ind.,Bellarmine,Home,74.0,67.0
 2026-12-18,Southern Ind.,Vanderbilt,Away,66.0,93.0
+2026-12-21,Southern Ind.,Wright St.-Lake,Home,107.0,62.0
 2026-11-02,Southern Miss.,Tougaloo,Home,82.0,35.0
 2026-11-06,Southern Miss.,Iowa St.,Away,57.0,83.0
 2026-11-11,Southern Miss.,Jackson St.,Home,84.0,80.0
@@ -4068,6 +4170,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-14,Stetson,Cincinnati,Away,64.0,89.0
 2026-12-16,Stetson,Wright St.,Away,79.0,94.0
 2026-12-19,Stetson,Abilene Christian,Home,87.0,84.0
+2026-12-21,Stetson,Tarleton St.,Home,76.0,83.0
 2026-11-15,Stillman,Bethune-Cookman,Away,64.0,88.0
 2026-11-02,Stonehill,Curry,Home,84.0,56.0
 2026-11-05,Stonehill,Fordham,Away,63.0,83.0
@@ -4132,6 +4235,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Tarleton St.,UNT Dallas,Home,81.0,64.0
 2026-12-12,Tarleton St.,Missouri St.,Home,66.0,58.0
 2026-12-19,Tarleton St.,FGCU,Away,68.0,99.0
+2026-12-21,Tarleton St.,Stetson,Away,83.0,76.0
 2026-11-02,Temple,Central Conn. St.,Home,68.0,56.0
 2026-11-08,Temple,Richmond,Home,53.0,79.0
 2026-11-11,Temple,Col. of Charleston,Home,81.0,91.0
@@ -4145,6 +4249,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,Temple,St. Bonaventure,Home,72.0,68.0
 2026-12-16,Temple,Dartmouth,Home,81.0,66.0
 2026-12-19,Temple,Wright St.,Home,85.0,78.0
+2026-12-20,Tenn. Southern,Middle Tenn.,Away,49.0,97.0
 2026-12-16,Tenn. Wesleyan,Furman,Away,67.0,106.0
 2026-11-03,Tennessee,Wofford,Home,90.0,59.0
 2026-11-09,Tennessee,Radford,Home,70.0,47.0
@@ -4197,6 +4302,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Texas,Jackson St.,Home,83.0,41.0
 2026-12-12,Texas,Miami (FL),Home,85.0,80.0
 2026-12-16,Texas,Memphis,Home,88.0,76.0
+2026-12-21,Texas,Prairie View,Home,117.0,55.0
 2026-11-03,Texas A&M,Alabama St.,Home,97.0,66.0
 2026-11-06,Texas A&M,Northern Ky.,Home,104.0,67.0
 2026-11-09,Texas A&M,ULM,Home,108.0,67.0
@@ -4209,6 +4315,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Texas A&M,Ark.-Pine Bluff,Home,120.0,42.0
 2026-12-12,Texas A&M,Florida St.,Home,95.0,90.0
 2026-12-17,Texas A&M,Holy Cross,Home,86.0,70.0
+2026-12-21,Texas A&M,North Florida,Home,95.0,73.0
 2026-12-15,Texas Col.,Prairie View,Away,51.0,103.0
 2026-11-06,Texas Lutheran,SFA,Away,32.0,89.0
 2026-11-02,Texas Southern,Grand Canyon,Away,79.0,103.0
@@ -4222,6 +4329,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-02,Texas Southern,Xavier,Away,68.0,96.0
 2026-12-12,Texas Southern,Georgia St.,Away,80.0,85.0
 2026-12-16,Texas Southern,Minnesota,Away,55.0,72.0
+2026-12-19,Texas Southern,Texas St.,Away,55.0,102.0
 2026-11-02,Texas St.,A&M-Corpus Christi,Home,67.0,55.0
 2026-11-05,Texas St.,Howard Payne,Home,135.0,66.0
 2026-11-10,Texas St.,UTRGV,Away,72.0,65.0
@@ -4237,6 +4345,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Texas St.,UTRGV,Home,57.0,51.0
 2026-12-13,Texas St.,North Texas,Away,83.0,73.0
 2026-12-16,Texas St.,San Francisco,Home,52.0,64.0
+2026-12-19,Texas St.,Texas Southern,Home,102.0,55.0
 2026-11-02,Texas Tech,Jackson St.,Home,76.0,42.0
 2026-11-05,Texas Tech,Bethune-Cookman,Home,76.0,58.0
 2026-11-10,Texas Tech,Illinois,Home,84.0,78.0
@@ -4248,6 +4357,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Texas Tech,Omaha,Home,79.0,38.0
 2026-12-13,Texas Tech,Southern California,Home,63.0,69.0
 2026-12-15,Texas Tech,UIW,Home,79.0,35.0
+2026-12-21,Texas Tech,Duke,Home,48.0,68.0
 2026-11-02,The Citadel,Loyola Chicago,Away,52.0,77.0
 2026-11-06,The Citadel,Erskine,Home,100.0,57.0
 2026-11-10,The Citadel,Virginia-Lynchburg,Home,131.0,50.0
@@ -4261,11 +4371,13 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,The Citadel,Georgia Tech,Away,62.0,71.0
 2026-12-16,The Citadel,Toccoa Falls,Home,96.0,57.0
 2026-12-19,The Citadel,Tennessee Tech,Home,57.0,109.0
+2026-12-21,The Citadel,North Carolina,Away,54.0,85.0
 2026-11-11,Thomas (ME),New Hampshire,Away,55.0,114.0
 2026-11-28,Toccoa Falls,Middle Tenn.,Away,56.0,91.0
 2026-12-01,Toccoa Falls,N.C. Central,Away,39.0,85.0
 2026-12-16,Toccoa Falls,The Citadel,Away,57.0,96.0
 2026-12-18,Toccoa Falls,Gardner-Webb,Away,68.0,100.0
+2026-12-21,Toccoa Falls,Winthrop,Away,58.0,105.0
 2026-11-02,Toledo,Arkansas St.,Away,70.0,71.0
 2026-11-05,Toledo,Michigan St.,Away,61.0,91.0
 2026-11-07,Toledo,Marshall,Away,81.0,76.0
@@ -4294,6 +4406,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-11-02,Trinity Jacksonville,Jacksonville,Away,61.0,105.0
 2026-11-28,Trinity Jacksonville,Jacksonville,Away,60.0,96.0
 2026-12-02,Trinity Jacksonville,Stetson,Away,53.0,105.0
+2026-12-21,Trinity Jacksonville,FIU,Away,48.0,123.0
 2026-11-02,Troy,Massachusetts,Home,60.0,71.0
 2026-11-06,Troy,Florida St.,Away,68.0,91.0
 2026-11-10,Troy,LMU (CA),Home,74.0,69.0
@@ -4307,6 +4420,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,Troy,MUW,Home,84.0,74.0
 2026-12-16,Troy,Louisiana Tech,Home,70.0,73.0
 2026-12-19,Troy,Coastal Carolina,Home,71.0,86.0
+2026-12-21,Troy,William Carey,Home,81.0,67.0
 2026-11-06,Truman St.,Missouri St.,Away,62.0,79.0
 2026-11-02,Tulane,UT Martin,Home,100.0,98.0
 2026-11-05,Tulane,Jackson St.,Home,85.0,87.0
@@ -4334,6 +4448,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,Tulsa,Florida A&M,Home,85.0,64.0
 2026-12-15,Tulsa,Jackson St.,Home,86.0,66.0
 2026-12-19,Tulsa,Utah St.,Home,69.0,80.0
+2026-12-21,Tulsa,San Francisco,Home,77.0,48.0
 2026-11-19,Tusculum,North Ala.,Away,67.0,74.0
 2026-12-14,Tuskegee,Southern Miss.,Away,43.0,70.0
 2026-11-02,UAB,McNeese,Home,78.0,99.0
@@ -4349,6 +4464,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,UAB,Belmont,Home,62.0,68.0
 2026-12-12,UAB,Western Ky.,Away,68.0,89.0
 2026-12-17,UAB,Middle Tenn.,Home,70.0,83.0
+2026-12-21,UAB,UNC Asheville,Home,65.0,55.0
 2026-11-02,UAlbany,Rhode Island Col.,Home,74.0,67.0
 2026-11-05,UAlbany,Manhattan,Away,72.0,68.0
 2026-11-08,UAlbany,Merrimack,Home,60.0,73.0
@@ -4474,6 +4590,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,UIC,Milwaukee,Away,74.0,68.0
 2026-12-15,UIC,Indiana St.,Home,79.0,64.0
 2026-12-18,UIC,Charlotte,Home,63.0,67.0
+2026-12-21,UIC,Missouri St.,Away,71.0,49.0
 2026-11-02,UIW,Oklahoma St.,Away,60.0,91.0
 2026-11-05,UIW,Chicago St.,Home,54.0,66.0
 2026-11-08,UIW,UTEP,Away,60.0,79.0
@@ -4487,6 +4604,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,UIW,Gonzaga,Away,55.0,88.0
 2026-12-15,UIW,Texas Tech,Away,35.0,79.0
 2026-12-19,UIW,Nicholls,Home,62.0,64.0
+2026-12-21,UIW,LSU New Orleans,Home,68.0,62.0
 2026-11-02,ULM,Central Mich.,Home,78.0,83.0
 2026-11-04,ULM,Champion Chris.,Home,99.0,55.0
 2026-11-09,ULM,Texas A&M,Away,67.0,108.0
@@ -4531,6 +4649,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,UMES,American,Home,42.0,75.0
 2026-12-16,UMES,Saint Joseph's,Away,41.0,77.0
 2026-12-19,UMES,Hampton,Away,49.0,58.0
+2026-12-21,UMass Boston,Massachusetts,Away,51.0,105.0
 2026-11-02,UMass Lowell,Rivier,Home,121.0,57.0
 2026-11-05,UMass Lowell,Merrimack,Away,71.0,61.0
 2026-11-08,UMass Lowell,Marist,Home,63.0,61.0
@@ -4560,6 +4679,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,UNC Asheville,St. Thomas (MN),Away,75.0,82.0
 2026-12-16,UNC Asheville,Queens (NC),Away,58.0,76.0
 2026-12-19,UNC Asheville,Morehead St.,Home,63.0,93.0
+2026-12-21,UNC Asheville,UAB,Away,55.0,65.0
 2026-11-03,UNC Greensboro,Milligan,Home,96.0,43.0
 2026-11-06,UNC Greensboro,Elon,Away,65.0,74.0
 2026-11-09,UNC Greensboro,UIC,Away,72.0,82.0
@@ -4573,6 +4693,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-11,UNC Greensboro,NC State,Away,49.0,80.0
 2026-12-15,UNC Greensboro,Seton Hall,Away,61.0,76.0
 2026-12-19,UNC Greensboro,ETSU,Away,67.0,73.0
+2026-12-21,UNC Greensboro,CarolinaU,Home,97.0,61.0
 2026-11-02,UNCW,Mount Olive,Home,101.0,65.0
 2026-11-07,UNCW,East Carolina,Away,78.0,75.0
 2026-11-11,UNCW,Kent St.,Home,91.0,73.0
@@ -4599,6 +4720,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-04,UNI,Wartburg,Home,82.0,62.0
 2026-12-11,UNI,UC Irvine,Away,79.0,89.0
 2026-12-18,UNI,Southern Ill.,Away,63.0,66.0
+2026-12-21,UNI,Bradley,Home,69.0,66.0
 2026-11-03,UNLV,Northern Ariz.,Home,89.0,77.0
 2026-11-07,UNLV,Samford,Home,88.0,79.0
 2026-11-13,UNLV,Stanford,Home,76.0,68.0
@@ -4627,6 +4749,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,USC Upstate,N.C. Central,Away,56.0,53.0
 2026-12-12,USC Upstate,Davidson,Away,62.0,69.0
 2026-12-16,USC Upstate,Butler,Away,48.0,88.0
+2026-12-21,USC Upstate,Miami (FL),Away,69.0,97.0
 2026-11-02,UT Arlington,UNT Dallas,Home,89.0,56.0
 2026-11-06,UT Arlington,Portland,Away,89.0,85.0
 2026-11-08,UT Arlington,Hawaii,Away,62.0,71.0
@@ -4640,6 +4763,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,UT Arlington,Arkansas,Away,71.0,101.0
 2026-12-15,UT Arlington,LeTourneau,Home,102.0,60.0
 2026-12-19,UT Arlington,North Florida,Home,79.0,100.0
+2026-12-21,UT Arlington,Arlington Baptist,Home,91.0,63.0
 2026-11-10,UT Dallas,Tarleton St.,Away,57.0,76.0
 2026-11-02,UT Martin,Tulane,Away,98.0,100.0
 2026-11-07,UT Martin,IU Indy,Away,74.0,75.0
@@ -4668,6 +4792,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,UTEP,North Dakota,Home,75.0,79.0
 2026-12-16,UTEP,UT Permian Basin,Home,87.0,63.0
 2026-12-20,UTEP,Howard,Home,80.0,67.0
+2026-12-21,UTEP,Kent St.,Home,61.0,65.0
 2026-11-02,UTRGV,Tex. A&M-Kingsville,Home,81.0,51.0
 2026-11-07,UTRGV,Prairie View,Home,68.0,63.0
 2026-11-10,UTRGV,Texas St.,Home,65.0,72.0
@@ -4679,6 +4804,8 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,UTRGV,LSU New Orleans,Away,78.0,73.0
 2026-12-08,UTRGV,Texas St.,Away,51.0,57.0
 2026-12-15,UTRGV,Dayton,Away,55.0,67.0
+2026-12-19,UTRGV,SFA,Home,74.0,70.0
+2026-12-21,UTRGV,Lamar University,Home,70.0,72.0
 2026-11-02,UTSA,San Jose St.,Away,74.0,95.0
 2026-11-07,UTSA,VMI,Home,70.0,68.0
 2026-11-11,UTSA,Seattle U,Away,86.0,59.0
@@ -4717,6 +4844,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-09,Utah St.,BYU,Away,95.0,82.0
 2026-12-12,Utah St.,Winthrop,Home,127.0,72.0
 2026-12-19,Utah St.,Tulsa,Away,80.0,69.0
+2026-12-21,Utah St.,George Washington,Away,66.0,78.0
 2026-11-02,Utah Tech,New Mexico,Away,60.0,100.0
 2026-11-04,Utah Tech,Grace (CA),Home,103.0,52.0
 2026-11-10,Utah Tech,Utah St.,Away,86.0,118.0
@@ -4742,6 +4870,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,Utah Valley,Sacramento St.,Home,86.0,59.0
 2026-12-12,Utah Valley,Pacific,Away,57.0,77.0
 2026-12-16,Utah Valley,Boise St.,Away,53.0,87.0
+2026-12-21,Utah Valley,Justice U.,Home,101.0,52.0
 2026-11-18,Utica,Colgate,Away,50.0,109.0
 2026-11-02,VCU,Little Rock,Home,82.0,72.0
 2026-11-07,VCU,Memphis,Away,88.0,89.0
@@ -4768,6 +4897,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-05,VMI,ETSU,Home,68.0,70.0
 2026-12-07,VMI,Christendom,Home,90.0,41.0
 2026-12-10,VMI,Bluefield Univ.,Home,89.0,46.0
+2026-12-21,VMI,Virginia Tech,Away,54.0,77.0
 2026-11-17,VTSU Lyndon,Central Conn. St.,Away,55.0,98.0
 2026-11-24,VTSU Randolph,Stonehill,Away,64.0,112.0
 2026-11-25,VTSU Randolph,FDU,Away,48.0,123.0
@@ -4795,6 +4925,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-06,Vanderbilt,California,Away,87.0,70.0
 2026-12-12,Vanderbilt,West Ga.,Home,109.0,59.0
 2026-12-18,Vanderbilt,Southern Ind.,Home,93.0,66.0
+2026-12-21,Vanderbilt,Milwaukee,Home,93.0,62.0
 2026-12-01,Vassar,Bryant,Away,55.0,88.0
 2026-11-02,Vermont,Iona,Away,55.0,56.0
 2026-11-05,Vermont,Fairfield,Away,79.0,67.0
@@ -4850,6 +4981,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-10,Virginia Tech,UMES,Home,83.0,51.0
 2026-12-13,Virginia Tech,Radford,Home,86.0,48.0
 2026-12-19,Virginia Tech,UCF,Away,69.0,68.0
+2026-12-21,Virginia Tech,VMI,Home,77.0,54.0
 2026-11-02,Virginia-Lynchburg,VMI,Away,83.0,115.0
 2026-11-04,Virginia-Lynchburg,Morgan St.,Away,58.0,95.0
 2026-11-05,Virginia-Lynchburg,Morehead St.,Away,60.0,114.0
@@ -4957,6 +5089,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,West Florida,Navy,Home,73.0,76.0
 2026-12-16,West Florida,Alabama St.,Home,57.0,58.0
 2026-12-19,West Florida,West Ga.,Away,66.0,74.0
+2026-12-21,West Florida,North Ala.,Away,77.0,87.0
 2026-11-02,West Ga.,DePaul,Away,58.0,75.0
 2026-11-05,West Ga.,Loyola Chicago,Away,53.0,76.0
 2026-11-11,West Ga.,UNC Asheville,Home,70.0,73.0
@@ -4970,6 +5103,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,West Ga.,Vanderbilt,Away,59.0,109.0
 2026-12-16,West Ga.,Georgia,Away,71.0,90.0
 2026-12-19,West Ga.,West Florida,Home,74.0,66.0
+2026-12-21,West Ga.,Queens (NC),Home,98.0,92.0
 2026-11-20,West Va. Tech,Akron,Away,71.0,116.0
 2026-11-02,West Virginia,Niagara,Home,91.0,46.0
 2026-11-06,West Virginia,Stetson,Home,91.0,53.0
@@ -4984,6 +5118,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-13,West Virginia,Coppin St.,Home,89.0,47.0
 2026-12-16,West Virginia,Northern Ariz.,Home,82.0,65.0
 2026-12-19,West Virginia,Wake Forest,Away,83.0,69.0
+2026-12-21,West Virginia,South Carolina St.,Home,89.0,64.0
 2026-11-02,Western Caro.,North Carolina,Away,72.0,80.0
 2026-11-07,Western Caro.,UNC Asheville,Away,83.0,75.0
 2026-11-11,Western Caro.,Virginia-Lynchburg,Home,136.0,68.0
@@ -5012,6 +5147,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-08,Western Ill.,St. Ambrose,Home,96.0,61.0
 2026-12-11,Western Ill.,Tennessee St.,Home,56.0,70.0
 2026-12-13,Western Ill.,Iowa,Away,49.0,76.0
+2026-12-21,Western Ill.,East-West U.,Home,112.0,71.0
 2026-11-02,Western Ky.,Morehead St.,Home,83.0,58.0
 2026-11-05,Western Ky.,Ky. Wesleyan,Home,82.0,48.0
 2026-11-08,Western Ky.,Tennessee Tech,Away,94.0,97.0
@@ -5055,6 +5191,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-11,Wichita St.,Kansas St.,Away,69.0,75.0
 2026-12-14,Wichita St.,Cameron,Home,102.0,65.0
 2026-12-18,Wichita St.,South Carolina St.,Home,91.0,65.0
+2026-12-21,Wichita St.,Jacksonville St.,Home,79.0,80.0
 2026-11-02,Willamette,Portland,Away,89.0,133.0
 2026-11-02,William & Mary,Bridgewater (VA),Home,80.0,66.0
 2026-11-08,William & Mary,Norfolk St.,Home,104.0,73.0
@@ -5069,6 +5206,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-07,William & Mary,Ole Miss,Away,72.0,93.0
 2026-12-10,William & Mary,Delaware,Away,69.0,84.0
 2026-12-18,William & Mary,Richmond,Away,96.0,87.0
+2026-12-21,William Carey,Troy,Away,67.0,81.0
 2026-12-06,William Peace,High Point,Away,61.0,127.0
 2026-11-17,Wilson,Delaware,Away,47.0,93.0
 2026-12-01,Winston-Salem,William & Mary,Away,69.0,91.0
@@ -5086,6 +5224,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-12,Winthrop,Utah St.,Away,72.0,127.0
 2026-12-14,Winthrop,Wyoming,Away,79.0,88.0
 2026-12-16,Winthrop,North Texas,Away,67.0,74.0
+2026-12-21,Winthrop,Toccoa Falls,Home,105.0,58.0
 2026-11-23,Wis.-Stout,North Dakota St.,Away,49.0,84.0
 2026-11-02,Wisconsin,Denver,Home,75.0,68.0
 2026-11-06,Wisconsin,Delaware,Home,73.0,64.0
@@ -5129,6 +5268,7 @@ game_date,team,opponent,venue,pts,d_pts
 2026-12-16,Wright St.,Stetson,Home,94.0,79.0
 2026-12-19,Wright St.,Temple,Away,78.0,85.0
 2026-11-15,Wright St.-Lake,Tennessee Tech,Away,34.0,101.0
+2026-12-21,Wright St.-Lake,Southern Ind.,Away,62.0,107.0
 2026-11-03,Wyoming,Regis (CO),Home,95.0,48.0
 2026-11-06,Wyoming,Idaho St.,Home,93.0,62.0
 2026-11-10,Wyoming,North Carolina,Away,63.0,76.0
