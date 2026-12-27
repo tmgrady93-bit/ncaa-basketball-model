@@ -1,5 +1,16 @@
 snapshot_timestamp,event_id,commence_time,home,away,bookmaker,market_favorite,market_win_pct,home_market_win_pct,away_market_win_pct,market_spread,home_spread,away_spread,market_total,over_price,under_price
-2026-12-26 14:01:52.200671+00:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00+00:00,Clemson Tigers,Virginia Cavaliers,draftkings,Virginia Cavaliers,,,,10.5,10.5,-10.5,140.5,-107,-113
-2026-12-26 14:01:52.200671+00:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00+00:00,Florida St Seminoles,Syracuse Orange,draftkings,Florida St Seminoles,50.763258897418,50.763258897418,49.23674110258199,1.5,-1.5,1.5,160.5,-111,-109
-2026-12-26 14:01:52.200671+00:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00+00:00,Miami Hurricanes,NC State Wolfpack,draftkings,Miami Hurricanes,,,,10.5,-10.5,10.5,156.5,-113,-107
-2026-12-26 14:01:52.200671+00:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00+00:00,UCLA Bruins,San Diego St Aztecs,draftkings,UCLA Bruins,,,,9.5,-9.5,9.5,148.5,-113,-107
+2026-12-27 14:01:44.894383+00:00,b0d271e9ede8a6cbda8abe843811259f,2026-12-28 22:00:00+00:00,Old Dominion Monarchs,Charleston Southern Buccaneers,draftkings,Old Dominion Monarchs,,,,13.5,-13.5,13.5,144.5,-113,-107
+2026-12-27 14:01:44.894383+00:00,d326057374497f1602ae8d72ef618254,2026-12-29 00:00:00+00:00,Kentucky Wildcats,Gardner-Webb Bulldogs,draftkings,Kentucky Wildcats,,,,30.5,-30.5,30.5,147.5,-110,-110
+2026-12-27 14:01:44.894383+00:00,1c01d567fb86e496895ccc9337c1f16f,2026-12-29 00:00:00+00:00,Ole Miss Rebels,Jackson St Tigers,draftkings,Ole Miss Rebels,,,,34.5,-34.5,34.5,142.5,-109,-111
+2026-12-27 14:01:44.894383+00:00,6e25088f50cd8557f2fbf145a870ad55,2026-12-29 00:30:00+00:00,Mississippi St Bulldogs,Campbell Fighting Camels,draftkings,Mississippi St Bulldogs,,,,16.5,-16.5,16.5,153.5,-108,-112
+2026-12-27 14:01:44.894383+00:00,a356d27c94681d440ff9b7d7b815acdf,2026-12-29 00:30:00+00:00,Central Arkansas Bears,Stetson Hatters,draftkings,Central Arkansas Bears,86.76391139924365,86.76391139924365,13.236088600756347,13.5,-13.5,13.5,156.5,-108,-112
+2026-12-27 14:01:44.894383+00:00,8bd1b32adc46d36cd86f9811570feed0,2026-12-29 00:30:00+00:00,Texas Tech Red Raiders,Miss Valley St Delta Devils,draftkings,Texas Tech Red Raiders,,,,36.5,-36.5,36.5,135.5,-104,-116
+2026-12-27 14:01:44.894383+00:00,5842eba937740ae02ed257b67881dc26,2026-12-29 01:00:00+00:00,LSU Tigers,Washington St Cougars,draftkings,LSU Tigers,,,,20.5,-20.5,20.5,152.5,-116,-104
+2026-12-27 14:01:44.894383+00:00,7fefbb55e86ca0d1c686e91830da7017,2026-12-29 01:00:00+00:00,Oklahoma Sooners,UL Monroe Warhawks,draftkings,Oklahoma Sooners,,,,25.5,-25.5,25.5,144.5,-111,-108
+2026-12-27 14:01:44.894383+00:00,187caecaf091f8458d10647c13cb7c38,2026-12-29 01:00:00+00:00,Tarleton State Texans,West Florida Argonauts,draftkings,Tarleton State Texans,,,,7.5,-7.5,7.5,143.5,-109,-110
+2026-12-27 14:01:44.894383+00:00,d98dd78f86ea6c6296b9191a1f193391,2026-12-29 02:00:00+00:00,Arizona Wildcats,Incarnate Word Cardinals,draftkings,Arizona Wildcats,,,,36.5,-36.5,36.5,150.5,-113,-107
+2026-12-27 14:01:44.894383+00:00,05df94b23600bcb58539bac252393ba0,2026-12-29 03:00:00+00:00,Washington Huskies,Cornell Big Red,draftkings,Washington Huskies,,,,13.5,-13.5,13.5,159.5,-108,-112
+2026-12-27 14:01:44.894383+00:00,a510424cdc0771e98b35466d95527fb2,2026-12-29 17:00:00+00:00,Clemson Tigers,Virginia Cavaliers,draftkings,Virginia Cavaliers,,,,10.5,10.5,-10.5,140.5,-107,-113
+2026-12-27 14:01:44.894383+00:00,32b9775f096e2a7e0f7c41d7e35d20de,2026-12-29 23:00:00+00:00,Florida St Seminoles,Syracuse Orange,draftkings,Syracuse Orange,51.08342361863488,48.91657638136511,51.08342361863488,1.5,1.5,-1.5,160.5,-105,-115
+2026-12-27 14:01:44.894383+00:00,234bc707ac290092cf9301880e952769,2026-12-30 01:00:00+00:00,Miami Hurricanes,NC State Wolfpack,draftkings,Miami Hurricanes,,,,10.5,-10.5,10.5,156.5,-113,-107
+2026-12-27 14:01:44.894383+00:00,acfeda6cc1ee0242b2126833f73262d5,2026-12-30 03:00:00+00:00,UCLA Bruins,San Diego St Aztecs,draftkings,UCLA Bruins,,,,9.5,-9.5,9.5,148.5,-113,-107
